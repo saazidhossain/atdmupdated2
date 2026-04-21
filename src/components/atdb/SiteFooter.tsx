@@ -9,17 +9,18 @@ import { useI18n } from "@/lib/i18n";
  * FOOTER CREDIT — frozen brand strings.
  * These two lines must NEVER be reworded or translated per locale.
  * They are pinned by tests in scripts/build-static.mjs and the brand brief.
+ * The © year auto-rolls forward via new Date().getFullYear() (min 2026).
  */
 const CREDIT_LABEL = "Designed by" as const;
 const CREDIT_NAME = "Sazid Hossain" as const;
-const CREDIT_YEAR = 2026 as const;
+const CREDIT_YEAR_BASE = 2026 as const;
 
 export function SiteFooter() {
   const { t, lang } = useI18n();
   const fontClass = lang === "bn" ? "font-bn" : "font-display";
 
-  // Static © year per brand brief — bump CREDIT_YEAR each year, never derive from Date.
-  const [year] = useState<number>(CREDIT_YEAR);
+  // Auto-updating © year — clamps to ≥ CREDIT_YEAR_BASE so SSR + client agree.
+  const [year] = useState<number>(() => Math.max(CREDIT_YEAR_BASE, new Date().getFullYear()));
 
   const links = [
     { to: "/equipment" as const, l: t("nav.equipment") },
