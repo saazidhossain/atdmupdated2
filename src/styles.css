@@ -1,14 +1,14 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap');
 
 @custom-variant dark (&:is(.dark *));
 
 /*
  * ATDB Trade International — Design System
- * Direction: Industrial bronze & steel + safety orange accent.
- * Editorial industrial minimalism. 8pt grid. Montserrat display, Inter body.
+ * Direction: Premium corporate trade-house. Deep navy + gold glassmorphism.
+ * Heritage typography (Playfair Display). 8pt grid. Inter body, Noto Bengali fallback.
  */
 
 @theme inline {
@@ -44,28 +44,29 @@
   --color-steel: var(--steel);
   --color-whatsapp: var(--whatsapp);
   --color-success: var(--success);
-  --font-display: 'Montserrat', system-ui, sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
   --font-body: 'Inter', system-ui, sans-serif;
   --font-bn: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
 }
 
 :root {
-  --radius: 0.25rem;
+  --radius: 0.5rem;
 
-  /* Iron Grey base — primary brand neutral */
-  --iron: oklch(0.32 0.02 240);          /* #37474F vibe */
-  --iron-deep: oklch(0.22 0.018 240);
-  --steel: oklch(0.72 0.01 240);
+  /* Deep Navy — primary brand surface (#0A1628 family) */
+  --iron: oklch(0.22 0.04 255);
+  --iron-deep: oklch(0.16 0.04 255);
+  --steel: oklch(0.55 0.02 250);
 
-  /* Bronze accents — from the logo */
-  --bronze: oklch(0.62 0.10 55);
-  --bronze-glow: oklch(0.78 0.13 65);
+  /* Gold accents — heritage trade-house gilt (#C9A84C → #A8893D) */
+  --bronze: oklch(0.66 0.12 80);          /* deeper gold */
+  --bronze-glow: oklch(0.78 0.13 82);     /* luminous gold */
 
-  /* Safety Orange — primary CTA */
-  --safety: oklch(0.70 0.19 45);         /* ~#F57C00 */
-  --safety-deep: oklch(0.60 0.20 40);    /* ~#E65100 */
+  /* "Safety" token kept for backward-compat — re-mapped to gold so existing
+     orange CTAs across 30+ components automatically become gold without code edits. */
+  --safety: oklch(0.74 0.13 80);          /* #C9A84C primary gold */
+  --safety-deep: oklch(0.62 0.12 75);     /* #A8893D pressed gold */
 
-  --whatsapp: oklch(0.72 0.17 145);      /* #25D366 */
+  --whatsapp: oklch(0.72 0.17 145);
   --success: oklch(0.62 0.15 150);
 
   --background: oklch(1 0 0);
@@ -77,44 +78,53 @@
 
   --primary: var(--iron);
   --primary-foreground: oklch(0.98 0 0);
-  --secondary: oklch(0.97 0.005 240);
+  --secondary: oklch(0.97 0.005 255);
   --secondary-foreground: var(--iron);
-  --muted: oklch(0.96 0.005 240);
-  --muted-foreground: oklch(0.45 0.012 240);
+  --muted: oklch(0.96 0.005 255);
+  --muted-foreground: oklch(0.45 0.012 255);
   --accent: var(--safety);
-  --accent-foreground: oklch(1 0 0);
+  --accent-foreground: var(--iron-deep);
   --destructive: oklch(0.58 0.24 27);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.91 0.008 240);
-  --input: oklch(0.91 0.008 240);
+  --border: oklch(0.91 0.008 255);
+  --input: oklch(0.91 0.008 255);
   --ring: var(--safety);
+
+  /* Glass surface tokens — sophisticated corporate glassmorphism */
+  --glass-bg: oklch(1 0 0 / 0.06);
+  --glass-bg-strong: oklch(1 0 0 / 0.10);
+  --glass-border: oklch(1 0 0 / 0.12);
+  --glass-blur: 16px;
 
   /* Reusable gradients & shadows */
   --gradient-iron: linear-gradient(135deg, var(--iron-deep), var(--iron));
+  --gradient-navy-rich: linear-gradient(140deg, oklch(0.14 0.04 255) 0%, oklch(0.20 0.05 258) 50%, oklch(0.16 0.04 255) 100%);
   --gradient-bronze: linear-gradient(135deg, var(--bronze), var(--bronze-glow));
   --gradient-safety: linear-gradient(135deg, var(--safety), var(--safety-deep));
-  --gradient-hero-overlay: linear-gradient(180deg, oklch(0.18 0.02 240 / 0.55) 0%, oklch(0.18 0.02 240 / 0.85) 100%);
+  --gradient-gold-cta: linear-gradient(135deg, oklch(0.78 0.13 82), oklch(0.62 0.12 75));
+  --gradient-hero-overlay: linear-gradient(180deg, oklch(0.16 0.04 255 / 0.55) 0%, oklch(0.16 0.04 255 / 0.88) 100%);
 
-  --shadow-card: 0 2px 8px oklch(0.2 0.02 240 / 0.08);
-  --shadow-card-hover: 0 12px 32px oklch(0.2 0.02 240 / 0.16);
-  --shadow-cta: 0 8px 24px oklch(0.7 0.19 45 / 0.35);
+  --shadow-card: 0 2px 8px oklch(0.16 0.04 255 / 0.08);
+  --shadow-card-hover: 0 14px 38px oklch(0.16 0.04 255 / 0.18);
+  --shadow-cta: 0 8px 24px oklch(0.74 0.13 80 / 0.35);
+  --shadow-glass: 0 8px 32px oklch(0.16 0.04 255 / 0.18), inset 0 1px 0 oklch(1 0 0 / 0.08);
 }
 
 .dark {
   --background: var(--iron-deep);
-  --foreground: oklch(0.98 0.003 240);
-  --card: oklch(0.26 0.018 240);
-  --card-foreground: oklch(0.98 0.003 240);
-  --popover: oklch(0.26 0.018 240);
-  --popover-foreground: oklch(0.98 0.003 240);
+  --foreground: oklch(0.98 0.003 255);
+  --card: oklch(0.22 0.04 255);
+  --card-foreground: oklch(0.98 0.003 255);
+  --popover: oklch(0.22 0.04 255);
+  --popover-foreground: oklch(0.98 0.003 255);
   --primary: var(--safety);
-  --primary-foreground: oklch(0.18 0.018 240);
-  --secondary: oklch(0.30 0.02 240);
-  --secondary-foreground: oklch(0.98 0.003 240);
-  --muted: oklch(0.28 0.018 240);
-  --muted-foreground: oklch(0.72 0.01 240);
+  --primary-foreground: oklch(0.16 0.04 255);
+  --secondary: oklch(0.26 0.04 255);
+  --secondary-foreground: oklch(0.98 0.003 255);
+  --muted: oklch(0.24 0.04 255);
+  --muted-foreground: oklch(0.72 0.01 255);
   --accent: var(--safety);
-  --accent-foreground: oklch(1 0 0);
+  --accent-foreground: var(--iron-deep);
   --border: oklch(1 0 0 / 12%);
   --input: oklch(1 0 0 / 15%);
   --ring: var(--safety);
@@ -140,15 +150,17 @@
   h1, h2, h3, h4, h5 {
     font-family: var(--font-display);
     color: var(--color-iron);
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
+    font-weight: 600;
   }
 
   .font-display { font-family: var(--font-display); }
+  .font-body { font-family: var(--font-body); }
   .font-bn { font-family: var(--font-bn); line-height: 1.7; }
 
   ::selection {
     background: var(--color-safety);
-    color: white;
+    color: var(--color-iron-deep);
   }
 }
 
@@ -166,20 +178,58 @@
   .text-balance { text-wrap: balance; }
 
   .bg-gradient-iron { background: var(--gradient-iron); }
+  .bg-gradient-navy-rich { background: var(--gradient-navy-rich); }
   .bg-gradient-bronze { background: var(--gradient-bronze); }
   .bg-gradient-safety { background: var(--gradient-safety); }
+  .bg-gradient-gold-cta { background: var(--gradient-gold-cta); }
 
   .shadow-card { box-shadow: var(--shadow-card); }
   .shadow-card-hover { box-shadow: var(--shadow-card-hover); }
   .shadow-cta { box-shadow: var(--shadow-cta); }
+  .shadow-glass { box-shadow: var(--shadow-glass); }
 
   .border-safety-top { border-top: 4px solid var(--color-safety); }
 
-  .eyebrow {
+  /* Glassmorphic surfaces — corporate trade-house aesthetic */
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-glass);
+  }
+  .glass-card-strong {
+    background: var(--glass-bg-strong);
+    backdrop-filter: blur(calc(var(--glass-blur) + 4px)) saturate(150%);
+    -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 4px)) saturate(150%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-glass);
+  }
+  .glass-nav {
+    background: oklch(1 0 0 / 0.72);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid oklch(0.16 0.04 255 / 0.08);
+  }
+
+  /* Heritage typographic accents */
+  .text-gold-accent {
+    background: linear-gradient(120deg, oklch(0.78 0.13 82), oklch(0.66 0.12 80));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-display-serif {
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: 0.75rem;
-    letter-spacing: 0.18em;
+    letter-spacing: -0.02em;
+  }
+
+  .eyebrow {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
     color: var(--color-safety);
   }
@@ -206,6 +256,18 @@
   100% { transform: translate3d(-6px, -110vh, 0) scale(0.85); opacity: 0; }
 }
 
+/* Hero floating geometric shapes — corporate trade-house ambient motion */
+@keyframes atdb-float-slow {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50%      { transform: translate3d(12px, -18px, 0) rotate(8deg); }
+}
+@keyframes atdb-float-slower {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50%      { transform: translate3d(-16px, 14px, 0) rotate(-6deg); }
+}
+.atdb-float-a { animation: atdb-float-slow 14s ease-in-out infinite; }
+.atdb-float-b { animation: atdb-float-slower 18s ease-in-out infinite; }
+
 /* Glassmorphic ripple — used by social/Facebook link orb */
 @keyframes atdb-ripple {
   0%   { transform: scale(1);   opacity: 0.55; }
@@ -223,12 +285,12 @@
    Footer designer-credit "liquid glass" chip
    ====================================================================== */
 
-/* Bronze-glow halo on the leading dot — kept subtle to match brand persona */
+/* Gold halo on the leading dot — kept subtle to match brand persona */
 .atdb-credit-dot {
-  box-shadow: 0 0 8px 1.5px oklch(0.78 0.13 65 / 0.55);
+  box-shadow: 0 0 8px 1.5px oklch(0.78 0.13 82 / 0.55);
 }
 
-/* Animated bronze→safety shimmer on the name. Slow and refined — not flashy. */
+/* Animated gold shimmer on the name. Slow and refined — not flashy. */
 .atdb-credit-name {
   background-size: 220% 100%;
   background-position: 0% 50%;
@@ -256,19 +318,24 @@
   transform: translateX(-110%);
 }
 
-/* Reduced-transparency fallback — keep the premium feel without backdrop blur.
-   Layout (size, padding, border-radius) is unchanged; only fills swap. */
+/* Reduced-transparency fallback — keep the premium feel without backdrop blur. */
 @media (prefers-reduced-transparency: reduce) {
-  .atdb-credit-chip {
+  .atdb-credit-chip,
+  .glass-card,
+  .glass-card-strong,
+  .glass-nav {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+  }
+  .atdb-credit-chip {
     background: linear-gradient(
       135deg,
-      oklch(0.26 0.018 240) 0%,
-      oklch(0.22 0.018 240) 100%
+      oklch(0.22 0.04 255) 0%,
+      oklch(0.16 0.04 255) 100%
     ) !important;
-    border-color: oklch(0.78 0.13 65 / 0.35) !important;
+    border-color: oklch(0.78 0.13 82 / 0.35) !important;
   }
+  .glass-nav { background: oklch(1 0 0 / 0.96) !important; }
   .atdb-credit-sheen { display: none; }
 }
 
