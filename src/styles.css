@@ -219,6 +219,59 @@
   to   { transform: rotate(360deg); }
 }
 
+/* ======================================================================
+   Footer designer-credit "liquid glass" chip
+   ====================================================================== */
+
+/* Bronze-glow halo on the leading dot — kept subtle to match brand persona */
+.atdb-credit-dot {
+  box-shadow: 0 0 8px 1.5px oklch(0.78 0.13 65 / 0.55);
+}
+
+/* Animated bronze→safety shimmer on the name. Slow and refined — not flashy. */
+.atdb-credit-name {
+  background-size: 220% 100%;
+  background-position: 0% 50%;
+  animation: atdb-credit-shimmer 7s ease-in-out infinite;
+}
+@keyframes atdb-credit-shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+/* Sheen sweep — RTL-safe. Default LTR moves left→right; [dir="rtl"] flips. */
+.atdb-credit-sheen {
+  transform: translateX(-110%);
+  transition: transform 1400ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.group:hover > .atdb-credit-sheen,
+.group:focus-visible > .atdb-credit-sheen {
+  transform: translateX(110%);
+}
+[dir="rtl"] .atdb-credit-sheen {
+  transform: translateX(110%);
+}
+[dir="rtl"] .group:hover > .atdb-credit-sheen,
+[dir="rtl"] .group:focus-visible > .atdb-credit-sheen {
+  transform: translateX(-110%);
+}
+
+/* Reduced-transparency fallback — keep the premium feel without backdrop blur.
+   Layout (size, padding, border-radius) is unchanged; only fills swap. */
+@media (prefers-reduced-transparency: reduce) {
+  .atdb-credit-chip {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: linear-gradient(
+      135deg,
+      oklch(0.26 0.018 240) 0%,
+      oklch(0.22 0.018 240) 100%
+    ) !important;
+    border-color: oklch(0.78 0.13 65 / 0.35) !important;
+  }
+  .atdb-credit-sheen { display: none; }
+}
+
 /* Reduced motion accessibility */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
