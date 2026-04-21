@@ -6,6 +6,7 @@ import type { Equipment } from "@/lib/atdb-data";
 import { buildWhatsappRentLink } from "@/lib/atdb-data";
 import { useI18n } from "@/lib/i18n";
 import { useCart } from "@/lib/cart";
+import { SmartImage } from "./SmartImage";
 
 export const equipmentCardVariants = {
   hidden: { opacity: 0, y: 24 },
@@ -43,7 +44,7 @@ export function EquipmentCard({ eq }: { eq: Equipment }) {
         params={{ category: eq.category, id: eq.id }}
         className="relative aspect-[4/3] overflow-hidden bg-muted"
       >
-        <img
+        <SmartImage
           src={eq.image}
           alt={eq.name}
           loading="lazy"

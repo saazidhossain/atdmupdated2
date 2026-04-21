@@ -247,6 +247,19 @@
   to   { transform: translateX(-50%); }
 }
 
+/* Image-skeleton shimmer sweep */
+@keyframes atdb-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Hero primary CTA — slow attention pulse (respect reduced motion) */
+@keyframes atdb-cta-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 oklch(0.74 0.13 80 / 0.55); }
+  50%      { box-shadow: 0 0 0 14px oklch(0.74 0.13 80 / 0); }
+}
+.atdb-cta-pulse { animation: atdb-cta-pulse 2.4s ease-in-out infinite; }
+
 /* Hero ember particles — slow upward drift with sideways sway */
 @keyframes emberDrift {
   0%   { transform: translate3d(0, 0, 0) scale(1);   opacity: 0; }
