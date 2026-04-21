@@ -1,26 +1,43 @@
 import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
+import { Construction, ArrowRight, MessageCircle } from "lucide-react";
 
 import appCss from "../styles.css?url";
 import { I18nProvider } from "@/lib/i18n";
 import { CartProvider } from "@/lib/cart";
+import { COMPANY, buildWhatsappGenericLink } from "@/lib/atdb-data";
 
 function NotFoundComponent() {
+  const waUrl = buildWhatsappGenericLink(undefined, "en");
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
+    <div className="flex min-h-screen items-center justify-center bg-iron-deep px-4 text-white">
+      <div className="max-w-lg text-center">
+        <div className="mx-auto grid h-20 w-20 place-items-center rounded-full border border-bronze-glow/40 bg-white/5 backdrop-blur-md">
+          <Construction className="h-10 w-10 text-bronze-glow" strokeWidth={1.6} />
         </div>
+        <p className="mt-6 font-display text-7xl font-bold tracking-tight text-white">404</p>
+        <h1 className="mt-2 font-display text-2xl font-bold text-white">Off the blueprint.</h1>
+        <p className="mt-3 text-sm text-white/70">
+          This page isn't on our site map. Head back to the equipment fleet or message us on WhatsApp — we'll point you the right way.
+        </p>
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <Link
+            to="/equipment"
+            className="inline-flex items-center justify-center gap-2 rounded-sm bg-gradient-safety px-6 py-3 text-sm font-semibold uppercase tracking-wider text-iron-deep shadow-cta transition-transform hover:-translate-y-0.5"
+          >
+            Back to Equipment <ArrowRight className="h-4 w-4" />
+          </Link>
+          <a
+            href={waUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-sm border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold uppercase tracking-wider text-white backdrop-blur-md transition-colors hover:border-bronze-glow hover:text-bronze-glow"
+          >
+            <MessageCircle className="h-4 w-4" /> WhatsApp Us
+          </a>
+        </div>
+        <p className="mt-8 text-[11px] uppercase tracking-[0.18em] text-white/40">
+          {COMPANY.short} · {COMPANY.tagline}
+        </p>
       </div>
     </div>
   );

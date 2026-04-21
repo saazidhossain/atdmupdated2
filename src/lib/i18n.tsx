@@ -40,6 +40,10 @@ export const TRANSLATIONS: Dict = {
   "home.hero.sub": { en: "Cranes · Road Rollers · Excavators · Support Equipment. A certified, government-compliant fleet ready for your next project.", bn: "ক্রেন · রোড রোলার · এক্সক্যাভেটর · সাপোর্ট ইকুইপমেন্ট। সরকার অনুমোদিত, ইন্সপেকশন-সার্টিফাইড ফ্লিট — আপনার পরবর্তী প্রজেক্টের জন্য প্রস্তুত।" },
   "home.hero.cta.browse": { en: "Browse Equipment", bn: "ইকুইপমেন্ট দেখুন" },
   "home.hero.cta.whatsapp": { en: "WhatsApp a Quote", bn: "হোয়াটসঅ্যাপে কোটেশন" },
+  "home.hero.trust": {
+    en: "Government-compliant · City Inspection Services certified · Since 2000",
+    bn: "সরকার অনুমোদিত · City Inspection Services সার্টিফাইড · ২০০০ সাল থেকে",
+  },
 
   "home.brands.eyebrow": { en: "Trusted brands in our fleet", bn: "আমাদের ফ্লিটের ব্র্যান্ডসমূহ" },
 
@@ -107,6 +111,17 @@ export const TRANSLATIONS: Dict = {
   "eq.sub": { en: "From 120-tonne mobile cranes to road rollers, excavators and on-site support equipment — every unit is inspection-certified and operator-supported.", bn: "১২০ টন মোবাইল ক্রেন থেকে রোড রোলার, এক্সক্যাভেটর ও অন-সাইট সাপোর্ট ইকুইপমেন্ট — প্রতিটি ইউনিট ইন্সপেকশন-সার্টিফাইড।" },
   "eq.bc.home": { en: "Home", bn: "হোম" },
   "eq.bc.equipment": { en: "Equipment", bn: "ইকুইপমেন্ট" },
+  "eq.search.ph": { en: "Search by name, brand, or capacity…", bn: "নাম, ব্র্যান্ড বা ক্যাপাসিটি দিয়ে খুঁজুন…" },
+  "eq.filter.all": { en: "All", bn: "সব" },
+  "eq.sort.label": { en: "Sort", bn: "সাজান" },
+  "eq.sort.capacity": { en: "Capacity (High → Low)", bn: "ক্যাপাসিটি (বেশি → কম)" },
+  "eq.sort.newest": { en: "Newest first", bn: "নতুন আগে" },
+  "eq.sort.brand": { en: "Brand A–Z", bn: "ব্র্যান্ড A–Z" },
+  "eq.results.count": { en: "Showing", bn: "দেখানো হচ্ছে" },
+  "eq.results.of": { en: "of", bn: "মোট" },
+  "eq.results.units": { en: "units", bn: "ইউনিট" },
+  "eq.results.empty": { en: "No equipment matches your filters.", bn: "কোনো ইকুইপমেন্ট পাওয়া যায়নি।" },
+  "eq.results.reset": { en: "Reset filters", bn: "ফিল্টার রিসেট" },
   "eq.cat.notFound": { en: "Category not found", bn: "ক্যাটেগরি পাওয়া যায়নি" },
   "eq.cat.back": { en: "Back to Equipment", bn: "ইকুইপমেন্টে ফিরুন" },
 
