@@ -40,6 +40,10 @@ export const TRANSLATIONS: Dict = {
   "home.hero.sub": { en: "Cranes · Road Rollers · Excavators · Support Equipment. A certified, government-compliant fleet ready for your next project.", bn: "ক্রেন · রোড রোলার · এক্সক্যাভেটর · সাপোর্ট ইকুইপমেন্ট। সরকার অনুমোদিত, ইন্সপেকশন-সার্টিফাইড ফ্লিট — আপনার পরবর্তী প্রজেক্টের জন্য প্রস্তুত।" },
   "home.hero.cta.browse": { en: "Browse Equipment", bn: "ইকুইপমেন্ট দেখুন" },
   "home.hero.cta.whatsapp": { en: "WhatsApp a Quote", bn: "হোয়াটসঅ্যাপে কোটেশন" },
+  "home.hero.trust": {
+    en: "Government-compliant · City Inspection Services certified · Since 2000",
+    bn: "সরকার অনুমোদিত · City Inspection Services সার্টিফাইড · ২০০০ সাল থেকে",
+  },
 
   "home.brands.eyebrow": { en: "Trusted brands in our fleet", bn: "আমাদের ফ্লিটের ব্র্যান্ডসমূহ" },
 

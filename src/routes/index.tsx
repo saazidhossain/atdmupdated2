@@ -140,7 +140,7 @@ function Index() {
             {t("home.hero.sub")}
           </p>
           <div className="mt-8 flex flex-wrap gap-3 animate-in fade-in slide-in-from-bottom-4 duration-700 [animation-delay:360ms] [animation-fill-mode:both]">
-            <Link to="/equipment" className={`group inline-flex items-center gap-2 rounded-sm bg-gradient-safety px-6 py-3.5 text-sm font-semibold uppercase tracking-wider text-white shadow-cta transition-all hover:-translate-y-0.5 hover:shadow-[0_12px_32px_oklch(0.7_0.19_45/0.5)] sm:px-7 sm:py-4 ${fontClass}`}>
+            <Link to="/equipment" className={`atdb-cta-pulse group inline-flex items-center gap-2 rounded-sm bg-gradient-safety px-6 py-3.5 text-sm font-semibold uppercase tracking-wider text-white shadow-cta transition-all hover:-translate-y-0.5 hover:shadow-[0_12px_32px_oklch(0.7_0.19_45/0.5)] sm:px-7 sm:py-4 ${fontClass}`}>
               {t("home.hero.cta.browse")}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
@@ -152,6 +152,10 @@ function Index() {
               {t("home.hero.cta.whatsapp")}
             </WhatsappButton>
           </div>
+          <p className={`mt-5 inline-flex max-w-xl items-center gap-2 text-xs text-white/70 sm:text-sm ${fontClass}`}>
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-bronze-glow" aria-hidden="true" />
+            {t("home.hero.trust")}
+          </p>
         </div>
       </section>
 
