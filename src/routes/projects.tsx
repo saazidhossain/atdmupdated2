@@ -5,7 +5,22 @@ import { Layout } from "@/components/atdb/Layout";
 import { WhatsappButton } from "@/components/atdb/WhatsappButton";
 import { useI18n, TRANSLATIONS } from "@/lib/i18n";
 import { buildWhatsappGenericLink } from "@/lib/atdb-data";
-import { PROJECT_CATEGORIES, PROJECTS, HERO_PROJECT_IMAGE } from "@/lib/projects-data";
+import { PROJECT_CATEGORIES, PROJECTS, HERO_PROJECT_IMAGE, type ProjectCategoryKey } from "@/lib/projects-data";
+
+// Category-coded badge palette — Infrastructure (blue), Industrial (amber),
+// Roads (gold-bronze), Civil (green). Brand-aligned, accessible contrast.
+const CAT_BADGE_KEY: Record<ProjectCategoryKey, string> = {
+  infra: "pcat.infra.badge",
+  industrial: "pcat.industrial.badge",
+  roads: "pcat.roads.badge",
+  civil: "pcat.civil.badge",
+};
+const CAT_BADGE_CLASS: Record<ProjectCategoryKey, string> = {
+  infra: "bg-blue-600/90 text-white border-blue-300/40",
+  industrial: "bg-safety/90 text-iron-deep border-bronze-glow/50",
+  roads: "bg-bronze/90 text-iron-deep border-bronze-glow/50",
+  civil: "bg-emerald-600/90 text-white border-emerald-300/40",
+};
 
 const SITE_URL = "https://atdbtrade.com";
 const en = (key: string): string => TRANSLATIONS[key]?.en ?? key;
@@ -154,6 +169,11 @@ function ProjectsPage() {
                         className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.06]"
                       />
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-iron-deep/40 via-transparent to-transparent" />
+                      <span
+                        className={`absolute left-3 top-3 inline-flex items-center rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] backdrop-blur-md ${CAT_BADGE_CLASS[p.category]} ${fontClass}`}
+                      >
+                        {t(CAT_BADGE_KEY[p.category] as Parameters<typeof t>[0])}
+                      </span>
                     </div>
                     <div className="flex flex-1 flex-col p-5">
                       <p className={`flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-safety ${fontClass}`}>
