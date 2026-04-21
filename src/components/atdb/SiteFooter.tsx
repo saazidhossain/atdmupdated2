@@ -114,7 +114,7 @@ export function SiteFooter() {
         />
         <div className="container-page flex flex-col items-start justify-between gap-3 py-5 text-xs text-white/50 md:flex-row md:items-center">
           <p className={fontClass}>
-            © {year ?? "—"} {COMPANY.name}. {t("footer.rights")}
+            © {year} {COMPANY.name}. {t("footer.rights")}
           </p>
 
           {/* Designer credit — liquid glass chip */}
