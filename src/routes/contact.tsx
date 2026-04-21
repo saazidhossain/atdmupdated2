@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import { z } from "zod";
 import { Mail, MapPin, Phone, Facebook, MessageCircle, Send, CheckCircle2, AlertCircle, ExternalLink } from "lucide-react";
 import { Layout } from "@/components/atdb/Layout";
 import { FacebookFeed } from "@/components/atdb/FacebookFeed";
@@ -20,6 +21,30 @@ export const Route = createFileRoute("/contact")({
 });
 
 type Status = "idle" | "submitting" | "success" | "error" | "rate_limited";
+
+// Zod schema — single source of truth for client-side validation.
+// Keeps mailto: from ever opening with empty / malformed required fields.
+const contactSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(2, { message: "Name must be at least 2 characters" })
+    .max(100, { message: "Name must be less than 100 characters" }),
+  email: z
+    .string()
+    .trim()
+    .email({ message: "Valid email is required" })
+    .max(255, { message: "Email must be less than 255 characters" }),
+  phone: z.string().trim().max(40).optional().or(z.literal("")),
+  company: z.string().trim().max(120).optional().or(z.literal("")),
+  project_location: z.string().trim().max(200).optional().or(z.literal("")),
+  equipment_interest: z.string().trim().max(120).optional().or(z.literal("")),
+  message: z
+    .string()
+    .trim()
+    .min(10, { message: "Message must be at least 10 characters" })
+    .max(2000, { message: "Message must be less than 2000 characters" }),
+});
 
 function ContactPage() {
   const { t, lang } = useI18n();
@@ -51,31 +76,34 @@ function ContactPage() {
       return;
     }
 
-    // Client-side validation matching the previous server schema.
-    const fe: Record<string, string> = {};
-    if (!form.name.trim() || form.name.trim().length < 2) fe.name = "Name is required";
-    if (!form.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) fe.email = "Valid email is required";
-    if (!form.message.trim() || form.message.trim().length < 10) fe.message = "Message must be at least 10 characters";
-    if (Object.keys(fe).length > 0) {
+    // Zod validation — guards required fields before opening mailto:.
+    const parsed = contactSchema.safeParse(form);
+    if (!parsed.success) {
+      const fe: Record<string, string> = {};
+      for (const issue of parsed.error.issues) {
+        const key = String(issue.path[0] ?? "");
+        if (key && !fe[key]) fe[key] = issue.message;
+      }
       setErrors(fe);
       setStatus("error");
       return;
     }
+    const data = parsed.data;
 
     setStatus("submitting");
 
     // Static-hosting friendly: open the user's mail client with a prefilled message.
-    const subject = `[ATDB Quote Request] ${form.name}${form.company ? ` — ${form.company}` : ""}`;
+    const subject = `[ATDB Quote Request] ${data.name}${data.company ? ` — ${data.company}` : ""}`;
     const bodyLines = [
-      `Name: ${form.name}`,
-      `Email: ${form.email}`,
-      form.phone ? `Phone: ${form.phone}` : null,
-      form.company ? `Company: ${form.company}` : null,
-      form.project_location ? `Project Location: ${form.project_location}` : null,
-      form.equipment_interest ? `Equipment Interest: ${form.equipment_interest}` : null,
+      `Name: ${data.name}`,
+      `Email: ${data.email}`,
+      data.phone ? `Phone: ${data.phone}` : null,
+      data.company ? `Company: ${data.company}` : null,
+      data.project_location ? `Project Location: ${data.project_location}` : null,
+      data.equipment_interest ? `Equipment Interest: ${data.equipment_interest}` : null,
       "",
       "Message:",
-      form.message,
+      data.message,
     ].filter(Boolean);
     const mailto = `mailto:${COMPANY.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
 
