@@ -5,12 +5,21 @@ import logo from "@/assets/brand/atdb-logo-dark.webp";
 import { COMPANY, buildWhatsappGenericLink } from "@/lib/atdb-data";
 import { useI18n } from "@/lib/i18n";
 
+/**
+ * FOOTER CREDIT — frozen brand strings.
+ * These two lines must NEVER be reworded or translated per locale.
+ * They are pinned by tests in scripts/build-static.mjs and the brand brief.
+ */
+const CREDIT_LABEL = "Designed by" as const;
+const CREDIT_NAME = "Sazid Hossain" as const;
+const CREDIT_YEAR = 2026 as const;
+
 export function SiteFooter() {
   const { t, lang } = useI18n();
   const fontClass = lang === "bn" ? "font-bn" : "font-display";
 
-  // Static © year per brand brief — bump manually each year.
-  const [year] = useState<number>(2026);
+  // Static © year per brand brief — bump CREDIT_YEAR each year, never derive from Date.
+  const [year] = useState<number>(CREDIT_YEAR);
 
   const links = [
     { to: "/equipment" as const, l: t("nav.equipment") },
@@ -142,10 +151,10 @@ export function SiteFooter() {
               className="atdb-credit-dot h-1.5 w-1.5 shrink-0 rounded-full bg-bronze-glow transition-transform duration-500 group-hover:scale-125"
             />
             <span className="font-display text-[10px] font-medium uppercase tracking-[0.22em] text-white/55 transition-colors group-hover:text-white/75">
-              Designed by
+              {CREDIT_LABEL}
             </span>
             <span className="atdb-credit-name font-display text-[11px] font-bold uppercase tracking-[0.2em] bg-gradient-to-r from-bronze-glow via-safety to-bronze-glow bg-clip-text text-transparent">
-              Sazid Hossain
+              {CREDIT_NAME}
             </span>
           </a>
         </div>

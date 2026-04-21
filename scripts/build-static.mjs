@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 /**
- * Postbuild: emit a single SPA shell index.html into dist/client/
- * and copy the result into dist/static/ for upload to Apache hosting.
+ * Postbuild: emit a single SPA shell index.html into dist/client/, mirror
+ * the result into dist/static/ for upload, then run a verification + SEO
+ * audit on the output. Fails the build (exit 1) on any missing requirement.
  *
- * Reads the TanStack Start manifest from dist/server/assets/ to discover
- * the hashed client entry, then writes a hand-crafted index.html that
- * bootstraps the SPA. .htaccess (already in dist/client/) handles
- * deep-link routing on Apache via the SPA fallback.
+ * RELATIVE PATHS: index.html uses "./assets/..." rather than "/assets/...",
+ * so the build can be deployed under any subdirectory (e.g. /site/) without
+ * rewriting URLs. The .htaccess SPA fallback works regardless of mount point
+ * because RewriteBase / is the default for fresh hosts; users hosting under a
+ * subdir should change RewriteBase in .htaccess accordingly.
  */
 import { readdir, readFile, writeFile, cp, rm, mkdir, stat } from "node:fs/promises";
 import { existsSync } from "node:fs";
@@ -17,36 +19,28 @@ const CLIENT = path.join(ROOT, "dist", "client");
 const SERVER_ASSETS = path.join(ROOT, "dist", "server", "assets");
 const OUT = path.join(ROOT, "dist", "static");
 
-if (!existsSync(CLIENT)) {
-  console.error("[build-static] dist/client not found — run `vite build` first.");
-  process.exit(1);
-}
+const fail = (msg) => { console.error(`\u001b[31m[build-static] ${msg}\u001b[0m`); process.exit(1); };
+const ok   = (msg) => console.log(`\u001b[32m[build-static] \u2713\u001b[0m ${msg}`);
+const warn = (msg) => console.warn(`\u001b[33m[build-static] \u26a0\u001b[0m ${msg}`);
+
+if (!existsSync(CLIENT)) fail("dist/client not found — run `vite build` first.");
 
 // 1. Discover client entry via TanStack Start manifest.
 const manifestFile = (await readdir(SERVER_ASSETS)).find((f) =>
   f.startsWith("_tanstack-start-manifest_v-")
 );
-if (!manifestFile) {
-  console.error("[build-static] Could not locate TanStack Start manifest.");
-  process.exit(1);
-}
+if (!manifestFile) fail("Could not locate TanStack Start manifest.");
 const manifestSrc = await readFile(path.join(SERVER_ASSETS, manifestFile), "utf8");
-const entryMatch = manifestSrc.match(/clientEntry:\s*"([^"]+)"/);
-if (!entryMatch) {
-  console.error("[build-static] Could not parse clientEntry from manifest.");
-  process.exit(1);
-}
-const clientEntry = entryMatch[1]; // e.g. "/assets/index-BOYHmOMT.js"
+const entryMatch = manifestSrc.match(/clientEntry:\s*"\/?([^"]+)"/);
+if (!entryMatch) fail("Could not parse clientEntry from manifest.");
+const clientEntryRel = entryMatch[1]; // e.g. "assets/index-XXXX.js"
 
 // 2. Discover the CSS bundle.
 const assetFiles = await readdir(path.join(CLIENT, "assets"));
 const cssFile = assetFiles.find((f) => f.endsWith(".css"));
-if (!cssFile) {
-  console.error("[build-static] No CSS bundle found in dist/client/assets.");
-  process.exit(1);
-}
+if (!cssFile) fail("No CSS bundle found in dist/client/assets.");
 
-// 3. Hand-crafted index.html — full SEO meta + SPA bootstrap.
+// 3. Hand-crafted index.html — full SEO meta + SPA bootstrap with RELATIVE paths.
 const html = `<!doctype html>
 <html lang="en">
   <head>
@@ -58,7 +52,7 @@ const html = `<!doctype html>
     <meta name="creator" content="Sazid Hossain — A SAZID HOSSAIN ARCHITECTURE" />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
     <meta name="theme-color" content="#0A1628" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="./favicon.ico" />
     <link rel="canonical" href="https://atdbtrade.com/" />
 
     <!-- Open Graph -->
@@ -76,9 +70,9 @@ const html = `<!doctype html>
     <meta name="twitter:description" content="Bangladesh's premier heavy equipment rental partner since 2000. Cranes, road rollers, excavators. Instant WhatsApp quotation." />
     <meta name="twitter:image" content="https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/ecfb4d6d-d5c3-4c14-84f1-820645e39b84" />
 
-    <!-- Styles + module preload -->
-    <link rel="stylesheet" href="/assets/${cssFile}" />
-    <link rel="modulepreload" href="${clientEntry}" />
+    <!-- Styles + module preload (relative paths so /site/ subdirs work) -->
+    <link rel="stylesheet" href="./assets/${cssFile}" />
+    <link rel="modulepreload" href="./${clientEntryRel}" />
 
     <!-- JSON-LD -->
     <script type="application/ld+json">
@@ -95,22 +89,94 @@ const html = `<!doctype html>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="${clientEntry}"></script>
+    <script type="module" src="./${clientEntryRel}"></script>
   </body>
 </html>
 `;
 
 await writeFile(path.join(CLIENT, "index.html"), html, "utf8");
-console.log(`[build-static] Wrote dist/client/index.html (entry=${clientEntry}, css=${cssFile})`);
+ok(`Wrote dist/client/index.html (entry=${clientEntryRel}, css=${cssFile})`);
 
 // 4. Mirror dist/client into dist/static/ as the deployable folder.
 if (existsSync(OUT)) await rm(OUT, { recursive: true, force: true });
 await mkdir(OUT, { recursive: true });
 await cp(CLIENT, OUT, { recursive: true });
-
-// Strip the .assetsignore (Cloudflare-only marker) from the upload bundle.
 const assetsIgnore = path.join(OUT, ".assetsignore");
 if (existsSync(assetsIgnore)) await rm(assetsIgnore);
 
+// =============================================================
+// 5. BUILD VERIFIER — fail loudly on missing critical artifacts.
+// =============================================================
+const required = [
+  "index.html",
+  ".htaccess",
+  "favicon.ico",
+  "robots.txt",
+  "sitemap.xml",
+  `assets/${cssFile}`,
+  clientEntryRel, // already starts with assets/
+];
+for (const rel of required) {
+  const p = path.join(OUT, rel);
+  if (!existsSync(p)) fail(`Missing required file in dist/static/: ${rel}`);
+}
+ok(`Verified ${required.length} required files exist in dist/static/`);
+
+const indexHtml = await readFile(path.join(OUT, "index.html"), "utf8");
+if (!indexHtml.includes(`./${clientEntryRel}`)) {
+  fail(`index.html does not reference the hashed client entry: ${clientEntryRel}`);
+}
+ok(`index.html references hashed client entry (./${clientEntryRel})`);
+
+const htaccess = await readFile(path.join(OUT, ".htaccess"), "utf8");
+if (!/RewriteRule\s+\^\s+index\.html\s+\[L\]/i.test(htaccess)) {
+  fail(".htaccess is missing the SPA fallback RewriteRule.");
+}
+ok(".htaccess SPA fallback rule is present");
+
+// =============================================================
+// 6. SEO META AUDIT — flag missing OG / Twitter / canonical tags.
+// =============================================================
+const seoChecks = [
+  { name: "title",                  re: /<title>[^<]+<\/title>/i },
+  { name: "meta description",       re: /<meta\s+name="description"\s+content="[^"]+"/i },
+  { name: "viewport",               re: /<meta\s+name="viewport"/i },
+  { name: "theme-color",            re: /<meta\s+name="theme-color"/i },
+  { name: "robots",                 re: /<meta\s+name="robots"/i },
+  { name: "canonical",              re: /<link\s+rel="canonical"\s+href="https?:\/\/[^"]+"/i },
+  { name: "favicon",                re: /<link\s+rel="icon"\s+href="[^"]+"/i },
+  { name: "og:type",                re: /<meta\s+property="og:type"/i },
+  { name: "og:title",               re: /<meta\s+property="og:title"/i },
+  { name: "og:description",         re: /<meta\s+property="og:description"/i },
+  { name: "og:image",               re: /<meta\s+property="og:image"/i },
+  { name: "og:site_name",           re: /<meta\s+property="og:site_name"/i },
+  { name: "og:locale",              re: /<meta\s+property="og:locale"\s+content="[^"]+"/i },
+  { name: "og:locale:alternate",    re: /<meta\s+property="og:locale:alternate"/i },
+  { name: "twitter:card",           re: /<meta\s+name="twitter:card"\s+content="summary_large_image"/i },
+  { name: "twitter:title",          re: /<meta\s+name="twitter:title"/i },
+  { name: "twitter:description",    re: /<meta\s+name="twitter:description"/i },
+  { name: "twitter:image",          re: /<meta\s+name="twitter:image"/i },
+  { name: "JSON-LD Organization",   re: /"@type":\s*"Organization"/ },
+];
+const seoMissing = seoChecks.filter((c) => !c.re.test(indexHtml));
+if (seoMissing.length) {
+  console.error("");
+  fail(`SEO audit failed — missing tags: ${seoMissing.map((m) => m.name).join(", ")}`);
+} else {
+  ok(`SEO audit passed — all ${seoChecks.length} tags present (OG, Twitter, canonical, JSON-LD)`);
+}
+
+// =============================================================
+// 7. SUBDIRECTORY COMPATIBILITY CHECK — no leading-slash asset refs.
+// =============================================================
+// Catch /assets/ or /favicon.ico that would break a /site/ deployment.
+const absAsset = /(?<=src=|href=)"\/(?!\/)(?!\?)/g;
+const offenders = indexHtml.match(absAsset);
+if (offenders) {
+  fail(`index.html contains ${offenders.length} absolute path(s) — breaks subdirectory deploys. Use './' prefix.`);
+}
+ok("All asset paths are relative — safe to deploy under a subdirectory");
+
 const stats = await stat(path.join(OUT, "index.html"));
-console.log(`[build-static] dist/static/ is ready (${stats.size} bytes index.html). Upload its contents to public_html/.`);
+console.log("");
+console.log(`\u001b[36m[build-static]\u001b[0m dist/static/ ready (${stats.size} bytes index.html). Upload contents to public_html/.`);
