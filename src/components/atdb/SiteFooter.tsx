@@ -109,7 +109,7 @@ export function SiteFooter() {
       <div className="relative border-t border-white/10">
         {/* Subtle bronze underglow to anchor the credit strip */}
         <div
-          aria-hidden
+          aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-bronze-glow/40 to-transparent"
         />
         <div className="container-page flex flex-col items-start justify-between gap-3 py-5 text-xs text-white/50 md:flex-row md:items-center">
@@ -123,27 +123,28 @@ export function SiteFooter() {
             target="_blank"
             rel="noopener noreferrer author"
             title="Sazid Hossain — Architect & Designer · Behance portfolio"
-            className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 backdrop-blur-md transition-all duration-500 hover:border-bronze-glow/40 hover:bg-white/[0.07] hover:shadow-[0_8px_28px_-8px_oklch(0.78_0.13_65/0.45)]"
+            aria-label="Designed by Sazid Hossain — opens Behance portfolio in a new tab"
+            className="atdb-credit-chip group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 backdrop-blur-md transition-all duration-500 hover:border-bronze-glow/40 hover:bg-white/[0.07] hover:shadow-[0_6px_22px_-10px_oklch(0.78_0.13_65/0.38)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze-glow/70 focus-visible:ring-offset-2 focus-visible:ring-offset-iron-deep"
           >
-            {/* Sheen sweep on hover */}
+            {/* Sheen sweep on hover — RTL-safe */}
             <span
-              aria-hidden
-              className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-[1100ms] ease-out group-hover:translate-x-full"
+              aria-hidden="true"
+              className="atdb-credit-sheen pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-white/12 to-transparent"
             />
             {/* Inner top highlight — glass meniscus */}
             <span
-              aria-hidden
+              aria-hidden="true"
               className="pointer-events-none absolute inset-x-3 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent"
             />
 
             <span
-              aria-hidden
-              className="h-1.5 w-1.5 shrink-0 rounded-full bg-bronze-glow shadow-[0_0_10px_2px_oklch(0.78_0.13_65/0.65)] transition-transform duration-500 group-hover:scale-125"
+              aria-hidden="true"
+              className="atdb-credit-dot h-1.5 w-1.5 shrink-0 rounded-full bg-bronze-glow transition-transform duration-500 group-hover:scale-125"
             />
             <span className="font-display text-[10px] font-medium uppercase tracking-[0.22em] text-white/55 transition-colors group-hover:text-white/75">
               Designed by
             </span>
-            <span className="font-display text-[11px] font-bold uppercase tracking-[0.2em] bg-gradient-to-r from-bronze-glow via-safety to-bronze-glow bg-[length:200%_100%] bg-clip-text text-transparent transition-[background-position] duration-700 group-hover:bg-[position:100%_0]">
+            <span className="atdb-credit-name font-display text-[11px] font-bold uppercase tracking-[0.2em] bg-gradient-to-r from-bronze-glow via-safety to-bronze-glow bg-clip-text text-transparent">
               Sazid Hossain
             </span>
           </a>
