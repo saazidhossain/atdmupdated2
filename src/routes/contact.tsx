@@ -44,31 +44,44 @@ function ContactPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrors({});
+
+    // Honeypot — if filled, silently "succeed" without doing anything.
+    if (form.website) {
+      setStatus("success");
+      return;
+    }
+
+    // Client-side validation matching the previous server schema.
+    const fe: Record<string, string> = {};
+    if (!form.name.trim() || form.name.trim().length < 2) fe.name = "Name is required";
+    if (!form.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) fe.email = "Valid email is required";
+    if (!form.message.trim() || form.message.trim().length < 10) fe.message = "Message must be at least 10 characters";
+    if (Object.keys(fe).length > 0) {
+      setErrors(fe);
+      setStatus("error");
+      return;
+    }
+
     setStatus("submitting");
 
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, source: "contact_page" }),
-      });
-      const data = await res.json().catch(() => ({}));
+    // Static-hosting friendly: open the user's mail client with a prefilled message.
+    const subject = `[ATDB Quote Request] ${form.name}${form.company ? ` — ${form.company}` : ""}`;
+    const bodyLines = [
+      `Name: ${form.name}`,
+      `Email: ${form.email}`,
+      form.phone ? `Phone: ${form.phone}` : null,
+      form.company ? `Company: ${form.company}` : null,
+      form.project_location ? `Project Location: ${form.project_location}` : null,
+      form.equipment_interest ? `Equipment Interest: ${form.equipment_interest}` : null,
+      "",
+      "Message:",
+      form.message,
+    ].filter(Boolean);
+    const mailto = `mailto:${COMPANY.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
 
-      if (res.status === 429) {
-        setStatus("rate_limited");
-        return;
-      }
-      if (!res.ok) {
-        if (data?.issues?.fieldErrors) {
-          const fe: Record<string, string> = {};
-          for (const [k, v] of Object.entries<string[]>(data.issues.fieldErrors)) {
-            if (v?.[0]) fe[k] = v[0];
-          }
-          setErrors(fe);
-        }
-        setStatus("error");
-        return;
-      }
+    // Open the mail client. Defer slightly so the "submitting" state is visible.
+    window.setTimeout(() => {
+      window.location.href = mailto;
       setStatus("success");
       setForm({
         name: "",
@@ -80,9 +93,7 @@ function ContactPage() {
         message: "",
         website: "",
       });
-    } catch {
-      setStatus("error");
-    }
+    }, 250);
   };
 
   return (
