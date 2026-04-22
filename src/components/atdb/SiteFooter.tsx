@@ -128,13 +128,20 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="relative border-t border-white/10">
+      {/*
+        The fixed WhatsApp FAB sits at bottom-right (~h-14 + 1rem inset on
+        mobile). Without bottom padding here, it visually overlaps the
+        designer credit chip on small screens. We add `pb-20 md:pb-0` to
+        reserve clearance on mobile, and constrain the chip to the start
+        on mobile so the right edge stays clear of the FAB.
+      */}
+      <div className="relative border-t border-white/10 pb-20 md:pb-0">
         {/* Subtle bronze underglow to anchor the credit strip */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-bronze-glow/40 to-transparent"
         />
-        <div className="container-page flex flex-col items-start justify-between gap-3 py-5 text-xs text-white/50 md:flex-row md:items-center">
+        <div className="container-page flex flex-col items-start justify-between gap-3 py-5 pr-24 text-xs text-white/50 md:flex-row md:items-center md:pr-0">
           {/* LEFT — frozen © line. Identical text across all locales. */}
           <p className="font-display">{FOOTER_LEFT(year)}</p>
 
