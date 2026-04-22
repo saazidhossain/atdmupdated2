@@ -60,11 +60,11 @@ export const Route = createFileRoute("/projects")({
     meta: [
       { title: "Executed Projects — ATDB Trade International" },
       { name: "description", content: "ATDB's portfolio: BRT Airport-Gazipur, Jamuna Bridge Contract 1, RTIP-2 Ghatail, Centeon Pharma, Pharmacil, Pharma Ashia, AMC Knit Composite, SMC ORS, Nassa Super Garments — 14 executed heavy-engineering & civil projects across Bangladesh." },
-      { property: "og:title", content: "ATDB Trade International — Executed Projects Portfolio" },
+      { property: "og:title", content: "Project Portfolio | ATDB Trade International" },
       { property: "og:description", content: "14 executed projects across mega-infrastructure, industrial, roadways and specialised civil works." },
       { property: "og:image", content: HERO_PROJECT_IMAGE },
       ...twitterMeta({
-        title: "ATDB Trade International — Executed Projects Portfolio",
+        title: "Project Portfolio | ATDB Trade International",
         description: "14 executed projects across mega-infrastructure, industrial, roadways and specialised civil works.",
         image: HERO_PROJECT_IMAGE,
       }),

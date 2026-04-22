@@ -18,9 +18,9 @@ export const Route = createFileRoute("/contact")({
     meta: [
       { title: CONTACT_TITLE },
       { name: "description", content: CONTACT_DESC },
-      { property: "og:title", content: "Contact ATDB Trade International" },
+      { property: "og:title", content: "Contact & Get a Quote | ATDB Trade International" },
       { property: "og:description", content: CONTACT_DESC },
-      ...twitterMeta({ title: "Contact ATDB Trade International", description: CONTACT_DESC }),
+      ...twitterMeta({ title: "Contact & Get a Quote | ATDB Trade International", description: CONTACT_DESC }),
     ],
     links: [{ rel: "canonical", href: canonical("/contact") }],
   }),
