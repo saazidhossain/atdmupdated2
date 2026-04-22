@@ -549,9 +549,32 @@ body[data-shimmer="off"] .atdb-skeleton-shimmer::after {
 
 /* Animated gold shimmer on the name. Slow and refined — not flashy. */
 .atdb-credit-name {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.2em;
   background-size: 220% 100%;
   background-position: 0% 50%;
   animation: atdb-credit-shimmer 7s ease-in-out infinite;
+  letter-spacing: 0.14em;
+}
+
+.atdb-credit-name-strong {
+  background: linear-gradient(90deg, var(--color-bronze-glow), var(--color-safety), var(--color-bronze-glow));
+  background-size: 220% 100%;
+  background-position: 0% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 18px oklch(0.78 0.13 82 / 0.18);
+  animation: atdb-credit-shimmer 7s ease-in-out infinite;
+}
+
+@media (min-width: 768px) {
+  .atdb-credit-name {
+    letter-spacing: 0.18em;
+  }
 }
 @keyframes atdb-credit-shimmer {
   0%, 100% { background-position: 0% 50%; }
