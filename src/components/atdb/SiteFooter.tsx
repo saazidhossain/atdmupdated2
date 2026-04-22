@@ -7,12 +7,15 @@ import { useI18n } from "@/lib/i18n";
 
 /**
  * FOOTER CREDIT — frozen brand strings.
- * These two lines must NEVER be reworded or translated per locale.
+ * These strings are LOCKED — never reword or translate per locale.
  * They are pinned by tests in scripts/build-static.mjs and the brand brief.
  * The © year auto-rolls forward via new Date().getFullYear() (min 2026).
+ *
+ * IMPORTANT: TIN/VAT must NOT appear in the footer.
+ * They live only on /about under the "Legal & Compliance" subsection.
  */
-const CREDIT_LABEL = "Designed by" as const;
-const CREDIT_NAME = "Sazid Hossain" as const;
+const CREDIT_EN = "A SAZID HOSSAIN ARCHITECTURE" as const;
+const CREDIT_BN = "একটি সাজিদ হোসেন স্থাপত্য" as const;
 const CREDIT_YEAR_BASE = 2026 as const;
 
 export function SiteFooter() {
@@ -42,7 +45,6 @@ export function SiteFooter() {
           <p className={`mt-5 max-w-xs text-sm leading-relaxed text-white/65 ${fontClass}`}>
             {t("footer.tagline")}
           </p>
-          <p className="mt-4 text-xs text-white/50">TIN {COMPANY.tin} · VAT {COMPANY.vat}</p>
         </div>
 
         <div>
@@ -151,11 +153,12 @@ export function SiteFooter() {
               aria-hidden="true"
               className="atdb-credit-dot h-1.5 w-1.5 shrink-0 rounded-full bg-bronze-glow transition-transform duration-500 group-hover:scale-125"
             />
-            <span className="font-display text-[10px] font-medium uppercase tracking-[0.22em] text-white/55 transition-colors group-hover:text-white/75">
-              {CREDIT_LABEL}
-            </span>
             <span className="atdb-credit-name font-display text-[11px] font-bold uppercase tracking-[0.2em] bg-gradient-to-r from-bronze-glow via-safety to-bronze-glow bg-clip-text text-transparent">
-              {CREDIT_NAME}
+              {CREDIT_EN}
+            </span>
+            <span aria-hidden="true" className="text-[10px] text-white/35">/</span>
+            <span lang="bn" className="font-bn text-[11px] font-semibold tracking-wide text-white/70 transition-colors group-hover:text-white/90">
+              {CREDIT_BN}
             </span>
           </a>
         </div>

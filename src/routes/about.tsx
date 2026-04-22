@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Layout } from "@/components/atdb/Layout";
 import { COMPANY } from "@/lib/atdb-data";
-import { ShieldCheck, FileCheck, Building2, Leaf } from "lucide-react";
+import { ShieldCheck, FileCheck, Building2, Leaf, Scale, BadgeCheck, Receipt, Stamp } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/about")({
@@ -27,11 +27,16 @@ function AboutPage() {
     { icon: Leaf, t: t("about.value.responsibility.t"), d: t("about.value.responsibility.d") },
   ];
 
-  const CREDENTIALS: Array<[string, string]> = [
-    [t("about.cred.tin"), COMPANY.tin],
-    [t("about.cred.vat"), COMPANY.vat],
-    [t("about.cred.inspection"), t("spec.val.cis")],
-    [t("about.cred.class"), t("about.cred.classV")],
+  /**
+   * LEGAL & COMPLIANCE — single source of truth on the entire site for
+   * tax and certification identifiers. Do NOT mirror these values into
+   * the footer, contact page, or any other surface.
+   */
+  const LEGAL: Array<{ icon: typeof Receipt; label: string; value: string; mono?: boolean }> = [
+    { icon: Receipt, label: t("about.cred.tin"), value: COMPANY.tin, mono: true },
+    { icon: Stamp,   label: t("about.cred.vat"), value: COMPANY.vat, mono: true },
+    { icon: BadgeCheck, label: t("about.cred.inspection"), value: t("spec.val.cis") },
+    { icon: Scale,   label: t("about.cred.class"), value: t("about.cred.classV") },
   ];
 
   return (
@@ -49,33 +54,69 @@ function AboutPage() {
       </section>
 
       <section className="bg-background py-20">
-        <div className="container-page grid gap-12 lg:grid-cols-2">
-          <div>
+        <div className="container-page grid items-start gap-10 lg:grid-cols-5 lg:gap-12">
+          {/* Leadership — 3 cols */}
+          <div className="lg:col-span-3">
             <p className={`eyebrow ${lang === "bn" ? "font-bn" : ""}`}>{t("about.leadership")}</p>
-            <h2 className={`mt-2 text-3xl font-bold text-iron ${fontClass}`}>{t("about.leadership.title")}</h2>
-            <div className="mt-8 space-y-6">
-              <div className="rounded-md border border-border bg-card p-6 shadow-card border-safety-top">
-                <p className={`text-xs uppercase tracking-[0.18em] text-muted-foreground ${fontClass}`}>{t("about.role.proprietor")}</p>
-                <p className="mt-1 font-display text-xl font-semibold text-iron">{COMPANY.proprietor}</p>
-              </div>
-              <div className="rounded-md border border-border bg-card p-6 shadow-card border-safety-top">
-                <p className={`text-xs uppercase tracking-[0.18em] text-muted-foreground ${fontClass}`}>{t("about.role.ceo")}</p>
-                <p className="mt-1 font-display text-xl font-semibold text-iron">{COMPANY.ceo}</p>
-              </div>
-            </div>
-          </div>
-          <div>
-            <p className={`eyebrow ${lang === "bn" ? "font-bn" : ""}`}>{t("about.credentials")}</p>
-            <h2 className={`mt-2 text-3xl font-bold text-iron ${fontClass}`}>{t("about.credentials.title")}</h2>
-            <dl className="mt-8 divide-y divide-border rounded-md border border-border bg-card shadow-card">
-              {CREDENTIALS.map(([k, v]) => (
-                <div key={k} className="flex items-start justify-between gap-6 px-6 py-4">
-                  <dt className={`text-sm font-medium text-muted-foreground ${fontClass}`}>{k}</dt>
-                  <dd className={`text-right text-sm font-semibold text-iron ${fontClass}`}>{v}</dd>
+            <h2 className={`mt-2 text-3xl font-bold text-iron md:text-4xl ${fontClass}`}>{t("about.leadership.title")}</h2>
+            <div className="mt-8 grid gap-5 sm:grid-cols-2">
+              {[
+                { role: t("about.role.proprietor"), name: COMPANY.proprietor },
+                { role: t("about.role.ceo"), name: COMPANY.ceo },
+              ].map((p) => (
+                <div
+                  key={p.role}
+                  className="group relative overflow-hidden rounded-xl border border-iron/10 bg-white/60 p-6 shadow-card backdrop-blur-md transition-all duration-500 hover:-translate-y-1 hover:border-safety/40 hover:bg-white/75 hover:shadow-cta"
+                >
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-bronze-glow/60 to-transparent"
+                  />
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-1000 ease-out group-hover:translate-x-full"
+                  />
+                  <p className={`text-[11px] uppercase tracking-[0.2em] text-safety ${fontClass}`}>{p.role}</p>
+                  <p className="mt-2 font-display text-xl font-semibold text-iron">{p.name}</p>
                 </div>
               ))}
-            </dl>
+            </div>
           </div>
+
+          {/* Legal & Compliance — 2 cols.
+              SINGLE SOURCE OF TRUTH for TIN / VAT on the entire site. */}
+          <aside className="lg:col-span-2">
+            <p className={`eyebrow ${lang === "bn" ? "font-bn" : ""}`}>{t("about.legal.eyebrow")}</p>
+            <h2 className={`mt-2 text-3xl font-bold text-iron md:text-4xl ${fontClass}`}>{t("about.legal.title")}</h2>
+
+            <div className="mt-8 overflow-hidden rounded-xl border border-iron/10 bg-gradient-to-br from-white/80 to-white/40 shadow-card backdrop-blur-xl">
+              <span
+                aria-hidden
+                className="pointer-events-none block h-px bg-gradient-to-r from-transparent via-bronze-glow/70 to-transparent"
+              />
+              <dl className="divide-y divide-iron/5">
+                {LEGAL.map((row) => (
+                  <div key={row.label} className="group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-white/60">
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-md border border-iron/10 bg-white/70 text-safety transition-colors group-hover:border-safety/40 group-hover:bg-white/95">
+                      <row.icon className="h-4 w-4" strokeWidth={2.2} />
+                    </span>
+                    <dt className={`text-xs uppercase tracking-[0.18em] text-muted-foreground ${fontClass}`}>{row.label}</dt>
+                    <dd
+                      className={`ml-auto text-right text-sm font-semibold text-iron ${
+                        row.mono ? "font-mono tracking-wide" : fontClass
+                      }`}
+                    >
+                      {row.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <p className={`mt-3 text-xs leading-relaxed text-muted-foreground ${fontClass}`}>
+              {t("about.legal.note")}
+            </p>
+          </aside>
         </div>
       </section>
 

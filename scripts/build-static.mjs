@@ -177,6 +177,44 @@ if (offenders) {
 }
 ok("All asset paths are relative — safe to deploy under a subdirectory");
 
+// =============================================================
+// 8. SOURCE-LEVEL GUARDS — footer credit + TIN/VAT placement.
+// =============================================================
+const footerSrc = await readFile(path.join(ROOT, "src/components/atdb/SiteFooter.tsx"), "utf8");
+
+// Required frozen credit strings (left-side © template + right-side credit).
+const REQUIRED_FOOTER = [
+  "A SAZID HOSSAIN ARCHITECTURE",
+  "একটি সাজিদ হোসেন স্থাপত্য",
+  "© {year} {COMPANY.name}. {t(\"footer.rights\")}",
+];
+for (const needle of REQUIRED_FOOTER) {
+  if (!footerSrc.includes(needle)) {
+    fail(`Footer is missing locked string: \`${needle}\``);
+  }
+}
+ok("Footer copyright + designer credit strings are intact");
+
+// TIN / VAT must live ONLY in About. Any other surface is a leak.
+const TIN = "138463501804";
+const VAT = "5021075252";
+const surfaces = [
+  "src/components/atdb/SiteFooter.tsx",
+  "src/routes/contact.tsx",
+  "src/routes/index.tsx",
+  "src/routes/projects.tsx",
+  "src/routes/equipment.index.tsx",
+];
+for (const rel of surfaces) {
+  const p = path.join(ROOT, rel);
+  if (!existsSync(p)) continue;
+  const src = await readFile(p, "utf8");
+  if (src.includes(TIN) || src.includes(VAT) || /COMPANY\.(tin|vat)/.test(src)) {
+    fail(`${rel} references TIN/VAT — must live only on /about (Legal & Compliance).`);
+  }
+}
+ok("TIN / VAT scoped to /about → Legal & Compliance only");
+
 const stats = await stat(path.join(OUT, "index.html"));
 console.log("");
 console.log(`\u001b[36m[build-static]\u001b[0m dist/static/ ready (${stats.size} bytes index.html). Upload contents to public_html/.`);
