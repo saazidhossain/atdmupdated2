@@ -32,6 +32,7 @@ function toCartItem(eq: Equipment, lang: "en" | "bn"): CartItem {
     id: eq.id,
     name: eq.name,
     capacity: eq.capacity,
+    qty: 1,
     category: eq.category,
     waLink: buildWhatsappRentLink(eq, lang),
   };
@@ -48,11 +49,12 @@ function normalizeItems(raw: unknown): CartItem[] {
         id: value.id,
         name: value.name,
         capacity: value.capacity,
+        qty: typeof value.qty === "number" && value.qty > 0 ? value.qty : 1,
         category: value.category,
         waLink: value.waLink,
       } satisfies CartItem;
     })
-    .filter((item): item is CartItem => Boolean(item));
+    .filter((item): item is CartItem => item !== null);
 }
 
 export function CartProvider({ children }: { children: ReactNode }) {
