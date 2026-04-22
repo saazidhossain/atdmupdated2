@@ -195,25 +195,51 @@ for (const needle of REQUIRED_FOOTER) {
 }
 ok("Footer copyright + designer credit strings are intact");
 
-// TIN / VAT must live ONLY in About. Any other surface is a leak.
+// =============================================================
+// 8b. TIN / VAT BUNDLE GREP — fail if literals leak into dist/static/.
+// =============================================================
+// The marketing site no longer renders TIN/VAT anywhere. If either literal
+// appears in any built file under dist/static/, fail the build.
+// EXCEPTION: should the team ever reintroduce these on /about, the matching
+// hashed chunk filename starts with "about-" (TanStack code-splitter naming)
+// and is the ONLY allowed location. Any other hit is a regression.
 const TIN = "138463501804";
 const VAT = "5021075252";
-const surfaces = [
-  "src/components/atdb/SiteFooter.tsx",
-  "src/routes/contact.tsx",
-  "src/routes/index.tsx",
-  "src/routes/projects.tsx",
-  "src/routes/equipment.index.tsx",
-];
-for (const rel of surfaces) {
-  const p = path.join(ROOT, rel);
-  if (!existsSync(p)) continue;
-  const src = await readFile(p, "utf8");
-  if (src.includes(TIN) || src.includes(VAT) || /COMPANY\.(tin|vat)/.test(src)) {
-    fail(`${rel} references TIN/VAT — must live only on /about (Legal & Compliance).`);
+
+/** Recursively walk dist/static/ collecting text-readable file paths. */
+const TEXT_EXT = new Set([".html", ".js", ".mjs", ".css", ".json", ".txt", ".xml", ".svg", ".map", ".webmanifest", ".htaccess"]);
+async function walk(dir) {
+  const out = [];
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) { out.push(...await walk(full)); continue; }
+    const ext = path.extname(entry.name).toLowerCase();
+    if (TEXT_EXT.has(ext) || entry.name === ".htaccess") out.push(full);
   }
+  return out;
 }
-ok("TIN / VAT scoped to /about → Legal & Compliance only");
+
+const isAllowedAboutChunk = (rel) => /(^|\/)assets\/about-[A-Za-z0-9_-]+\.js$/.test(rel);
+const offenderHits = [];
+for (const file of await walk(OUT)) {
+  const rel = path.relative(OUT, file).replaceAll("\\", "/");
+  const text = await readFile(file, "utf8").catch(() => "");
+  const hasTin = text.includes(TIN);
+  const hasVat = text.includes(VAT);
+  if (!hasTin && !hasVat) continue;
+  if (isAllowedAboutChunk(rel)) {
+    warn(`TIN/VAT present in About chunk (${rel}) — allowed by exception list.`);
+    continue;
+  }
+  offenderHits.push(`${rel}${hasTin ? " [TIN]" : ""}${hasVat ? " [VAT]" : ""}`);
+}
+if (offenderHits.length) {
+  fail(
+    `TIN/VAT leaked into dist/static/ (${offenderHits.length} file(s)):\n  - ` +
+    offenderHits.join("\n  - ")
+  );
+}
+ok("TIN / VAT not present in dist/static/ (allowed only inside the About chunk if reintroduced)");
 
 // =============================================================
 // 9. FOOTER CHECKSUM — left + right strings must match per locale.
