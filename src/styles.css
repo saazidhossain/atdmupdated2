@@ -555,3 +555,101 @@
     background: oklch(1 0 0 / 0.95) !important;
   }
 }
+
+/* ----------------------------------------------------------------------
+   MOBILE / TOUCH TUNING
+   ----------------------------------------------------------------------
+   On small screens and touch-primary devices the desktop motion is too
+   loud — sticky :hover states linger after a tap, the 4px lift jitters
+   on scroll-momentum, and the breathing ring keeps repainting which
+   hurts battery. We dial each utility down without removing it:
+     • shorter durations (snappier feel on touch)
+     • smaller lift (-2px instead of -4px)
+     • no ring-breathe loop (one-shot fade only)
+     • no gloss-sweep on touch (prevents stuck shimmer after tap)
+     • lighter backdrop-filter (cheaper for mobile GPUs)
+   The overrides cascade after the base rules so desktop is unaffected.
+   ---------------------------------------------------------------------- */
+
+/* Touch-primary devices (no fine pointer): kill sticky :hover effects. */
+@media (hover: none) {
+  /* Press-only feedback — the lift on :hover would stay stuck after tap. */
+  .atdb-clay:hover,
+  .atdb-clay:focus-within {
+    transform: none;
+    box-shadow:
+      0 1px 0 0 oklch(1 0 0 / 0.6) inset,
+      0 18px 40px -28px oklch(0.16 0.04 255 / 0.45),
+      0 6px 14px -10px oklch(0.16 0.04 255 / 0.18);
+  }
+  /* Tactile press feedback only — short, immediate. */
+  .atdb-clay:active {
+    transform: translateY(-1px) scale(0.995);
+    transition-duration: 120ms;
+  }
+  /* Suppress the diagonal shimmer — it would freeze mid-sweep after a tap. */
+  .atdb-gloss-sweep::after,
+  .group:hover > .atdb-gloss-sweep::after,
+  .group:focus-visible > .atdb-gloss-sweep::after,
+  .atdb-gloss-sweep:hover::after {
+    transform: translateX(-120%);
+    transition: none;
+  }
+  /* Ring stays invisible on touch — no value without a real hover state. */
+  .atdb-ring-glow:hover::before,
+  .atdb-ring-glow:focus-within::before,
+  .group:hover > .atdb-ring-glow::before {
+    opacity: 0;
+    animation: none;
+  }
+  /* Tilt doesn't survive tap interactions cleanly — flatten it. */
+  .atdb-tilt:hover {
+    transform: none;
+  }
+}
+
+/* Small viewports (≤640px): tighten timings + soften lift even when
+   a fine pointer is available (Surface, iPad with mouse, etc.). */
+@media (max-width: 640px) {
+  .atdb-clay {
+    transition:
+      transform   320ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow  320ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 220ms ease;
+  }
+  .atdb-clay:hover,
+  .atdb-clay:focus-within {
+    transform: translateY(-2px);
+    box-shadow:
+      0 1px 0 0 oklch(1 0 0 / 0.65) inset,
+      0 18px 36px -26px oklch(0.16 0.04 255 / 0.45),
+      0 6px 14px -10px oklch(0.78 0.13 82 / 0.18);
+  }
+  .atdb-gloss-sweep::after {
+    transition: transform 720ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  /* One-shot fade in, no infinite breathe loop on small screens. */
+  .atdb-ring-glow:hover::before,
+  .atdb-ring-glow:focus-within::before,
+  .group:hover > .atdb-ring-glow::before {
+    animation: none;
+  }
+  .atdb-tilt {
+    transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .atdb-tilt:hover {
+    transform: perspective(900px) rotateX(0.6deg) rotateY(-0.6deg) translateY(-1px);
+  }
+  /* Cheaper blur for mobile GPUs — the meniscus highlight still reads. */
+  .atdb-fluid-glass {
+    backdrop-filter: blur(10px) saturate(130%);
+    -webkit-backdrop-filter: blur(10px) saturate(130%);
+  }
+  /* Shorter reveal on small screens so above-the-fold content settles fast. */
+  .atdb-reveal {
+    transition:
+      opacity   480ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translateY(8px);
+  }
+}
