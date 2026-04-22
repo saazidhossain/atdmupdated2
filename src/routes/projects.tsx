@@ -6,6 +6,7 @@ import { WhatsappButton } from "@/components/atdb/WhatsappButton";
 import { useI18n, TRANSLATIONS } from "@/lib/i18n";
 import { buildWhatsappGenericLink } from "@/lib/atdb-data";
 import { PROJECT_CATEGORIES, PROJECTS, HERO_PROJECT_IMAGE, type ProjectCategoryKey } from "@/lib/projects-data";
+import { canonical, twitterMeta } from "@/lib/seo";
 
 // Category-coded badge palette — Infrastructure (blue), Industrial (amber),
 // Roads (gold-bronze), Civil (green). Brand-aligned, accessible contrast.
@@ -62,8 +63,13 @@ export const Route = createFileRoute("/projects")({
       { property: "og:title", content: "ATDB Trade International — Executed Projects Portfolio" },
       { property: "og:description", content: "14 executed projects across mega-infrastructure, industrial, roadways and specialised civil works." },
       { property: "og:image", content: HERO_PROJECT_IMAGE },
-      { name: "twitter:image", content: HERO_PROJECT_IMAGE },
+      ...twitterMeta({
+        title: "ATDB Trade International — Executed Projects Portfolio",
+        description: "14 executed projects across mega-infrastructure, industrial, roadways and specialised civil works.",
+        image: HERO_PROJECT_IMAGE,
+      }),
     ],
+    links: [{ rel: "canonical", href: canonical("/projects") }],
     scripts: [
       {
         type: "application/ld+json",

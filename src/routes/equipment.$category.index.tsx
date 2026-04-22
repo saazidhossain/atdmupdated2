@@ -5,6 +5,7 @@ import { Layout } from "@/components/atdb/Layout";
 import { EquipmentCard, equipmentGridVariants } from "@/components/atdb/EquipmentCard";
 import { CATEGORIES, getCategoryFleet, type EquipmentCategory } from "@/lib/atdb-data";
 import { useI18n } from "@/lib/i18n";
+import { canonical, twitterMeta, breadcrumbLd } from "@/lib/seo";
 
 const validCategories = Object.keys(CATEGORIES) as EquipmentCategory[];
 
@@ -32,14 +33,30 @@ export const Route = createFileRoute("/equipment/$category/")({
   head: ({ params }) => {
     const cat = CATEGORIES[params.category as EquipmentCategory];
     if (!cat) return { meta: [{ title: "Equipment — ATDB" }] };
+    const title = `${cat.label} — ATDB Trade International`;
+    const desc = `${cat.label} for rent in Bangladesh. ${cat.tagline}. Inspection-certified, instant WhatsApp quotation.`;
+    const ogDesc = `${cat.tagline}. Get a WhatsApp quote in minutes.`;
     return {
       meta: [
-        { title: `${cat.label} — ATDB Trade International` },
-        { name: "description", content: `${cat.label} for rent in Bangladesh. ${cat.tagline}. Inspection-certified, instant WhatsApp quotation.` },
-        { property: "og:title", content: `${cat.label} — ATDB Trade International` },
-        { property: "og:description", content: `${cat.tagline}. Get a WhatsApp quote in minutes.` },
+        { title },
+        { name: "description", content: desc },
+        { property: "og:title", content: title },
+        { property: "og:description", content: ogDesc },
         { property: "og:image", content: cat.image },
-        { name: "twitter:image", content: cat.image },
+        ...twitterMeta({ title, description: ogDesc, image: cat.image }),
+      ],
+      links: [{ rel: "canonical", href: canonical(`/equipment/${params.category}`) }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(
+            breadcrumbLd([
+              { name: "Home", path: "/" },
+              { name: "Equipment", path: "/equipment" },
+              { name: cat.label, path: `/equipment/${params.category}` },
+            ]),
+          ),
+        },
       ],
     };
   },
