@@ -193,7 +193,7 @@ function EquipmentIndex() {
 
           <p className={`mt-4 text-xs text-muted-foreground ${fontClass}`}>
             {t("eq.results.count")} <span className="font-semibold text-iron">{filtered.length}</span>{" "}
-            {t("eq.results.of")} <span className="font-semibold text-iron">{FLEET.length}</span> {t("eq.results.units")}
+            {t("eq.results.of")} <span className="font-semibold text-iron">{fleet.length}</span> {t("eq.results.units")}
           </p>
         </div>
       </section>
