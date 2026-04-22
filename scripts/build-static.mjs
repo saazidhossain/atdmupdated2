@@ -194,6 +194,17 @@ const HTML_ATTR_PATTERNS = [
 const ALLOWED_PROTOCOLS = /^(?:https?:|data:|blob:|mailto:|tel:|sms:|whatsapp:|#)/i;
 const RELATIVE_OK = /^(?:\.\.?\/|[A-Za-z0-9_\-]+(?:\/|$))/; // ./x, ../x, x/y, foo.js
 
+/** Recursively walk a directory and return every file path. */
+async function walkAll(dir) {
+  const out = [];
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) { out.push(...await walkAll(full)); continue; }
+    out.push(full);
+  }
+  return out;
+}
+
 const htmlFiles = (await walkAll(OUT)).filter((f) => f.toLowerCase().endsWith(".html"));
 if (!htmlFiles.length) fail("No .html files found in dist/static/.");
 
