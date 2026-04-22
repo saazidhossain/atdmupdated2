@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Search, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Layout } from "@/components/atdb/Layout";
 import { EquipmentCard, equipmentGridVariants } from "@/components/atdb/EquipmentCard";
+import { EquipmentGridSkeleton } from "@/components/atdb/Skeletons";
 import { CATEGORIES, FLEET, type EquipmentCategory } from "@/lib/atdb-data";
 import { useI18n } from "@/lib/i18n";
 
@@ -38,6 +39,14 @@ function EquipmentIndex() {
   const [query, setQuery] = useState("");
   const [cat, setCat] = useState<CatFilter>("all");
   const [sort, setSort] = useState<SortKey>("capacity");
+  // Brief skeleton on first paint while images warm up + filter pipeline
+  // settles. Gives the grid a consistent first impression instead of a
+  // jarring jump from empty → fully populated.
+  const [hydrating, setHydrating] = useState(true);
+  useEffect(() => {
+    const id = setTimeout(() => setHydrating(false), 380);
+    return () => clearTimeout(id);
+  }, []);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -158,7 +167,9 @@ function EquipmentIndex() {
 
       <section className="bg-muted/40 py-16 md:py-20">
         <div className="container-page">
-          {filtered.length === 0 ? (
+          {hydrating ? (
+            <EquipmentGridSkeleton count={6} />
+          ) : filtered.length === 0 ? (
             <div className="rounded-md border border-dashed border-border bg-card py-20 text-center">
               <p className={`text-base font-semibold text-iron ${fontClass}`}>{t("eq.results.empty")}</p>
               <button
