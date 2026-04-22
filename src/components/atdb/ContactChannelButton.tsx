@@ -156,7 +156,7 @@ export function ContactChannelButton({
         whileHover={{ y: -2, scale: 1.005 }}
         whileTap={{ scale: 0.99 }}
         transition={{ type: "spring", stiffness: 280, damping: 22 }}
-        className={`group relative flex items-center gap-3 overflow-hidden rounded-md border border-border bg-card px-4 py-3.5 shadow-card transition-colors ${accent.ringHover} ${className}`}
+        className={`atdb-premium-card group relative flex items-center gap-3 overflow-hidden rounded-md px-4 py-3.5 ${accent.ringHover} ${className}`}
       >
         <span
           aria-hidden
@@ -182,7 +182,7 @@ export function ContactChannelButton({
             {children}
           </span>
           {sublabel && (
-            <span className={`mt-0.5 truncate text-xs text-muted-foreground ${fontClass}`}>{sublabel}</span>
+            <span className={`mt-1 truncate text-xs text-muted-foreground ${fontClass}`}>{sublabel}</span>
           )}
         </div>
       </motion.a>
