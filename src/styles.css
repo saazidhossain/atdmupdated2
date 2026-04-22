@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Hind+Siliguri:wght@400;500;600;700&display=swap');
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
@@ -6,9 +6,9 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * ATDB Trade International — Design System
- * Direction: Premium corporate trade-house. Deep navy + gold glassmorphism.
- * Heritage typography (Playfair Display). 8pt grid. Inter body, Noto Bengali fallback.
+ * ATDB Trade International — Brand System
+ * Direction: deep-navy industrial authority with restrained amber accents.
+ * Typography: Cormorant Garamond display, DM Sans UI/body, JetBrains Mono IDs.
  */
 
 @theme inline {
@@ -37,6 +37,10 @@
   --color-ring: var(--ring);
   --color-iron: var(--iron);
   --color-iron-deep: var(--iron-deep);
+  --color-atdb-navy: var(--atdb-navy);
+  --color-atdb-navy-mid: var(--atdb-navy-mid);
+  --color-atdb-navy-light: var(--atdb-navy-light);
+  --color-atdb-navy-card: var(--atdb-navy-card);
   --color-bronze: var(--bronze);
   --color-bronze-glow: var(--bronze-glow);
   --color-safety: var(--safety);
@@ -44,27 +48,81 @@
   --color-steel: var(--steel);
   --color-whatsapp: var(--whatsapp);
   --color-success: var(--success);
-  --font-display: 'Playfair Display', Georgia, serif;
-  --font-body: 'Inter', system-ui, sans-serif;
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-amber: var(--text-amber);
+  --color-badge-infra: var(--badge-infra);
+  --color-badge-infra-border: var(--badge-infra-border);
+  --color-badge-infra-text: var(--badge-infra-text);
+  --color-badge-industry: var(--badge-industry);
+  --color-badge-industry-border: var(--badge-industry-border);
+  --color-badge-industry-text: var(--badge-industry-text);
+  --color-badge-civil: var(--badge-civil);
+  --color-badge-civil-border: var(--badge-civil-border);
+  --color-badge-civil-text: var(--badge-civil-text);
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
   --font-bn: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+  --font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', monospace;
 }
 
 :root {
   --radius: 0.5rem;
 
+  --atdb-navy: oklch(0.19 0.03 255);
+  --atdb-navy-mid: oklch(0.23 0.038 255);
+  --atdb-navy-light: oklch(0.28 0.04 255);
+  --atdb-navy-card: oklch(0.205 0.034 255);
+  --atdb-amber: oklch(0.74 0.12 78);
+  --atdb-amber-light: oklch(0.8 0.11 82);
+  --atdb-amber-dark: oklch(0.64 0.1 74);
+  --atdb-amber-glow: oklch(0.74 0.12 78 / 0.18);
+  --atdb-amber-mist: oklch(0.74 0.12 78 / 0.08);
+
+  --glass-bg: oklch(1 0 0 / 0.045);
+  --glass-bg-hover: oklch(1 0 0 / 0.075);
+  --glass-border: oklch(1 0 0 / 0.10);
+  --glass-border-hover: oklch(0.74 0.12 78 / 0.40);
+  --glass-shadow: 0 8px 32px oklch(0 0 0 / 0.35);
+  --glass-shadow-hover: 0 20px 60px oklch(0 0 0 / 0.45), 0 0 30px oklch(0.74 0.12 78 / 0.12);
+
+  --text-primary: oklch(0.985 0 0);
+  --text-secondary: oklch(0.985 0 0 / 0.70);
+  --text-muted: oklch(0.985 0 0 / 0.45);
+  --text-amber: var(--atdb-amber);
+
+  --badge-infra: oklch(0.58 0.12 250 / 0.15);
+  --badge-infra-border: oklch(0.68 0.14 250 / 0.50);
+  --badge-infra-text: oklch(0.78 0.12 250);
+  --badge-industry: oklch(0.74 0.12 78 / 0.15);
+  --badge-industry-border: oklch(0.74 0.12 78 / 0.50);
+  --badge-industry-text: var(--atdb-amber);
+  --badge-civil: oklch(0.72 0.16 145 / 0.15);
+  --badge-civil-border: oklch(0.72 0.16 145 / 0.50);
+  --badge-civil-text: oklch(0.82 0.15 145);
+
+  --text-hero: clamp(2.75rem, 6vw, 5.5rem);
+  --text-display: clamp(2rem, 4vw, 3.25rem);
+  --text-section: clamp(1.5rem, 3vw, 2rem);
+  --text-title: clamp(1.1rem, 2vw, 1.35rem);
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-micro: 0.75rem;
+
   /* Deep Navy — primary brand surface (#0A1628 family) */
-  --iron: oklch(0.22 0.04 255);
-  --iron-deep: oklch(0.16 0.04 255);
+  --iron: var(--atdb-navy-mid);
+  --iron-deep: var(--atdb-navy);
   --steel: oklch(0.55 0.02 250);
 
   /* Gold accents — heritage trade-house gilt (#C9A84C → #A8893D) */
-  --bronze: oklch(0.66 0.12 80);          /* deeper gold */
-  --bronze-glow: oklch(0.78 0.13 82);     /* luminous gold */
+  --bronze: var(--atdb-amber-dark);
+  --bronze-glow: var(--atdb-amber-light);
 
   /* "Safety" token kept for backward-compat — re-mapped to gold so existing
      orange CTAs across 30+ components automatically become gold without code edits. */
-  --safety: oklch(0.74 0.13 80);          /* #C9A84C primary gold */
-  --safety-deep: oklch(0.62 0.12 75);     /* #A8893D pressed gold */
+  --safety: var(--atdb-amber);
+  --safety-deep: var(--atdb-amber-dark);
 
   --whatsapp: oklch(0.72 0.17 145);
   --success: oklch(0.62 0.15 150);
@@ -97,8 +155,8 @@
   --glass-blur: 16px;
 
   /* Reusable gradients & shadows */
-  --gradient-iron: linear-gradient(135deg, var(--iron-deep), var(--iron));
-  --gradient-navy-rich: linear-gradient(140deg, oklch(0.14 0.04 255) 0%, oklch(0.20 0.05 258) 50%, oklch(0.16 0.04 255) 100%);
+  --gradient-iron: linear-gradient(135deg, var(--atdb-navy), var(--atdb-navy-mid));
+  --gradient-navy-rich: linear-gradient(135deg, var(--atdb-navy) 0%, var(--atdb-navy-mid) 50%, var(--atdb-navy) 100%);
   --gradient-bronze: linear-gradient(135deg, var(--bronze), var(--bronze-glow));
   --gradient-safety: linear-gradient(135deg, var(--safety), var(--safety-deep));
   --gradient-gold-cta: linear-gradient(135deg, oklch(0.78 0.13 82), oklch(0.62 0.12 75));
@@ -145,18 +203,20 @@
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    letter-spacing: 0;
   }
 
   h1, h2, h3, h4, h5 {
     font-family: var(--font-display);
-    color: var(--color-iron);
-    letter-spacing: -0.015em;
+    color: var(--text-primary);
+    letter-spacing: 0;
     font-weight: 600;
   }
 
   .font-display { font-family: var(--font-display); }
   .font-body { font-family: var(--font-body); }
   .font-bn { font-family: var(--font-bn); line-height: 1.7; }
+  .font-mono { font-family: var(--font-mono); }
 
   ::selection {
     background: var(--color-safety);
@@ -167,12 +227,69 @@
 @layer utilities {
   .container-page {
     width: 100%;
-    max-width: 1200px;
+    max-width: 1280px;
     margin-inline: auto;
     padding-inline: 1.25rem;
   }
   @media (min-width: 768px) {
     .container-page { padding-inline: 2rem; }
+  }
+
+  .section-shell {
+    padding-block: 5rem;
+  }
+  @media (min-width: 768px) {
+    .section-shell {
+      padding-block: 6.5rem;
+    }
+  }
+
+  .section-kicker {
+    font-family: var(--font-body);
+    font-size: var(--text-micro);
+    line-height: 1.5;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .brand-glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+  }
+
+  .brand-glass-hover {
+    transition:
+      transform 250ms cubic-bezier(0.4, 0, 0.2, 1),
+      border-color 250ms ease,
+      background-color 250ms ease,
+      box-shadow 250ms ease;
+  }
+  .brand-glass-hover:hover,
+  .brand-glass-hover:focus-within {
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-border-hover);
+    box-shadow: var(--glass-shadow-hover);
+    transform: translateY(-6px);
+  }
+
+  .badge-infra {
+    background: var(--badge-infra);
+    border: 1px solid var(--badge-infra-border);
+    color: var(--badge-infra-text);
+  }
+  .badge-industry {
+    background: var(--badge-industry);
+    border: 1px solid var(--badge-industry-border);
+    color: var(--badge-industry-text);
+  }
+  .badge-civil {
+    background: var(--badge-civil);
+    border: 1px solid var(--badge-civil-border);
+    color: var(--badge-civil-text);
   }
 
   .text-balance { text-wrap: balance; }
@@ -206,10 +323,11 @@
     box-shadow: var(--shadow-glass);
   }
   .glass-nav {
-    background: oklch(1 0 0 / 0.72);
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
-    border-bottom: 1px solid oklch(0.16 0.04 255 / 0.08);
+    background: oklch(0.19 0.03 255 / 0.94);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border-bottom: 1px solid oklch(1 0 0 / 0.08);
+    box-shadow: 0 4px 24px oklch(0 0 0 / 0.25);
   }
 
   /* Heritage typographic accents */
@@ -228,10 +346,10 @@
   .eyebrow {
     font-family: var(--font-body);
     font-weight: 600;
-    font-size: 0.7rem;
-    letter-spacing: 0.22em;
+    font-size: var(--text-micro);
+    letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--color-safety);
+    color: var(--text-amber);
   }
 }
 
