@@ -250,14 +250,18 @@ function Index() {
               <h2 className={`mt-2 text-3xl font-bold text-iron md:text-4xl ${fontClass}`}>{t("home.why.title")}</h2>
               <p className={`mt-4 text-base text-muted-foreground ${fontClass}`}>{t("home.why.body")}</p>
             </div>
-            <div className="grid gap-6 sm:grid-cols-2">
+            <div className="grid gap-5 sm:grid-cols-2 sm:gap-6">
               {PILLARS.map((p) => (
-                <div key={p.title} className="rounded-md border border-border bg-card p-6 shadow-card">
-                  <div className="grid h-11 w-11 place-items-center rounded-sm bg-gradient-safety text-white">
-                    <p.icon className="h-5 w-5" />
+                <div
+                  key={p.title}
+                  className="atdb-fluid-glass atdb-clay atdb-ring-glow group relative overflow-hidden rounded-xl p-6"
+                >
+                  <span aria-hidden className="atdb-gloss-sweep pointer-events-none absolute inset-0" />
+                  <div className="relative grid h-11 w-11 place-items-center rounded-md bg-gradient-safety text-white shadow-[0_8px_18px_-8px_oklch(0.7_0.19_45/0.55)] transition-transform duration-500 group-hover:rotate-[6deg] group-hover:scale-[1.06]">
+                    <p.icon className="h-5 w-5" strokeWidth={2.2} />
                   </div>
-                  <h3 className={`mt-4 text-lg font-semibold text-iron ${fontClass}`}>{p.title}</h3>
-                  <p className={`mt-2 text-sm leading-relaxed text-muted-foreground ${fontClass}`}>{p.desc}</p>
+                  <h3 className={`relative mt-4 text-lg font-semibold text-iron transition-colors group-hover:text-safety ${fontClass}`}>{p.title}</h3>
+                  <p className={`relative mt-2 text-sm leading-relaxed text-muted-foreground ${fontClass}`}>{p.desc}</p>
                 </div>
               ))}
             </div>

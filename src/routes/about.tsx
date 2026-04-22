@@ -95,16 +95,9 @@ function AboutPage() {
               ].map((p) => (
                 <div
                   key={p.role}
-                  className="group relative flex flex-col overflow-hidden rounded-xl border border-iron/10 bg-white/60 p-6 shadow-card backdrop-blur-md transition-all duration-500 hover:-translate-y-1 hover:border-safety/40 hover:bg-white/75 hover:shadow-cta"
+                  className="atdb-fluid-glass atdb-clay atdb-ring-glow group relative flex flex-col overflow-hidden rounded-xl p-6"
                 >
-                  <span
-                    aria-hidden
-                    className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-bronze-glow/60 to-transparent"
-                  />
-                  <span
-                    aria-hidden
-                    className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-1000 ease-out group-hover:translate-x-full"
-                  />
+                  <span aria-hidden className="atdb-gloss-sweep pointer-events-none absolute inset-0" />
                   <p className={`text-[11px] uppercase tracking-[0.2em] text-safety ${fontClass}`}>{p.role}</p>
                   <p className="mt-2 font-display text-xl font-semibold leading-snug text-iron">{p.name}</p>
                 </div>
@@ -118,7 +111,7 @@ function AboutPage() {
             <p className={`eyebrow ${lang === "bn" ? "font-bn" : ""}`}>{t("about.legal.eyebrow")}</p>
             <h2 className={`mt-2 text-3xl font-bold text-iron md:text-4xl ${fontClass}`}>{t("about.legal.title")}</h2>
 
-            <div className="mt-8 flex-1 overflow-hidden rounded-xl border border-iron/10 bg-gradient-to-br from-white/80 to-white/40 shadow-card backdrop-blur-xl">
+            <div className="atdb-fluid-glass atdb-clay mt-8 flex-1 overflow-hidden rounded-xl">
               <span
                 aria-hidden
                 className="pointer-events-none block h-px bg-gradient-to-r from-transparent via-bronze-glow/70 to-transparent"
