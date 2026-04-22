@@ -331,6 +331,12 @@ export const TRANSLATIONS: Dict = {
   "about.cred.inspection": { en: "Inspection", bn: "ইন্সপেকশন" },
   "about.cred.class": { en: "Class", bn: "শ্রেণি" },
   "about.cred.classV": { en: "1st Class Contractor & Supplier", bn: "১ম শ্রেণির ঠিকাদার ও সরবরাহকারী" },
+  "about.legal.eyebrow": { en: "Legal & Compliance", bn: "আইন ও কমপ্লায়েন্স" },
+  "about.legal.title": { en: "Certified, compliant, audit-ready.", bn: "সার্টিফাইড, কমপ্লায়েন্ট, অডিট-রেডি।" },
+  "about.legal.note": {
+    en: "TIN, VAT, City Inspection Services certification and 1st Class Contractor status — full documentation available on request for public-works tenders.",
+    bn: "TIN, VAT, সিটি ইন্সপেকশন সার্ভিসেস সার্টিফিকেশন ও ১ম শ্রেণির ঠিকাদার মর্যাদা — পাবলিক ওয়ার্কস টেন্ডারের জন্য সম্পূর্ণ ডকুমেন্টেশন অনুরোধে উপলব্ধ।",
+  },
   "about.values": { en: "Our Values", bn: "আমাদের মূল্যবোধ" },
   "about.values.title": { en: "How we earn the call-back, every project.", bn: "প্রতিটি প্রজেক্টে কেন কাস্টমাররা আবার ফেরে।" },
   "about.value.safety.t": { en: "Safety First", bn: "সেফটি ফার্স্ট" },
