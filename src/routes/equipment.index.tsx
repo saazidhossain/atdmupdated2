@@ -200,9 +200,7 @@ function EquipmentIndex() {
 
       <section className="bg-muted/40 py-16 md:py-20">
         <div className="container-page">
-          {hydrating ? (
-            <EquipmentGridSkeleton count={6} />
-          ) : filtered.length === 0 ? (
+          {filtered.length === 0 ? (
             <div className="rounded-md border border-dashed border-border bg-card py-20 text-center">
               <p className={`text-base font-semibold text-iron ${fontClass}`}>{t("eq.results.empty")}</p>
               <button
