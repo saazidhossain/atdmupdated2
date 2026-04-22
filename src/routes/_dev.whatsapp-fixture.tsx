@@ -110,6 +110,55 @@ function WhatsappFixture() {
         </MeasureCell>
       </section>
 
+      <h2 className="text-lg font-semibold">In-context layout stress tests</h2>
+      <p className="text-xs text-muted-foreground -mt-6">
+        Each row embeds the icon button inside the same flex/grid pattern used on its real page,
+        with deliberately long sibling content. The measured size must remain 56×56 / 48×48 — any
+        other value means a flex parent has compressed the button (missing <code>shrink-0</code>).
+      </p>
+
+      <section className="space-y-4">
+        {/* Hero row — narrow column with long heading + button */}
+        <MeasureCell label="hero in tight flex row" surface="dark" onReport={push}>
+          <div className="flex w-full max-w-xs items-center gap-3">
+            <p className="flex-1 text-sm leading-tight">
+              Bangladesh's premier heavy equipment rental partner with the longest service record.
+            </p>
+            <WhatsappButton href={HREF} variant="hero" ariaLabel="Hero in flex" />
+          </div>
+        </MeasureCell>
+
+        {/* Drawer footer — full-width row with growing label + button */}
+        <MeasureCell label="drawer in footer flex" surface="light" onReport={push}>
+          <div className="flex w-full items-center justify-between gap-3 rounded-sm border border-black/10 p-3">
+            <span className="flex-1 truncate text-sm font-semibold">
+              Subtotal · 12 items selected for quotation request
+            </span>
+            <WhatsappButton href={HREF} variant="drawer" ariaLabel="Drawer in footer" />
+          </div>
+        </MeasureCell>
+
+        {/* Header pill row — many siblings competing for space */}
+        <MeasureCell label="cta in dense header flex" surface="light" onReport={push}>
+          <div className="flex w-full items-center gap-2 overflow-hidden">
+            <span className="rounded-sm border border-black/10 px-3 py-2 text-xs">Cart</span>
+            <span className="rounded-sm border border-black/10 px-3 py-2 text-xs">EN / বাং</span>
+            <span className="rounded-sm border border-black/10 px-3 py-2 text-xs">Facebook</span>
+            <span className="rounded-sm border border-black/10 px-3 py-2 text-xs">Phone</span>
+            <span className="rounded-sm border border-black/10 px-3 py-2 text-xs">Email</span>
+            <WhatsappButton href={HREF} variant="cta" ariaLabel="CTA in header" />
+          </div>
+        </MeasureCell>
+
+        {/* CTA dark in narrow grid cell */}
+        <MeasureCell label="ctaDark in narrow grid cell" surface="dark" onReport={push}>
+          <div className="grid w-full grid-cols-[1fr_auto] items-center gap-2">
+            <p className="truncate text-sm">A very long contact line that should not squeeze the button</p>
+            <WhatsappButton href={HREF} variant="ctaDark" ariaLabel="CTA Dark in grid" />
+          </div>
+        </MeasureCell>
+      </section>
+
       <section
         data-testid="centering-report"
         className="rounded-md border border-dashed p-4 text-xs font-mono"
