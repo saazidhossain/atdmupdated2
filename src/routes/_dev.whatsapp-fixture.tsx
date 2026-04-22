@@ -14,18 +14,6 @@ export const Route = createFileRoute("/_dev/whatsapp-fixture")({
 
 const HREF = "https://wa.me/8801712106242";
 
-function Cell({ label, surface, children }: { label: string; surface: "light" | "dark"; children: React.ReactNode }) {
-  return (
-    <div
-      className={`flex flex-col items-center gap-3 rounded-md p-6 ${
-        surface === "dark" ? "bg-iron-deep text-white" : "bg-white text-iron-deep"
-      } border border-black/10`}
-    >
-      <span className="text-xs font-mono uppercase tracking-wider opacity-70">{label}</span>
-      {children}
-    </div>
-  );
-}
 
 type Report = {
   label: string;
