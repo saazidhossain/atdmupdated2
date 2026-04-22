@@ -186,7 +186,7 @@ const footerSrc = await readFile(path.join(ROOT, "src/components/atdb/SiteFooter
 const REQUIRED_FOOTER = [
   "A SAZID HOSSAIN ARCHITECTURE",
   "একটি সাজিদ হোসেন স্থাপত্য",
-  "© {year} {COMPANY.name}. {t(\"footer.rights\")}",
+  "© ${year} M/S ATDB Trade International. All rights reserved.",
 ];
 for (const needle of REQUIRED_FOOTER) {
   if (!footerSrc.includes(needle)) {
@@ -214,6 +214,60 @@ for (const rel of surfaces) {
   }
 }
 ok("TIN / VAT scoped to /about → Legal & Compliance only");
+
+// =============================================================
+// 9. FOOTER CHECKSUM — left + right strings must match per locale.
+// =============================================================
+// We compute a SHA-256 of the literal left line (with year baked in) and of
+// each right-side credit, then compare against the values pinned in the
+// brand brief. Any drift (typo, locale rewording, wrong year) fails the build.
+import { createHash } from "node:crypto";
+const sha = (s) => createHash("sha256").update(s, "utf8").digest("hex").slice(0, 16);
+
+const YEAR = Math.max(2026, new Date().getFullYear());
+const expected = {
+  left:     `© ${YEAR} M/S ATDB Trade International. All rights reserved.`,
+  right_en: "A SAZID HOSSAIN ARCHITECTURE",
+  right_bn: "একটি সাজিদ হোসেন স্থাপত্য",
+};
+const expectedSums = {
+  left:     sha(expected.left),
+  right_en: sha(expected.right_en),
+  right_bn: sha(expected.right_bn),
+};
+
+// Pull the literals out of the footer source (single source of truth).
+const grab = (re, label) => {
+  const m = footerSrc.match(re);
+  if (!m) fail(`Footer checksum: could not locate ${label} in SiteFooter.tsx`);
+  return m[1];
+};
+const leftTpl = grab(/FOOTER_LEFT\s*=\s*\(year:\s*number\)\s*=>\s*\n?\s*`([^`]+)`/, "FOOTER_LEFT template");
+const enLit   = grab(/CREDIT_EN\s*=\s*"([^"]+)"/, "CREDIT_EN literal");
+const bnLit   = grab(/CREDIT_BN\s*=\s*"([^"]+)"/, "CREDIT_BN literal");
+
+const actualSums = {
+  left:     sha(leftTpl.replace("${year}", String(YEAR))),
+  right_en: sha(enLit),
+  right_bn: sha(bnLit),
+};
+
+for (const k of /** @type {(keyof typeof expectedSums)[]} */ (["left", "right_en", "right_bn"])) {
+  if (actualSums[k] !== expectedSums[k]) {
+    fail(
+      `Footer checksum mismatch for "${k}".\n` +
+      `  expected sha256: ${expectedSums[k]}  ("${expected[k]}")\n` +
+      `  actual   sha256: ${actualSums[k]}`
+    );
+  }
+}
+ok(`Footer checksum verified — left © ${YEAR} line + EN/BN credit strings match brand brief`);
+
+// Cross-check that the rendered chip respects the language toggle.
+if (!/lang\s*===\s*"bn"\s*\?\s*\(/.test(footerSrc)) {
+  fail("Footer credit chip does not switch on the active locale (lang === \"bn\" branch missing).");
+}
+ok("Footer credit chip respects the language toggle (EN / BN branches present)");
 
 const stats = await stat(path.join(OUT, "index.html"));
 console.log("");
