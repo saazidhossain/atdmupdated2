@@ -4,15 +4,21 @@ import { COMPANY } from "@/lib/atdb-data";
 import { ShieldCheck, FileCheck, Building2, Leaf, Scale, BadgeCheck, MapPin, Users } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { LeadershipGridSkeleton } from "@/components/atdb/Skeletons";
+import { canonical, twitterMeta } from "@/lib/seo";
+
+const ABOUT_TITLE = "About ATDB — 26 Years of Heavy Equipment Excellence in Bangladesh";
+const ABOUT_DESC = "Founded in 2000, ATDB Trade International is a 1st Class government-approved contractor and heavy equipment supplier with offices in Dhaka and Tangail.";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About ATDB — 26 Years of Heavy Equipment Excellence in Bangladesh" },
-      { name: "description", content: "Founded in 2000, ATDB Trade International is a 1st Class government-approved contractor and heavy equipment supplier with offices in Dhaka and Tangail." },
+      { title: ABOUT_TITLE },
+      { name: "description", content: ABOUT_DESC },
       { property: "og:title", content: "About ATDB Trade International" },
       { property: "og:description", content: "26 years building Bangladesh — certified fleet, 25 staff, 2 offices, government-compliant." },
+      ...twitterMeta({ title: "About ATDB Trade International", description: "26 years building Bangladesh — certified fleet, 25 staff, 2 offices, government-compliant." }),
     ],
+    links: [{ rel: "canonical", href: canonical("/about") }],
   }),
   /**
    * Static-data loader. Same rationale as /equipment — gives us a real

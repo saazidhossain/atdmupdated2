@@ -16,17 +16,22 @@ import { useI18n } from "@/lib/i18n";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { useParallax } from "@/hooks/use-parallax";
 import heroImg from "@/assets/brand/atdb-hero-monument.webp";
+import { canonical, twitterMeta } from "@/lib/seo";
+
+const HOME_TITLE = "ATDB Trade International — Heavy Equipment Rental in Bangladesh";
+const HOME_DESC = "Bangladesh's premier heavy equipment rental partner since 2000. Cranes, road rollers, excavators, and support equipment. Instant WhatsApp quotation.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "ATDB Trade International — Heavy Equipment Rental in Bangladesh" },
-      { name: "description", content: "Bangladesh's premier heavy equipment rental partner since 2000. Cranes, road rollers, excavators, and support equipment. Instant WhatsApp quotation." },
+      { title: HOME_TITLE },
+      { name: "description", content: HOME_DESC },
       { property: "og:title", content: "ATDB Trade International — Heavy Equipment Rental" },
       { property: "og:description", content: "26 years of certified fleet operations across Bangladesh. Liebherr, Kato, Sakai, CAT, Komatsu, JCB, CASE." },
       { property: "og:image", content: heroImg },
-      { name: "twitter:image", content: heroImg },
+      ...twitterMeta({ title: HOME_TITLE, description: HOME_DESC, image: heroImg }),
     ],
+    links: [{ rel: "canonical", href: canonical("/") }],
   }),
   component: Index,
 });

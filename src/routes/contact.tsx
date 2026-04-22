@@ -8,14 +8,21 @@ import { WhatsappButton } from "@/components/atdb/WhatsappButton";
 import { ContactChannelButton } from "@/components/atdb/ContactChannelButton";
 import { COMPANY, buildWhatsappGenericLink, FLEET } from "@/lib/atdb-data";
 import { useI18n } from "@/lib/i18n";
+import { canonical, twitterMeta } from "@/lib/seo";
+
+const CONTACT_TITLE = "Contact ATDB Trade International — WhatsApp, Phone & Quote Form";
+const CONTACT_DESC = "Reach ATDB Trade International for heavy equipment rental quotations. WhatsApp +8801712106242. Offices in Dhaka and Tangail.";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact ATDB Trade International — WhatsApp, Phone & Quote Form" },
-      { name: "description", content: "Reach ATDB Trade International for heavy equipment rental quotations. WhatsApp +8801712106242. Offices in Dhaka and Tangail." },
+      { title: CONTACT_TITLE },
+      { name: "description", content: CONTACT_DESC },
       { property: "og:title", content: "Contact ATDB Trade International" },
+      { property: "og:description", content: CONTACT_DESC },
+      ...twitterMeta({ title: "Contact ATDB Trade International", description: CONTACT_DESC }),
     ],
+    links: [{ rel: "canonical", href: canonical("/contact") }],
   }),
   component: ContactPage,
 });
