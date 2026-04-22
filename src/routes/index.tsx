@@ -158,10 +158,22 @@ function Index() {
               {t("home.hero.cta.whatsapp")}
             </WhatsappButton>
           </div>
-          <p className={`mt-5 inline-flex max-w-xl items-center gap-2 text-xs text-white/70 sm:text-sm ${fontClass}`}>
-            <span className="inline-block h-1.5 w-1.5 rounded-full bg-bronze-glow" aria-hidden="true" />
-            {t("home.hero.trust")}
-          </p>
+          <ul className={`mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/70 sm:text-sm ${fontClass}`} aria-label="Trust signals">
+            <li className="inline-flex items-center gap-1.5">
+              <span className="text-bronze-glow" aria-hidden="true">✓</span>
+              City Inspection Certified
+            </li>
+            <li aria-hidden="true" className="h-1 w-1 rounded-full bg-white/30" />
+            <li className="inline-flex items-center gap-1.5">
+              <span className="text-bronze-glow" aria-hidden="true">✓</span>
+              Govt. Compliant
+            </li>
+            <li aria-hidden="true" className="h-1 w-1 rounded-full bg-white/30" />
+            <li className="inline-flex items-center gap-1.5">
+              <span className="text-bronze-glow" aria-hidden="true">✓</span>
+              Since 2000
+            </li>
+          </ul>
         </div>
       </section>
 
