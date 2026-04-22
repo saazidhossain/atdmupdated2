@@ -34,6 +34,27 @@ export const Route = createFileRoute("/_dev/footer-fixture")({
 
 function FooterFixturePage() {
   const year = Math.max(2026, new Date().getFullYear());
+
+  // The two panels each call setLang() on mount, which writes to
+  // localStorage["atdb_lang"] and to <html lang="…">. Without protection,
+  // visiting this fixture would silently overwrite the user's saved
+  // language preference. Snapshot both values on mount and restore them on
+  // unmount so the fixture leaves no trace.
+  useEffect(() => {
+    const STORAGE_KEY = "atdb_lang";
+    const savedLang = (() => {
+      try { return localStorage.getItem(STORAGE_KEY); } catch { return null; }
+    })();
+    const savedHtmlLang = document.documentElement.lang;
+    return () => {
+      try {
+        if (savedLang === null) localStorage.removeItem(STORAGE_KEY);
+        else localStorage.setItem(STORAGE_KEY, savedLang);
+      } catch { /* ignore */ }
+      document.documentElement.lang = savedHtmlLang;
+    };
+  }, []);
+
   return (
     <div className="min-h-screen bg-muted/30 py-10">
       <div className="container-page mb-8 space-y-2">
