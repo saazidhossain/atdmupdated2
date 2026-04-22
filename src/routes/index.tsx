@@ -251,7 +251,11 @@ function Index() {
               <h2 className={`mt-2 text-3xl font-bold text-iron md:text-4xl ${fontClass}`}>{t("home.why.title")}</h2>
               <p className={`mt-4 text-base text-muted-foreground ${fontClass}`}>{t("home.why.body")}</p>
             </div>
-            <div className="grid gap-5 sm:grid-cols-2 sm:gap-6">
+            <div
+              ref={whyPillarsRef}
+              className="grid gap-5 sm:grid-cols-2 sm:gap-6 will-change-transform"
+              style={{ transform: "translate3d(0, var(--atdb-parallax-y, 0), 0)" }}
+            >
               {PILLARS.map((p) => (
                 <div
                   key={p.title}
