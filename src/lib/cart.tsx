@@ -32,6 +32,7 @@ function toCartItem(eq: Equipment, lang: "en" | "bn"): CartItem {
     id: eq.id,
     name: eq.name,
     capacity: eq.capacity,
+    qty: 1,
     category: eq.category,
     waLink: buildWhatsappRentLink(eq, lang),
   };
@@ -39,20 +40,22 @@ function toCartItem(eq: Equipment, lang: "en" | "bn"): CartItem {
 
 function normalizeItems(raw: unknown): CartItem[] {
   if (!Array.isArray(raw)) return [];
-  return raw
-    .map((item) => {
-      if (!item || typeof item !== "object") return null;
-      const value = item as Partial<CartItem> & { qty?: number };
-      if (!value.id || !value.name || !value.capacity) return null;
-      return {
-        id: value.id,
-        name: value.name,
-        capacity: value.capacity,
-        category: value.category,
-        waLink: value.waLink,
-      } satisfies CartItem;
-    })
-    .filter((item): item is CartItem => Boolean(item));
+  return raw.reduce<CartItem[]>((acc, item) => {
+    if (!item || typeof item !== "object") return acc;
+    const value = item as Partial<CartItem> & { qty?: number };
+    if (!value.id || !value.name || !value.capacity) return acc;
+
+    acc.push({
+      id: value.id,
+      name: value.name,
+      capacity: value.capacity,
+      qty: typeof value.qty === "number" && value.qty > 0 ? value.qty : 1,
+      category: value.category,
+      waLink: value.waLink,
+    });
+
+    return acc;
+  }, []);
 }
 
 export function CartProvider({ children }: { children: ReactNode }) {
