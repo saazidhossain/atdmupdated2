@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { ArrowRight, Search, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Layout } from "@/components/atdb/Layout";
@@ -29,28 +29,61 @@ export const Route = createFileRoute("/equipment/")({
       { property: "og:description", content: "30+ certified heavy machines across cranes, rollers, excavators and support equipment." },
     ],
   }),
+  /**
+   * Loader returns the static fleet manifest. It's synchronous today, but
+   * routing it through `loader` gives us a real TanStack lifecycle hook —
+   * if/when this is swapped for an async source (CMS, DB), the
+   * `pendingComponent` below will already wire up correctly with no
+   * downstream changes.
+   */
+  loader: () => ({ fleet: FLEET }),
+  /**
+   * Route-level loading state. Replaces the previous setTimeout-based
+   * "hydrating" flag in the component. `pendingMs: 0` shows the skeleton
+   * immediately; `pendingMinMs: 320` keeps it on screen long enough to
+   * avoid a flash if the loader resolves on the next tick.
+   */
+  pendingMs: 0,
+  pendingMinMs: 320,
+  pendingComponent: () => (
+    <Layout>
+      <section className="bg-iron-deep py-20 text-white">
+        <div className="container-page">
+          <div className="h-3 w-24 rounded-full bg-white/10" />
+          <div className="mt-4 h-10 w-2/3 max-w-3xl rounded-md bg-white/10" />
+          <div className="mt-3 h-4 w-1/2 max-w-2xl rounded-md bg-white/10" />
+        </div>
+      </section>
+      <section className="bg-muted/40 py-16 md:py-20">
+        <div className="container-page">
+          <EquipmentGridSkeleton count={6} />
+        </div>
+      </section>
+    </Layout>
+  ),
+  errorComponent: ({ error }) => (
+    <Layout>
+      <section className="container-page py-20">
+        <h1 className="font-display text-2xl font-bold text-iron">Could not load fleet</h1>
+        <p className="mt-2 text-sm text-muted-foreground">{error.message}</p>
+      </section>
+    </Layout>
+  ),
   component: EquipmentIndex,
 });
 
 function EquipmentIndex() {
   const { t, lang } = useI18n();
   const fontClass = lang === "bn" ? "font-bn" : "font-display";
+  const { fleet } = Route.useLoaderData();
 
   const [query, setQuery] = useState("");
   const [cat, setCat] = useState<CatFilter>("all");
   const [sort, setSort] = useState<SortKey>("capacity");
-  // Brief skeleton on first paint while images warm up + filter pipeline
-  // settles. Gives the grid a consistent first impression instead of a
-  // jarring jump from empty → fully populated.
-  const [hydrating, setHydrating] = useState(true);
-  useEffect(() => {
-    const id = setTimeout(() => setHydrating(false), 380);
-    return () => clearTimeout(id);
-  }, []);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    let list = FLEET.filter((eq) => {
+    let list = fleet.filter((eq) => {
       if (cat !== "all" && eq.category !== cat) return false;
       if (!q) return true;
       return (
@@ -67,7 +100,7 @@ function EquipmentIndex() {
       return capacityToTons(b.capacity) - capacityToTons(a.capacity);
     });
     return list;
-  }, [query, cat, sort]);
+  }, [query, cat, sort, fleet]);
 
   const reset = () => {
     setQuery("");
@@ -160,16 +193,14 @@ function EquipmentIndex() {
 
           <p className={`mt-4 text-xs text-muted-foreground ${fontClass}`}>
             {t("eq.results.count")} <span className="font-semibold text-iron">{filtered.length}</span>{" "}
-            {t("eq.results.of")} <span className="font-semibold text-iron">{FLEET.length}</span> {t("eq.results.units")}
+            {t("eq.results.of")} <span className="font-semibold text-iron">{fleet.length}</span> {t("eq.results.units")}
           </p>
         </div>
       </section>
 
       <section className="bg-muted/40 py-16 md:py-20">
         <div className="container-page">
-          {hydrating ? (
-            <EquipmentGridSkeleton count={6} />
-          ) : filtered.length === 0 ? (
+          {filtered.length === 0 ? (
             <div className="rounded-md border border-dashed border-border bg-card py-20 text-center">
               <p className={`text-base font-semibold text-iron ${fontClass}`}>{t("eq.results.empty")}</p>
               <button

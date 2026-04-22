@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
 import { Layout } from "@/components/atdb/Layout";
 import { COMPANY } from "@/lib/atdb-data";
 import { ShieldCheck, FileCheck, Building2, Leaf, Scale, BadgeCheck, MapPin, Users } from "lucide-react";
@@ -15,21 +14,37 @@ export const Route = createFileRoute("/about")({
       { property: "og:description", content: "26 years building Bangladesh — certified fleet, 25 staff, 2 offices, government-compliant." },
     ],
   }),
+  /**
+   * Static-data loader. Same rationale as /equipment — gives us a real
+   * pending state hook today (with synchronous resolution it never fires)
+   * and a clean place to swap in async leadership/CMS data later.
+   */
+  loader: () => ({ proprietor: COMPANY.proprietor, ceo: COMPANY.ceo }),
+  pendingMs: 0,
+  pendingMinMs: 280,
+  pendingComponent: () => (
+    <Layout>
+      <section className="bg-iron-deep py-24 text-white">
+        <div className="container-page">
+          <div className="h-3 w-24 rounded-full bg-white/10" />
+          <div className="mt-3 h-10 w-2/3 rounded-md bg-white/10" />
+          <div className="mt-5 h-4 w-1/2 rounded-md bg-white/10" />
+        </div>
+      </section>
+      <section className="bg-background py-20">
+        <div className="container-page grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
+          <LeadershipGridSkeleton count={2} />
+          <LeadershipGridSkeleton count={2} />
+        </div>
+      </section>
+    </Layout>
+  ),
   component: AboutPage,
 });
 
 function AboutPage() {
   const { t, lang } = useI18n();
   const fontClass = lang === "bn" ? "font-bn" : "font-display";
-
-  // Short hydration window — keeps the leadership cards visually quiet
-  // while fonts/icons settle. Auto-resolves; respects prefers-reduced-motion
-  // through the skeleton's own CSS.
-  const [hydrating, setHydrating] = useState(true);
-  useEffect(() => {
-    const id = setTimeout(() => setHydrating(false), 320);
-    return () => clearTimeout(id);
-  }, []);
 
   const VALUES = [
     { icon: ShieldCheck, t: t("about.value.safety.t"), d: t("about.value.safety.d") },
@@ -100,9 +115,6 @@ function AboutPage() {
           <div className="flex h-full flex-col">
             <p className={`eyebrow ${lang === "bn" ? "font-bn" : ""}`}>{t("about.leadership")}</p>
             <h2 className={`mt-2 text-3xl font-bold text-iron md:text-4xl ${fontClass}`}>{t("about.leadership.title")}</h2>
-            {hydrating ? (
-              <LeadershipGridSkeleton count={2} />
-            ) : (
             <div className="mt-8 grid flex-1 gap-6 sm:grid-cols-2">
               {[
                 { role: t("about.role.proprietor"), name: COMPANY.proprietor, icon: Users },
@@ -139,7 +151,6 @@ function AboutPage() {
                 </div>
               ))}
             </div>
-            )}
           </div>
 
           {/* Legal & Compliance — certifications only.
