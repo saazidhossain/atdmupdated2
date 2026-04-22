@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
  *   2. A user-controllable override stored in `localStorage`:
  *        atdb:motion = "system" | "reduced" | "full"
  *
- * The override exists so the in-app MotionToggle can preview the reduced
+ * The override exists so motion-sensitive flows can preview the reduced
  * experience without forcing the user to flip an OS setting. When the
  * override is "system", we defer to the media query.
  *
