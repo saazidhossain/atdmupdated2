@@ -7,6 +7,32 @@ import { EquipmentCard, equipmentGridVariants } from "@/components/atdb/Equipmen
 import { EquipmentGridSkeleton } from "@/components/atdb/Skeletons";
 import { CATEGORIES, FLEET, type EquipmentCategory } from "@/lib/atdb-data";
 import { useI18n } from "@/lib/i18n";
+import { canonical, twitterMeta, SITE_ORIGIN, breadcrumbLd } from "@/lib/seo";
+
+const EQUIPMENT_TITLE = "Equipment Fleet — ATDB Trade International";
+const EQUIPMENT_DESC = "Browse ATDB's complete heavy equipment fleet: 7 mobile cranes, 9 road rollers, 6 excavators, plus support equipment. Liebherr, Kato, Sakai, CAT, Komatsu, JCB, CASE.";
+
+// ItemList JSON-LD over the entire fleet — gives search engines a structured
+// inventory of every machine on a single page so equipment-detail listings
+// can show as rich results without crawling each detail page.
+const equipmentItemListLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "ATDB Trade International — Heavy Equipment Fleet",
+  description: EQUIPMENT_DESC,
+  numberOfItems: FLEET.length,
+  itemListElement: FLEET.map((eq, idx) => ({
+    "@type": "ListItem",
+    position: idx + 1,
+    url: `${SITE_ORIGIN}/equipment/${eq.category}/${eq.id.toLowerCase()}`,
+    name: eq.name,
+  })),
+};
+
+const equipmentBreadcrumbLd = breadcrumbLd([
+  { name: "Home", path: "/" },
+  { name: "Equipment", path: "/equipment" },
+]);
 
 type SortKey = "capacity" | "newest" | "brand";
 type CatFilter = "all" | EquipmentCategory;
@@ -20,13 +46,19 @@ function capacityToTons(c: string): number {
 export const Route = createFileRoute("/equipment/")({
   head: () => ({
     meta: [
-      { title: "Equipment Fleet — ATDB Trade International" },
-      {
-        name: "description",
-        content: "Browse ATDB's complete heavy equipment fleet: 7 mobile cranes, 9 road rollers, 6 excavators, plus support equipment. Liebherr, Kato, Sakai, CAT, Komatsu, JCB, CASE.",
-      },
-      { property: "og:title", content: "Equipment Fleet — ATDB Trade International" },
+      { title: EQUIPMENT_TITLE },
+      { name: "description", content: EQUIPMENT_DESC },
+      { property: "og:title", content: EQUIPMENT_TITLE },
       { property: "og:description", content: "30+ certified heavy machines across cranes, rollers, excavators and support equipment." },
+      ...twitterMeta({
+        title: EQUIPMENT_TITLE,
+        description: "30+ certified heavy machines across cranes, rollers, excavators and support equipment.",
+      }),
+    ],
+    links: [{ rel: "canonical", href: canonical("/equipment") }],
+    scripts: [
+      { type: "application/ld+json", children: JSON.stringify(equipmentItemListLd) },
+      { type: "application/ld+json", children: JSON.stringify(equipmentBreadcrumbLd) },
     ],
   }),
   /**
