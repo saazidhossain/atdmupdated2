@@ -129,13 +129,11 @@ export function SiteFooter() {
       </div>
 
       {/*
-        The fixed WhatsApp FAB sits at bottom-right (~h-14 + 1rem inset on
-        mobile). Without bottom padding here, it visually overlaps the
-        designer credit chip on small screens. We add `pb-20 md:pb-0` to
-        reserve clearance on mobile, and constrain the chip to the start
-        on mobile so the right edge stays clear of the FAB.
+        The fixed WhatsApp FAB sits at bottom-right (~h-14 + 1.5rem inset on
+        mobile). We reserve a larger mobile-only safe area here so the bottom
+        credit strip never collides with the FAB on short viewports.
       */}
-      <div className="relative border-t border-white/10 pb-32 md:pb-0">
+      <div className="relative border-t border-white/10 pb-40 md:pb-0">
         {/* Subtle bronze underglow to anchor the credit strip */}
         <div
           aria-hidden="true"
