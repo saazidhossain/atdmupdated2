@@ -37,7 +37,7 @@ export function EquipmentCard({ eq }: { eq: Equipment }) {
       variants={equipmentCardVariants}
       whileHover={{ y: -6 }}
       transition={{ type: "spring", stiffness: 280, damping: 22 }}
-      className="group flex flex-col overflow-hidden rounded-md border border-border bg-card border-safety-top shadow-card hover:shadow-card-hover"
+      className="atdb-clay atdb-ring-glow group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card border-safety-top shadow-card hover:shadow-card-hover"
     >
       <Link
         to="/equipment/$category/$id"
@@ -48,8 +48,10 @@ export function EquipmentCard({ eq }: { eq: Equipment }) {
           src={eq.image}
           alt={eq.name}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
         />
+        {/* Diagonal gloss sweep — fluid glass wash on hover */}
+        <span aria-hidden="true" className="atdb-gloss-sweep pointer-events-none absolute inset-0" />
         <span className="absolute left-3 top-3 rounded-sm bg-iron/85 px-2 py-1 font-display text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur">
           {eq.brand}
         </span>
