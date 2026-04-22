@@ -7,10 +7,11 @@ import { BackToTop } from "./BackToTop";
 import { useShimmerEnabled } from "@/hooks/use-reduced-motion";
 
 /**
+/**
  * Mounts the global `body[data-shimmer]` mirror that pure-CSS skeleton
- * surfaces read from. Previously this side-effect was owned by the
- * ShimmerToggle UI; that chip has been removed, but the data attribute is
- * still required so we register it once at the layout level.
+ * surfaces read from. The previous in-app toggle chip has been removed,
+ * but the data attribute is still required so we register it once at
+ * the layout level.
  */
 function ShimmerMirror() {
   useShimmerEnabled();
