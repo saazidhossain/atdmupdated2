@@ -135,24 +135,24 @@ export function SiteFooter() {
         reserve clearance on mobile, and constrain the chip to the start
         on mobile so the right edge stays clear of the FAB.
       */}
-      <div className="relative border-t border-white/10 pb-20 md:pb-0">
+      <div className="relative border-t border-white/10 pb-24 md:pb-0">
         {/* Subtle bronze underglow to anchor the credit strip */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-bronze-glow/40 to-transparent"
         />
-        <div className="container-page flex flex-col items-start justify-between gap-3 py-5 pr-24 text-xs text-white/50 md:flex-row md:items-center md:pr-0">
+        <div className="container-page grid gap-4 py-5 text-xs text-white/50 md:grid-cols-[1fr_auto_1fr] md:items-center">
           {/* LEFT — frozen © line. Identical text across all locales. */}
-          <p className="font-display">{FOOTER_LEFT(year)}</p>
+          <p className="justify-self-center text-center font-display md:justify-self-start md:text-left">{FOOTER_LEFT(year)}</p>
 
-          {/* Designer credit — liquid glass chip */}
+          {/* Designer credit — centered for all breakpoints to avoid FAB overlap */}
           <a
-            href="https://behance.net/saazidhossain"
+            href="https://www.behance.net/saazidhossain"
             target="_blank"
             rel="noopener noreferrer author"
             title="Sazid Hossain — Architect & Designer · Behance portfolio"
             aria-label="Designed by Sazid Hossain — opens Behance portfolio in a new tab"
-            className="atdb-credit-chip group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 backdrop-blur-md transition-all duration-500 hover:border-bronze-glow/40 hover:bg-white/[0.07] hover:shadow-[0_6px_22px_-10px_oklch(0.78_0.13_65/0.38)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze-glow/70 focus-visible:ring-offset-2 focus-visible:ring-offset-iron-deep"
+            className="atdb-credit-chip group relative justify-self-center overflow-hidden rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 backdrop-blur-md transition-all duration-500 hover:border-bronze-glow/40 hover:bg-white/[0.07] hover:shadow-[0_6px_22px_-10px_oklch(0.78_0.13_65/0.38)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze-glow/70 focus-visible:ring-offset-2 focus-visible:ring-offset-iron-deep"
           >
             {/* Sheen sweep on hover — RTL-safe */}
             <span
@@ -174,7 +174,7 @@ export function SiteFooter() {
               <span
                 key="bn"
                 lang="bn"
-                className="atdb-credit-name font-bn text-[12px] font-semibold tracking-wide bg-gradient-to-r from-bronze-glow via-safety to-bronze-glow bg-clip-text text-transparent"
+                className="atdb-credit-name font-bn text-[12px] font-semibold tracking-wide bg-gradient-to-r from-bronze-glow via-safety to-bronze-glow bg-clip-text text-center text-transparent sm:text-[13px]"
               >
                 {CREDIT_BN}
               </span>
@@ -182,7 +182,7 @@ export function SiteFooter() {
               <span
                 key="en"
                 lang="en"
-                className="atdb-credit-name font-display text-[11px] font-bold uppercase tracking-[0.2em] bg-gradient-to-r from-bronze-glow via-safety to-bronze-glow bg-clip-text text-transparent"
+                className="atdb-credit-name font-display text-[11px] font-bold uppercase tracking-[0.14em] bg-gradient-to-r from-bronze-glow via-safety to-bronze-glow bg-clip-text text-center text-transparent sm:text-[12px] md:tracking-[0.18em]"
               >
                 {CREDIT_EN}
               </span>
@@ -192,6 +192,7 @@ export function SiteFooter() {
               {lang === "bn" ? CREDIT_EN : CREDIT_BN}
             </span>
           </a>
+          <div className="hidden md:block" aria-hidden="true" />
         </div>
       </div>
     </footer>

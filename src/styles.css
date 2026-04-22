@@ -524,6 +524,23 @@ body[data-shimmer="off"] .atdb-skeleton-shimmer::after {
    Footer designer-credit "liquid glass" chip
    ====================================================================== */
 
+.atdb-credit-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  max-width: min(100%, 34rem);
+  min-height: 3rem;
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .atdb-credit-chip {
+    width: min(100%, 23rem);
+    padding-inline: 1rem;
+  }
+}
+
 /* Gold halo on the leading dot — kept subtle to match brand persona */
 .atdb-credit-dot {
   box-shadow: 0 0 8px 1.5px oklch(0.78 0.13 82 / 0.55);
