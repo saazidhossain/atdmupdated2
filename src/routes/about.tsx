@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { Layout } from "@/components/atdb/Layout";
 import { COMPANY } from "@/lib/atdb-data";
 import { ShieldCheck, FileCheck, Building2, Leaf, Scale, BadgeCheck, MapPin, Users } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
+import { LeadershipGridSkeleton } from "@/components/atdb/Skeletons";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -19,6 +21,15 @@ export const Route = createFileRoute("/about")({
 function AboutPage() {
   const { t, lang } = useI18n();
   const fontClass = lang === "bn" ? "font-bn" : "font-display";
+
+  // Short hydration window — keeps the leadership cards visually quiet
+  // while fonts/icons settle. Auto-resolves; respects prefers-reduced-motion
+  // through the skeleton's own CSS.
+  const [hydrating, setHydrating] = useState(true);
+  useEffect(() => {
+    const id = setTimeout(() => setHydrating(false), 320);
+    return () => clearTimeout(id);
+  }, []);
 
   const VALUES = [
     { icon: ShieldCheck, t: t("about.value.safety.t"), d: t("about.value.safety.d") },
@@ -89,6 +100,9 @@ function AboutPage() {
           <div className="flex h-full flex-col">
             <p className={`eyebrow ${lang === "bn" ? "font-bn" : ""}`}>{t("about.leadership")}</p>
             <h2 className={`mt-2 text-3xl font-bold text-iron md:text-4xl ${fontClass}`}>{t("about.leadership.title")}</h2>
+            {hydrating ? (
+              <LeadershipGridSkeleton count={2} />
+            ) : (
             <div className="mt-8 grid flex-1 gap-6 sm:grid-cols-2">
               {[
                 { role: t("about.role.proprietor"), name: COMPANY.proprietor, icon: Users },
@@ -125,6 +139,7 @@ function AboutPage() {
                 </div>
               ))}
             </div>
+            )}
           </div>
 
           {/* Legal & Compliance — certifications only.
