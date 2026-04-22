@@ -186,7 +186,7 @@ const footerSrc = await readFile(path.join(ROOT, "src/components/atdb/SiteFooter
 const REQUIRED_FOOTER = [
   "A SAZID HOSSAIN ARCHITECTURE",
   "একটি সাজিদ হোসেন স্থাপত্য",
-  "© {year} {COMPANY.name}. {t(\"footer.rights\")}",
+  "© ${year} M/S ATDB Trade International. All rights reserved.",
 ];
 for (const needle of REQUIRED_FOOTER) {
   if (!footerSrc.includes(needle)) {
