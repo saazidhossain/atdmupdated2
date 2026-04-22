@@ -167,15 +167,88 @@ if (seoMissing.length) {
 }
 
 // =============================================================
-// 7. SUBDIRECTORY COMPATIBILITY CHECK — no leading-slash asset refs.
+// 7. RELATIVE-PATH AUDIT — parse every generated .html under dist/static/
 // =============================================================
-// Catch /assets/ or /favicon.ico that would break a /site/ deployment.
-const absAsset = /(?<=src=|href=)"\/(?!\/)(?!\?)/g;
-const offenders = indexHtml.match(absAsset);
-if (offenders) {
-  fail(`index.html contains ${offenders.length} absolute path(s) — breaks subdirectory deploys. Use './' prefix.`);
+// Walks all *.html files, extracts every URL from these attributes:
+//   <link href>, <script src>, <img src|srcset>, <source src|srcset>,
+//   <video src|poster>, <audio src>, <iframe src>, <use href|xlink:href>,
+//   <meta property="og:image"|"twitter:image" content>
+//
+// Each URL must be one of:
+//   - relative ("./assets/foo.js", "assets/foo.js", "../foo.js")
+//   - data: / blob: URI
+//   - in-page fragment ("#anchor")
+//   - mailto: / tel: / sms: / whatsapp:
+//   - absolute http(s):// (allowed for OG/Twitter share images on a CDN)
+//
+// Root-relative paths ("/assets/...", "/favicon.ico") are rejected because
+// they break deployments under a subdirectory (e.g. example.com/site/).
+const HTML_ATTR_PATTERNS = [
+  // generic href / src / poster
+  { tag: /<(link|script|img|source|video|audio|iframe|use)\b[^>]*?\s(?:href|src|poster|xlink:href)\s*=\s*"([^"]+)"/gi, group: 2 },
+  // srcset — comma-separated URL [descriptor] list
+  { tag: /<(?:img|source)\b[^>]*?\ssrcset\s*=\s*"([^"]+)"/gi, group: 1, isSrcset: true },
+  // OG / Twitter image meta tags
+  { tag: /<meta\b[^>]*?\s(?:property|name)\s*=\s*"(?:og:image|twitter:image)"[^>]*?\scontent\s*=\s*"([^"]+)"/gi, group: 1 },
+];
+const ALLOWED_PROTOCOLS = /^(?:https?:|data:|blob:|mailto:|tel:|sms:|whatsapp:|#)/i;
+const RELATIVE_OK = /^(?:\.\.?\/|[A-Za-z0-9_\-]+(?:\/|$))/; // ./x, ../x, x/y, foo.js
+
+/** Recursively walk a directory and return every file path. */
+async function walkAll(dir) {
+  const out = [];
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) { out.push(...await walkAll(full)); continue; }
+    out.push(full);
+  }
+  return out;
 }
-ok("All asset paths are relative — safe to deploy under a subdirectory");
+
+const htmlFiles = (await walkAll(OUT)).filter((f) => f.toLowerCase().endsWith(".html"));
+if (!htmlFiles.length) fail("No .html files found in dist/static/.");
+
+const pathOffenders = []; // { file, attr, url, reason }
+for (const file of htmlFiles) {
+  const rel = path.relative(OUT, file).replaceAll("\\", "/");
+  const html = await readFile(file, "utf8");
+
+  for (const { tag, group, isSrcset } of HTML_ATTR_PATTERNS) {
+    tag.lastIndex = 0;
+    let m;
+    while ((m = tag.exec(html)) !== null) {
+      const raw = m[group];
+      const urls = isSrcset
+        ? raw.split(",").map((s) => s.trim().split(/\s+/)[0]).filter(Boolean)
+        : [raw];
+      for (const url of urls) {
+        if (!url) continue;
+        if (ALLOWED_PROTOCOLS.test(url)) continue;       // absolute / data / fragment / mailto-ish
+        if (url.startsWith("//")) {                       // protocol-relative
+          pathOffenders.push({ file: rel, url, reason: "protocol-relative (//) — use https:// or ./" });
+          continue;
+        }
+        if (url.startsWith("/")) {                        // root-relative — the bug we're guarding against
+          pathOffenders.push({ file: rel, url, reason: "root-relative — breaks subdirectory deploys" });
+          continue;
+        }
+        if (!RELATIVE_OK.test(url)) {
+          pathOffenders.push({ file: rel, url, reason: "unrecognised URL shape" });
+        }
+      }
+    }
+  }
+}
+
+if (pathOffenders.length) {
+  console.error("");
+  for (const o of pathOffenders.slice(0, 25)) {
+    console.error(`  - ${o.file}  →  ${o.url}   (${o.reason})`);
+  }
+  if (pathOffenders.length > 25) console.error(`  …and ${pathOffenders.length - 25} more`);
+  fail(`Relative-path audit failed in ${pathOffenders.length} place(s) across ${htmlFiles.length} HTML file(s).`);
+}
+ok(`Relative-path audit passed — ${htmlFiles.length} HTML file(s) scanned, all asset URLs are relative or absolute http(s)`);
 
 // =============================================================
 // 8. SOURCE-LEVEL GUARDS — footer credit + TIN/VAT placement.
