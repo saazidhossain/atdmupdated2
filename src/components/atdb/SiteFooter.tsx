@@ -135,13 +135,13 @@ export function SiteFooter() {
         reserve clearance on mobile, and constrain the chip to the start
         on mobile so the right edge stays clear of the FAB.
       */}
-      <div className="relative border-t border-white/10 pb-24 md:pb-0">
+      <div className="relative border-t border-white/10 pb-32 md:pb-0">
         {/* Subtle bronze underglow to anchor the credit strip */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-bronze-glow/40 to-transparent"
         />
-        <div className="container-page grid gap-4 py-5 text-xs text-white/50 md:grid-cols-[1fr_auto_1fr] md:items-center">
+        <div className="container-page grid justify-items-center gap-4 py-5 text-xs text-white/50 md:grid-cols-[1fr_auto_1fr] md:items-center">
           {/* LEFT — frozen © line. Identical text across all locales. */}
           <p className="justify-self-center text-center font-display md:justify-self-start md:text-left">{FOOTER_LEFT(year)}</p>
 
@@ -152,7 +152,7 @@ export function SiteFooter() {
             rel="noopener noreferrer author"
             title="Sazid Hossain — Architect & Designer · Behance portfolio"
             aria-label="Designed by Sazid Hossain — opens Behance portfolio in a new tab"
-            className="atdb-credit-chip group relative justify-self-center overflow-hidden rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 backdrop-blur-md transition-all duration-500 hover:border-bronze-glow/40 hover:bg-white/[0.07] hover:shadow-[0_6px_22px_-10px_oklch(0.78_0.13_65/0.38)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze-glow/70 focus-visible:ring-offset-2 focus-visible:ring-offset-iron-deep"
+            className="atdb-credit-chip group relative row-start-2 justify-self-center overflow-hidden rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 backdrop-blur-md transition-all duration-500 hover:border-bronze-glow/40 hover:bg-white/[0.07] hover:shadow-[0_6px_22px_-10px_oklch(0.78_0.13_65/0.38)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze-glow/70 focus-visible:ring-offset-2 focus-visible:ring-offset-iron-deep md:row-start-auto"
           >
             {/* Sheen sweep on hover — RTL-safe */}
             <span
@@ -192,7 +192,7 @@ export function SiteFooter() {
               {lang === "bn" ? CREDIT_EN : CREDIT_BN}
             </span>
           </a>
-          <div className="hidden md:block" aria-hidden="true" />
+          <div className="hidden md:block md:justify-self-end" aria-hidden="true" />
         </div>
       </div>
     </footer>
