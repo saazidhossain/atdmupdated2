@@ -20,6 +20,7 @@ import {
 import { useI18n } from "@/lib/i18n";
 import { useCart } from "@/lib/cart";
 import { generateSpecSheet } from "@/lib/spec-sheet";
+import { canonical, twitterMeta, breadcrumbLd } from "@/lib/seo";
 import detailHero from "@/assets/eq-detail-crane.webp";
 import detailCabin from "@/assets/eq-detail-cabin.webp";
 import detailFleet from "@/assets/eq-detail-fleet.webp";
@@ -89,17 +90,29 @@ export const Route = createFileRoute("/equipment/$category/$id")({
         reviewBody: r.content,
       })),
     };
+    const title = `${eq.name} (${eq.id}) — ATDB Trade International`;
+    const desc = `Rent the ${eq.brand} ${eq.model} (${eq.capacity}) in Bangladesh. Inspection-certified, operator included. Get a WhatsApp quote in minutes.`;
+    const ogTitle = `${eq.name} — ATDB Trade International`;
+    const ogDesc = `${eq.brand} · ${eq.capacity} · ${eq.origin}. Inspection-certified heavy equipment for hire.`;
+    const breadcrumbs = breadcrumbLd([
+      { name: "Home", path: "/" },
+      { name: "Equipment", path: "/equipment" },
+      { name: CATEGORIES[eq.category].label, path: `/equipment/${eq.category}` },
+      { name: eq.name, path: `/equipment/${eq.category}/${eq.id.toLowerCase()}` },
+    ]);
     return {
       meta: [
-        { title: `${eq.name} (${eq.id}) — ATDB Trade International` },
-        { name: "description", content: `Rent the ${eq.brand} ${eq.model} (${eq.capacity}) in Bangladesh. Inspection-certified, operator included. Get a WhatsApp quote in minutes.` },
-        { property: "og:title", content: `${eq.name} — ATDB Trade International` },
-        { property: "og:description", content: `${eq.brand} · ${eq.capacity} · ${eq.origin}. Inspection-certified heavy equipment for hire.` },
+        { title },
+        { name: "description", content: desc },
+        { property: "og:title", content: ogTitle },
+        { property: "og:description", content: ogDesc },
         { property: "og:image", content: eq.image },
-        { name: "twitter:image", content: eq.image },
+        ...twitterMeta({ title: ogTitle, description: ogDesc, image: eq.image }),
       ],
+      links: [{ rel: "canonical", href: canonical(`/equipment/${eq.category}/${eq.id.toLowerCase()}`) }],
       scripts: [
         { type: "application/ld+json", children: JSON.stringify(productLd) },
+        { type: "application/ld+json", children: JSON.stringify(breadcrumbs) },
       ],
     };
   },
