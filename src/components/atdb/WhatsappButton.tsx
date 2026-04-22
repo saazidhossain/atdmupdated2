@@ -41,8 +41,12 @@ export function WhatsappButton({
   variant = "cta",
   className = "",
   ariaLabel,
-  fullWidth,
+  fullWidth: _fullWidth,
 }: WhatsappButtonProps) {
+  // `fullWidth` is retained for public API compatibility — the icon-only CTA
+  // variants are intentionally fixed-square and ignore it. Header/fab/cta keep
+  // the language-aware font class for any visible label text.
+  void _fullWidth;
   const { lang } = useI18n();
   const fontClass = lang === "bn" ? "font-bn" : "font-display";
 
