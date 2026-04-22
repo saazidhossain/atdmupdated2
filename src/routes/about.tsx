@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Layout } from "@/components/atdb/Layout";
 import { COMPANY } from "@/lib/atdb-data";
-import { ShieldCheck, FileCheck, Building2, Leaf, Scale, BadgeCheck, Receipt, Stamp } from "lucide-react";
+import { ShieldCheck, FileCheck, Building2, Leaf, Scale, BadgeCheck, MapPin, Users } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/about")({
@@ -28,45 +28,74 @@ function AboutPage() {
   ];
 
   /**
-   * LEGAL & COMPLIANCE — single source of truth on the entire site for
-   * tax and certification identifiers. Do NOT mirror these values into
-   * the footer, contact page, or any other surface.
+   * LEGAL & COMPLIANCE — public-facing certifications only.
+   * Tax/bank identifiers (TIN, VAT) are intentionally NOT rendered on the
+   * marketing site and must never be reintroduced. The build verifier
+   * (scripts/build-static.mjs) greps dist/static/ for those literals and
+   * fails the build if they leak in.
    */
-  const LEGAL: Array<{ icon: typeof Receipt; label: string; value: string; mono?: boolean }> = [
-    { icon: Receipt, label: t("about.cred.tin"), value: COMPANY.tin, mono: true },
-    { icon: Stamp,   label: t("about.cred.vat"), value: COMPANY.vat, mono: true },
+  const LEGAL: Array<{ icon: typeof BadgeCheck; label: string; value: string }> = [
     { icon: BadgeCheck, label: t("about.cred.inspection"), value: t("spec.val.cis") },
-    { icon: Scale,   label: t("about.cred.class"), value: t("about.cred.classV") },
+    { icon: Scale,      label: t("about.cred.class"),      value: t("about.cred.classV") },
+  ];
+
+  const STATS = [
+    { icon: Building2, value: COMPANY.yearsOperating, label: t("about.stat.years") },
+    { icon: Users,     value: COMPANY.staff,           label: t("about.stat.staff") },
+    { icon: MapPin,    value: COMPANY.offices.length,  label: t("about.stat.offices") },
   ];
 
   return (
     <Layout>
       <section className="bg-iron-deep py-24 text-white">
         <div className="container-page">
-          <p className={`eyebrow !text-bronze-glow ${lang === "bn" ? "font-bn" : ""}`}>{t("about.eyebrow")}</p>
-          <h1 className={`mt-2 max-w-3xl text-4xl font-bold text-white md:text-5xl ${fontClass}`}>
-            {t("about.title")}
-          </h1>
-          <p className={`mt-5 max-w-2xl text-lg text-white/80 ${fontClass}`}>
-            {t("about.lede")}
-          </p>
+          <div className="max-w-3xl">
+            <p className={`eyebrow !text-bronze-glow ${lang === "bn" ? "font-bn" : ""}`}>{t("about.eyebrow")}</p>
+            <h1 className={`mt-3 text-4xl font-bold leading-tight text-white md:text-5xl ${fontClass}`}>
+              {t("about.title")}
+            </h1>
+            <p className={`mt-5 max-w-2xl text-lg leading-relaxed text-white/80 ${fontClass}`}>
+              {t("about.lede")}
+            </p>
+          </div>
+
+          {/* Stat strip — anchors the hero, mirrors the column rhythm below */}
+          <dl className="mt-12 grid gap-4 sm:grid-cols-3">
+            {STATS.map((s) => (
+              <div
+                key={s.label}
+                className="group relative overflow-hidden rounded-xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-md transition-all duration-500 hover:border-bronze-glow/40 hover:bg-white/[0.07]"
+              >
+                <span aria-hidden className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-bronze-glow/60 to-transparent" />
+                <div className="flex items-center gap-3">
+                  <span className="grid h-9 w-9 place-items-center rounded-md border border-white/10 bg-white/[0.06] text-bronze-glow">
+                    <s.icon className="h-4 w-4" strokeWidth={2.2} />
+                  </span>
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="font-display text-2xl font-bold text-white tabular-nums">{s.value}</span>
+                    <span className={`text-xs uppercase tracking-[0.18em] text-white/60 ${fontClass}`}>{s.label}</span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
       <section className="bg-background py-20">
-        <div className="container-page grid items-start gap-10 lg:grid-cols-5 lg:gap-12">
-          {/* Leadership — 3 cols */}
-          <div className="lg:col-span-3">
+        <div className="container-page grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
+          {/* Leadership */}
+          <div className="flex h-full flex-col">
             <p className={`eyebrow ${lang === "bn" ? "font-bn" : ""}`}>{t("about.leadership")}</p>
             <h2 className={`mt-2 text-3xl font-bold text-iron md:text-4xl ${fontClass}`}>{t("about.leadership.title")}</h2>
-            <div className="mt-8 grid gap-5 sm:grid-cols-2">
+            <div className="mt-8 grid flex-1 gap-5 sm:grid-cols-2">
               {[
                 { role: t("about.role.proprietor"), name: COMPANY.proprietor },
                 { role: t("about.role.ceo"), name: COMPANY.ceo },
               ].map((p) => (
                 <div
                   key={p.role}
-                  className="group relative overflow-hidden rounded-xl border border-iron/10 bg-white/60 p-6 shadow-card backdrop-blur-md transition-all duration-500 hover:-translate-y-1 hover:border-safety/40 hover:bg-white/75 hover:shadow-cta"
+                  className="group relative flex flex-col overflow-hidden rounded-xl border border-iron/10 bg-white/60 p-6 shadow-card backdrop-blur-md transition-all duration-500 hover:-translate-y-1 hover:border-safety/40 hover:bg-white/75 hover:shadow-cta"
                 >
                   <span
                     aria-hidden
@@ -77,35 +106,31 @@ function AboutPage() {
                     className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-1000 ease-out group-hover:translate-x-full"
                   />
                   <p className={`text-[11px] uppercase tracking-[0.2em] text-safety ${fontClass}`}>{p.role}</p>
-                  <p className="mt-2 font-display text-xl font-semibold text-iron">{p.name}</p>
+                  <p className="mt-2 font-display text-xl font-semibold leading-snug text-iron">{p.name}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Legal & Compliance — 2 cols.
-              SINGLE SOURCE OF TRUTH for TIN / VAT on the entire site. */}
-          <aside className="lg:col-span-2">
+          {/* Legal & Compliance — certifications only.
+              No tax/bank identifiers are rendered. */}
+          <aside className="flex h-full flex-col">
             <p className={`eyebrow ${lang === "bn" ? "font-bn" : ""}`}>{t("about.legal.eyebrow")}</p>
             <h2 className={`mt-2 text-3xl font-bold text-iron md:text-4xl ${fontClass}`}>{t("about.legal.title")}</h2>
 
-            <div className="mt-8 overflow-hidden rounded-xl border border-iron/10 bg-gradient-to-br from-white/80 to-white/40 shadow-card backdrop-blur-xl">
+            <div className="mt-8 flex-1 overflow-hidden rounded-xl border border-iron/10 bg-gradient-to-br from-white/80 to-white/40 shadow-card backdrop-blur-xl">
               <span
                 aria-hidden
                 className="pointer-events-none block h-px bg-gradient-to-r from-transparent via-bronze-glow/70 to-transparent"
               />
               <dl className="divide-y divide-iron/5">
                 {LEGAL.map((row) => (
-                  <div key={row.label} className="group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-white/60">
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-md border border-iron/10 bg-white/70 text-safety transition-colors group-hover:border-safety/40 group-hover:bg-white/95">
+                  <div key={row.label} className="group flex items-center gap-4 px-5 py-5 transition-colors hover:bg-white/60">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md border border-iron/10 bg-white/70 text-safety transition-colors group-hover:border-safety/40 group-hover:bg-white/95">
                       <row.icon className="h-4 w-4" strokeWidth={2.2} />
                     </span>
                     <dt className={`text-xs uppercase tracking-[0.18em] text-muted-foreground ${fontClass}`}>{row.label}</dt>
-                    <dd
-                      className={`ml-auto text-right text-sm font-semibold text-iron ${
-                        row.mono ? "font-mono tracking-wide" : fontClass
-                      }`}
-                    >
+                    <dd className={`ml-auto text-right text-sm font-semibold leading-snug text-iron ${fontClass}`}>
                       {row.value}
                     </dd>
                   </div>
