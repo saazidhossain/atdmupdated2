@@ -148,8 +148,8 @@ export function SiteFooter() {
             href="https://www.behance.net/saazidhossain"
             target="_blank"
             rel="noopener noreferrer author"
-            title="Sazid Hossain — Architect & Designer · Behance portfolio"
-            aria-label="Designed by Sazid Hossain — opens Behance portfolio in a new tab"
+            title="@saazidhossain on Behance — Architect & Designer"
+            aria-label="Visit @saazidhossain on Behance, opens in a new tab"
             className="atdb-credit-chip group relative row-start-2 justify-self-center overflow-hidden rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 backdrop-blur-md transition-all duration-500 hover:border-bronze-glow/40 hover:bg-white/[0.07] hover:shadow-[0_6px_22px_-10px_oklch(0.78_0.13_65/0.38)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze-glow/70 focus-visible:ring-offset-2 focus-visible:ring-offset-iron-deep md:row-start-auto"
           >
             {/* Sheen sweep on hover — RTL-safe */}
