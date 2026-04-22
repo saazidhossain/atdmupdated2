@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
 import { ArrowRight, ShieldCheck, Zap, Wrench, BadgeCheck, MapPin } from "lucide-react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { Layout } from "@/components/atdb/Layout";
 import { EquipmentCard } from "@/components/atdb/EquipmentCard";
 import { WhatsappButton } from "@/components/atdb/WhatsappButton";
@@ -14,6 +13,8 @@ import {
 } from "@/lib/atdb-data";
 import { PROJECTS as ALL_PROJECTS, type ProjectCategoryKey } from "@/lib/projects-data";
 import { useI18n } from "@/lib/i18n";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { useParallax } from "@/hooks/use-parallax";
 import heroImg from "@/assets/brand/atdb-hero-monument.webp";
 
 export const Route = createFileRoute("/")({
@@ -57,18 +58,12 @@ function Index() {
   const fontClass = lang === "bn" ? "font-bn" : "font-display";
   const tx = t as unknown as (k: string) => string;
 
-  // Subtle scroll parallax on hero monument
-  const { scrollY } = useScroll();
-  const heroY = useTransform(scrollY, [0, 800], [0, 160]);
-  const heroScale = useTransform(scrollY, [0, 800], [1.05, 1.18]);
-  const [reduce, setReduce] = useState(false);
-  useEffect(() => {
-    const m = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduce(m.matches);
-    const fn = () => setReduce(m.matches);
-    m.addEventListener("change", fn);
-    return () => m.removeEventListener("change", fn);
-  }, []);
+  // Reduced-motion source of truth — combines OS preference with the in-app
+  // MotionToggle override so all decorative motion can be previewed instantly.
+  const reduce = useReducedMotion();
+  // Parallax targets — refs whose `--atdb-parallax-y` is driven by scroll.
+  const heroImageRef  = useParallax<HTMLImageElement>({ speed: 0.22, max: 140 });
+  const whyPillarsRef = useParallax<HTMLDivElement>({ speed: 0.08, max: 28 });
 
   const PILLARS = [
     { icon: ShieldCheck, title: t("pillar.fleet.t"), desc: t("pillar.fleet.d") },
@@ -81,13 +76,19 @@ function Index() {
     <Layout>
       {/* HERO */}
       <section className="relative isolate overflow-hidden bg-iron-deep text-white">
-        <motion.img
+        <img
+          ref={heroImageRef}
           src={heroImg}
           alt="ATDB Trade International — monumental industrial gateway with cranes, road roller and Dhaka skyline at sunset"
           width={1920}
           height={1080}
           fetchPriority="high"
-          style={reduce ? undefined : { y: heroY, scale: heroScale }}
+          style={{
+            // CSS-variable-driven parallax. translate3d locks it on the GPU
+            // and the scale removes any 1px gap from the parallax shift.
+            transform: "translate3d(0, var(--atdb-parallax-y, 0), 0) scale(1.08)",
+            transformOrigin: "center center",
+          }}
           className="absolute inset-0 -z-10 h-[115%] w-full object-cover opacity-80 will-change-transform"
         />
         {/* Tonal scrim — deepens the lower half so headline pops */}
@@ -250,7 +251,11 @@ function Index() {
               <h2 className={`mt-2 text-3xl font-bold text-iron md:text-4xl ${fontClass}`}>{t("home.why.title")}</h2>
               <p className={`mt-4 text-base text-muted-foreground ${fontClass}`}>{t("home.why.body")}</p>
             </div>
-            <div className="grid gap-5 sm:grid-cols-2 sm:gap-6">
+            <div
+              ref={whyPillarsRef}
+              className="grid gap-5 sm:grid-cols-2 sm:gap-6 will-change-transform"
+              style={{ transform: "translate3d(0, var(--atdb-parallax-y, 0), 0)" }}
+            >
               {PILLARS.map((p) => (
                 <div
                   key={p.title}

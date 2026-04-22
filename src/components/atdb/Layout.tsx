@@ -4,6 +4,7 @@ import { SiteFooter } from "./SiteFooter";
 import { WhatsappFab } from "./WhatsappFab";
 import { CartDrawer } from "./CartDrawer";
 import { BackToTop } from "./BackToTop";
+import { MotionToggle } from "./MotionToggle";
 
 export function Layout({ children }: { children: ReactNode }) {
   return (
@@ -14,6 +15,8 @@ export function Layout({ children }: { children: ReactNode }) {
       <WhatsappFab />
       <BackToTop />
       <CartDrawer />
+      {/* Dev/preview-only motion preview toggle. Self-gates by hostname. */}
+      <MotionToggle />
     </div>
   );
 }
