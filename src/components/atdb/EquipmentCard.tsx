@@ -42,13 +42,21 @@ export function EquipmentCard({ eq }: { eq: Equipment }) {
       <Link
         to="/equipment/$category/$id"
         params={{ category: eq.category, id: eq.id }}
-        className="relative aspect-[4/3] overflow-hidden bg-muted"
+        className="atdb-eq-media relative aspect-[4/3] overflow-hidden bg-muted"
       >
         <SmartImage
           src={eq.image}
           alt={eq.name}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
+          /*
+           * GPU-only zoom: translate3d(0,0,0) promotes the image to its own
+           * compositor layer, scale runs entirely on the GPU, and
+           * `aspect-[4/3]` + parent `overflow-hidden` mean the visible box
+           * never changes size, so there is zero layout shift on the
+           * surrounding card. backface-visibility/transform-style lock the
+           * subpixel rounding so edges stay crisp during the sweep.
+           */
+          className="atdb-eq-img h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:scale-[1.06]"
         />
         {/* Diagonal gloss sweep — fluid glass wash on hover */}
         <span aria-hidden="true" className="atdb-gloss-sweep pointer-events-none absolute inset-0" />
