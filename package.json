@@ -7,8 +7,9 @@
     "dev": "vite dev",
     "build": "vite build",
     "build:dev": "vite build --mode development",
-    "build:static": "vite build && node scripts/build-static.mjs && node scripts/verify-whatsapp-cta.mjs",
+    "build:static": "vite build && node scripts/build-static.mjs && node scripts/verify-whatsapp-cta.mjs && node scripts/verify-hero-responsive.mjs",
     "verify:whatsapp": "node scripts/verify-whatsapp-cta.mjs",
+    "verify:hero": "node scripts/verify-hero-responsive.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write ."
