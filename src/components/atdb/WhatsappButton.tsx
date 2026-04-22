@@ -7,15 +7,12 @@ type Variant = "header" | "fab" | "cta" | "ctaDark" | "drawer" | "hero";
 interface WhatsappButtonProps {
   href: string;
   children?: ReactNode;
-  /** Visual variant — see component header for details. */
   variant?: Variant;
   className?: string;
   ariaLabel?: string;
-  /** Show the small label text on header variant ≥ sm only (matches old behaviour). */
   fullWidth?: boolean;
 }
 
-/** Inline brand WhatsApp glyph */
 function WaGlyph({ className = "h-4 w-4 fill-white" }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
@@ -24,33 +21,18 @@ function WaGlyph({ className = "h-4 w-4 fill-white" }: { className?: string }) {
   );
 }
 
-/**
- * Glassmorphic, animated WhatsApp button — companion to <FacebookLink>.
- *
- * Variants:
- * - header   : compact glass pill for the desktop site header.
- * - fab      : floating action button (bottom-right, persistent ripple).
- * - cta      : full-width primary CTA (replaces bg-whatsapp blocks on light surfaces).
- * - ctaDark  : same as cta but tuned for dark/iron-deep backgrounds.
- * - drawer   : matches cta but spaced for the cart drawer footer.
- * - hero     : large hero-section CTA for the contact page.
- */
 export function WhatsappButton({
   href,
   children,
   variant = "cta",
   className = "",
   ariaLabel,
-  fullWidth: _fullWidth,
+  fullWidth = false,
 }: WhatsappButtonProps) {
-  // `fullWidth` is retained for public API compatibility — the icon-only CTA
-  // variants are intentionally fixed-square and ignore it. Header/fab/cta keep
-  // the language-aware font class for any visible label text.
-  void _fullWidth;
   const { lang } = useI18n();
-  const fontClass = lang === "bn" ? "font-bn" : "font-display";
+  const fontClass = lang === "bn" ? "font-bn" : "font-body";
+  const label = children ?? ariaLabel ?? "WhatsApp";
 
-  // ─── HEADER PILL ──────────────────────────────────────────────────
   if (variant === "header") {
     return (
       <motion.a
@@ -58,34 +40,16 @@ export function WhatsappButton({
         target="_blank"
         rel="noopener noreferrer"
         aria-label={ariaLabel ?? "Chat on WhatsApp"}
-        whileHover={{ y: -2, scale: 1.04 }}
-        whileTap={{ scale: 0.94 }}
-        transition={{ type: "spring", stiffness: 320, damping: 20 }}
-        className={`group relative hidden h-10 items-center gap-2 overflow-hidden rounded-sm border border-whatsapp/30 bg-whatsapp px-4 text-sm font-semibold text-white shadow-cta backdrop-blur-md transition-colors hover:border-whatsapp md:inline-flex ${fontClass} ${className}`}
+        whileHover={{ y: -2, scale: 1.03 }}
+        whileTap={{ scale: 0.97 }}
+        className={`group inline-flex h-11 items-center gap-2 rounded-full border border-white/15 bg-glass-bg px-4 text-sm font-medium text-text-primary transition-colors hover:border-glass-border-hover hover:text-text-amber ${fontClass} ${className}`}
       >
-        {/* gradient halo */}
-        <span
-          aria-hidden
-          className="pointer-events-none absolute -inset-px rounded-sm opacity-0 blur-[6px] transition-opacity duration-500 group-hover:opacity-90"
-          style={{
-            background:
-              "linear-gradient(120deg, rgba(37,211,102,0.55), rgba(245,124,0,0.4), rgba(37,211,102,0.55))",
-          }}
-        />
-        {/* shimmer sweep */}
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
-        />
-        <span className="relative grid h-6 w-6 place-items-center rounded-full bg-white/15 ring-1 ring-white/30 transition-transform duration-300 group-hover:rotate-[10deg]">
-          <WaGlyph className="h-3.5 w-3.5 fill-white" />
-        </span>
-        <span className="relative z-10">{children}</span>
+        <WaGlyph className="h-4 w-4 fill-current" />
+        <span>{label}</span>
       </motion.a>
     );
   }
 
-  // ─── FAB (floating, persistent ripple) ────────────────────────────
   if (variant === "fab") {
     return (
       <motion.a
@@ -93,111 +57,44 @@ export function WhatsappButton({
         target="_blank"
         rel="noopener noreferrer"
         aria-label={ariaLabel ?? "Chat on WhatsApp"}
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        whileHover={{ y: -3, scale: 1.06 }}
-        whileTap={{ scale: 0.94 }}
-        transition={{ type: "spring", stiffness: 280, damping: 18 }}
-        className={`group fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 overflow-hidden rounded-full border border-white/20 bg-whatsapp px-4 py-3 text-sm font-semibold text-white shadow-[0_14px_40px_-8px_rgba(37,211,102,0.55)] backdrop-blur-md md:bottom-8 md:right-8 ${fontClass} ${className}`}
+        initial={{ opacity: 0, scale: 0.9, y: 12 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        whileHover={{ y: -3, scale: 1.04 }}
+        whileTap={{ scale: 0.96 }}
+        className={`group fixed bottom-6 right-6 z-50 inline-flex h-14 items-center gap-2 rounded-full bg-whatsapp px-4 text-sm font-semibold text-white shadow-[0_14px_36px_-10px_rgba(37,211,102,0.6)] md:bottom-8 md:right-8 ${fontClass} ${className}`}
       >
-        {/* persistent breathing halo */}
-        <span
-          aria-hidden
-          className="pointer-events-none absolute -inset-1 rounded-full opacity-60 blur-md"
-          style={{
-            background:
-              "conic-gradient(from 200deg at 50% 50%, rgba(37,211,102,0.55), rgba(245,124,0,0.35), rgba(37,211,102,0.55))",
-            animation: "atdb-spin-slow 12s linear infinite",
-          }}
-        />
-        {/* shimmer sweep on hover */}
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
-        />
-        <span className="relative grid h-7 w-7 place-items-center rounded-full bg-white/15 ring-1 ring-white/30">
+        <span className="grid h-7 w-7 place-items-center rounded-full bg-white/15 ring-1 ring-white/25">
           <WaGlyph className="h-4 w-4 fill-white" />
-          <span
-            aria-hidden
-            className="absolute inset-0 rounded-full ring-2 ring-white/40"
-            style={{ animation: "atdb-ripple 2s ease-out infinite" }}
-          />
         </span>
-        <span className="relative z-10 hidden sm:inline">{children}</span>
+        <span className="hidden sm:inline">{label}</span>
       </motion.a>
     );
   }
 
-  // ─── CTA (icon-only square) ───────────────────────────────────────
-  if (variant === "cta" || variant === "drawer" || variant === "hero" || variant === "ctaDark") {
-    const isDark = variant === "ctaDark";
-    const isHero = variant === "hero";
-    const dimension = isHero ? "h-14 w-14" : "h-12 w-12";
-    const glyphSize = isHero ? "h-6 w-6 fill-white" : "h-5 w-5 fill-white";
-    return (
-      <motion.a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={ariaLabel ?? "Chat on WhatsApp"}
-        whileHover={{ y: -2, scale: 1.05 }}
-        whileTap={{ scale: 0.94 }}
-        transition={{ type: "spring", stiffness: 280, damping: 22 }}
-        className={`group relative inline-flex ${dimension} shrink-0 items-center justify-center overflow-hidden rounded-sm ${
-          isDark ? "bg-iron-deep border border-white/10" : "bg-whatsapp"
-        } text-white shadow-cta outline-none transition-colors focus-visible:ring-2 focus-visible:ring-whatsapp focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-95 active:brightness-95 ${className}`}
-      >
-        {/* persistent breathing halo (hero only — premium feel on the homepage CTA) */}
-        {isHero && (
-          <span
-            aria-hidden
-            className="pointer-events-none absolute -inset-1 rounded-sm opacity-60 blur-md"
-            style={{
-              background:
-                "conic-gradient(from 200deg at 50% 50%, rgba(37,211,102,0.55), rgba(245,124,0,0.35), rgba(37,211,102,0.55))",
-              animation: "atdb-spin-slow 12s linear infinite",
-            }}
-          />
-        )}
-        {/* hover-revealed conic halo (all variants) */}
-        <span
-          aria-hidden
-          className="pointer-events-none absolute -inset-px rounded-sm opacity-0 blur-md transition-opacity duration-500 group-hover:opacity-80"
-          style={{
-            background:
-              "conic-gradient(from 200deg at 50% 50%, rgba(37,211,102,0.55), rgba(245,124,0,0.4), rgba(37,211,102,0.55))",
-          }}
-        />
-        {/* inner top highlight for depth */}
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 rounded-sm bg-gradient-to-b from-white/15 via-transparent to-transparent"
-        />
-        {/* shimmer sweep on hover */}
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
-        />
-        {/* glyph + ripple */}
-        <span className="relative z-10 grid place-items-center">
-          <WaGlyph
-            className={`${glyphSize} drop-shadow-[0_1px_2px_rgba(0,0,0,0.25)] transition-transform duration-300 group-hover:rotate-[8deg]`}
-          />
-          {/* persistent ripple ring on hero variant for attention */}
-          {isHero && (
-            <span
-              aria-hidden
-              className="absolute inset-[-30%] rounded-full ring-2 ring-white/35"
-              style={{ animation: "atdb-ripple 2.4s ease-out infinite" }}
-            />
-          )}
-        </span>
-        <span className="sr-only">{children ?? ariaLabel ?? "WhatsApp"}</span>
-      </motion.a>
-    );
-  }
+  const isHero = variant === "hero";
+  const isDark = variant === "ctaDark";
+  const isDrawer = variant === "drawer";
 
-  return null;
+  return (
+    <motion.a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={ariaLabel ?? "Chat on WhatsApp"}
+      whileHover={{ y: -2, scale: 1.01 }}
+      whileTap={{ scale: 0.98 }}
+      className={`group inline-flex ${fullWidth || isDrawer ? "w-full" : ""} items-center justify-center gap-3 rounded-md border px-5 text-sm font-semibold transition-all ${fontClass} ${
+        isDark
+          ? "border-white/15 bg-atdb-navy text-text-primary hover:border-glass-border-hover hover:bg-atdb-navy-mid"
+          : "border-glass-border-hover bg-gradient-gold-cta text-atdb-navy hover:shadow-cta"
+      } ${isHero ? "h-14 px-7 text-base" : "h-12"} ${className}`}
+    >
+      <span className={`grid place-items-center rounded-full ${isDark ? "bg-white/10" : "bg-atdb-navy/10"} ${isHero ? "h-8 w-8" : "h-7 w-7"}`}>
+        <WaGlyph className={`${isHero ? "h-5 w-5" : "h-4 w-4"} ${isDark ? "fill-white" : "fill-atdb-navy"}`} />
+      </span>
+      <span>{label}</span>
+    </motion.a>
+  );
 }
 
 export { WaGlyph };

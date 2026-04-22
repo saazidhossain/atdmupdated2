@@ -1,12 +1,10 @@
-// Quote cart — visitors stack equipment, set project context, send one
-// consolidated WhatsApp quotation. Persisted to localStorage.
-
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { Equipment } from "./atdb-data";
-import { buildWhatsappCartLink, type CartItem, type CartProject } from "./atdb-data";
+import { buildWhatsappCartLink, buildWhatsappRentLink, type CartItem, type CartProject } from "./atdb-data";
 import { useI18n } from "./i18n";
 
-const STORAGE_KEY = "atdb_quote_cart_v1";
+const STORAGE_KEY = "atdb_quote_cart";
+const LEGACY_STORAGE_KEY = "atdb_quote_cart_v1";
 
 interface PersistedCart {
   items: CartItem[];
@@ -20,8 +18,7 @@ interface CartCtx {
   isOpen: boolean;
   open: () => void;
   close: () => void;
-  add: (eq: Equipment, qty?: number) => void;
-  setQty: (id: string, qty: number) => void;
+  add: (eq: Equipment) => void;
   remove: (id: string) => void;
   clear: () => void;
   setProject: (p: Partial<CartProject>) => void;
@@ -29,6 +26,34 @@ interface CartCtx {
 }
 
 const Ctx = createContext<CartCtx | null>(null);
+
+function toCartItem(eq: Equipment, lang: "en" | "bn"): CartItem {
+  return {
+    id: eq.id,
+    name: eq.name,
+    capacity: eq.capacity,
+    category: eq.category,
+    waLink: buildWhatsappRentLink(eq, lang),
+  };
+}
+
+function normalizeItems(raw: unknown): CartItem[] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .map((item) => {
+      if (!item || typeof item !== "object") return null;
+      const value = item as Partial<CartItem> & { qty?: number };
+      if (!value.id || !value.name || !value.capacity) return null;
+      return {
+        id: value.id,
+        name: value.name,
+        capacity: value.capacity,
+        category: value.category,
+        waLink: value.waLink,
+      } satisfies CartItem;
+    })
+    .filter((item): item is CartItem => Boolean(item));
+}
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const { lang } = useI18n();
@@ -38,14 +63,18 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as PersistedCart;
-        if (Array.isArray(parsed.items)) setItems(parsed.items);
-        if (parsed.project) setProjectState(parsed.project);
+      const raw = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(LEGACY_STORAGE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw) as Partial<PersistedCart>;
+      setItems(normalizeItems(parsed.items));
+      if (parsed.project && typeof parsed.project === "object") {
+        setProjectState(parsed.project);
+      }
+      if (localStorage.getItem(LEGACY_STORAGE_KEY)) {
+        localStorage.removeItem(LEGACY_STORAGE_KEY);
       }
     } catch {
-      /* ignore */
+      /* noop */
     }
   }, []);
 
@@ -53,62 +82,53 @@ export function CartProvider({ children }: { children: ReactNode }) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({ items, project }));
     } catch {
-      /* ignore */
+      /* noop */
     }
   }, [items, project]);
 
-  const add = (eq: Equipment, qty = 1) => {
+  const add = (eq: Equipment) => {
     setItems((prev) => {
-      const existing = prev.find((i) => i.id === eq.id);
-      if (existing) {
-        return prev.map((i) =>
-          i.id === eq.id ? { ...i, qty: Math.min(99, i.qty + qty) } : i
-        );
+      if (prev.some((item) => item.id === eq.id)) {
+        return prev.filter((item) => item.id !== eq.id);
       }
-      return [...prev, { id: eq.id, name: eq.name, capacity: eq.capacity, qty }];
+      return [...prev, toCartItem(eq, lang)];
     });
     setIsOpen(true);
   };
 
-  const setQty = (id: string, qty: number) => {
-    if (qty <= 0) {
-      remove(id);
-      return;
-    }
-    setItems((prev) => prev.map((i) => (i.id === id ? { ...i, qty: Math.min(99, qty) } : i)));
-  };
-
-  const remove = (id: string) => setItems((prev) => prev.filter((i) => i.id !== id));
+  const remove = (id: string) => setItems((prev) => prev.filter((item) => item.id !== id));
   const clear = () => {
     setItems([]);
     setProjectState({});
   };
+  const setProject = (next: Partial<CartProject>) => setProjectState((prev) => ({ ...prev, ...next }));
 
-  const setProject = (p: Partial<CartProject>) => setProjectState((prev) => ({ ...prev, ...p }));
-
-  const count = items.reduce((sum, i) => sum + i.qty, 0);
+  const count = items.length;
   const whatsappUrl = useMemo(() => buildWhatsappCartLink(items, project, lang), [items, project, lang]);
 
-  const value: CartCtx = {
-    items,
-    project,
-    count,
-    isOpen,
-    open: () => setIsOpen(true),
-    close: () => setIsOpen(false),
-    add,
-    setQty,
-    remove,
-    clear,
-    setProject,
-    whatsappUrl,
-  };
-
-  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+  return (
+    <Ctx.Provider
+      value={{
+        items,
+        project,
+        count,
+        isOpen,
+        open: () => setIsOpen(true),
+        close: () => setIsOpen(false),
+        add,
+        remove,
+        clear,
+        setProject,
+        whatsappUrl,
+      }}
+    >
+      {children}
+    </Ctx.Provider>
+  );
 }
 
 export function useCart() {
-  const v = useContext(Ctx);
-  if (!v) throw new Error("useCart must be used inside <CartProvider>");
-  return v;
+  const value = useContext(Ctx);
+  if (!value) throw new Error("useCart must be used inside <CartProvider>");
+  return value;
 }
