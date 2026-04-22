@@ -240,6 +240,8 @@ export interface CartItem {
   name: string;
   capacity: string;
   qty: number;
+  category?: EquipmentCategory;
+  waLink?: string;
 }
 
 export interface CartProject {
