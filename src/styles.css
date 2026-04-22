@@ -254,6 +254,36 @@
 }
 
 /* ----------------------------------------------------------------------
+   EQUIPMENT CARD MEDIA — GPU-locked hover zoom + gloss
+   .atdb-eq-media is the aspect-ratio box (clips overflow, never resizes).
+   .atdb-eq-img is promoted to its own compositor layer so the scale runs
+   purely on the GPU. backface-visibility prevents subpixel jitter that can
+   appear on cheap mobile GPUs as a 1px edge flicker during the sweep.
+   ---------------------------------------------------------------------- */
+.atdb-eq-media {
+  /* Ensures the parent itself is a containing block for the GPU layer below. */
+  transform: translateZ(0);
+}
+.atdb-eq-img {
+  transform: translate3d(0, 0, 0) scale(1);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+.group:hover > .atdb-eq-media .atdb-eq-img,
+.atdb-eq-media:hover .atdb-eq-img {
+  transform: translate3d(0, 0, 0) scale(1.06);
+}
+@media (prefers-reduced-motion: reduce) {
+  .atdb-eq-img,
+  .group:hover > .atdb-eq-media .atdb-eq-img,
+  .atdb-eq-media:hover .atdb-eq-img {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ----------------------------------------------------------------------
    GLASS / CLAY SKELETON SURFACE
    Used by <SkeletonGlass> + <EquipmentCardSkeleton> + <LeadershipCardSkeleton>.
    Two pieces:
