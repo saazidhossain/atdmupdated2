@@ -25,7 +25,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
-      <div className="container-page flex h-16 items-center justify-between gap-4 md:h-20">
+      <div className="container-page flex h-16 items-center justify-between gap-3 md:h-20 lg:gap-4">
         <Link to="/" className="flex items-center gap-2.5 group" aria-label="ATDB Trade International — home">
           <img
             src={logo}
@@ -37,7 +37,7 @@ export function SiteHeader() {
           />
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
+        <nav className="hidden items-center gap-5 lg:flex xl:gap-8" aria-label="Main">
           {NAV.map((n) => (
             <Link
               key={n.to}
@@ -51,11 +51,20 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <CartButton />
           <LangSwitch lang={lang} onToggle={toggleLang} />
+          <div className="hidden lg:flex xl:hidden">
+            <WhatsappButton
+              href={buildWhatsappGenericLink(undefined, lang)}
+              variant="header"
+              ariaLabel={t("nav.getQuote")}
+            >
+              {t("nav.getQuote")}
+            </WhatsappButton>
+          </div>
           {/* Unified social/contact channel row — equal alignment */}
-          <div className="hidden items-center gap-1.5 sm:flex">
+          <div className="hidden items-center gap-1.5 xl:flex">
             <FacebookLink variant="header" />
             <ContactChannelButton
               channel="phone"
@@ -82,7 +91,7 @@ export function SiteHeader() {
             </WhatsappButton>
           </div>
           <button
-            className="grid h-10 w-10 place-items-center rounded-sm border border-border md:hidden"
+            className="grid h-10 w-10 place-items-center rounded-sm border border-border lg:hidden"
             onClick={() => setOpen((v) => !v)}
             aria-label="Toggle menu"
             aria-expanded={open}
@@ -93,7 +102,7 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <div className="border-t border-border bg-background md:hidden">
+        <div className="border-t border-border bg-background lg:hidden">
           <nav className="container-page flex flex-col py-2" aria-label="Mobile">
             {NAV.map((n) => (
               <Link
