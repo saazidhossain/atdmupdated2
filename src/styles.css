@@ -276,6 +276,93 @@
     transform: translateY(-6px);
   }
 
+  .atdb-premium-band {
+    position: relative;
+    background:
+      linear-gradient(180deg, oklch(0.992 0.004 255) 0%, oklch(0.972 0.006 255) 100%),
+      radial-gradient(circle at top left, oklch(0.78 0.13 82 / 0.08), transparent 34%);
+  }
+
+  .atdb-premium-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 0.875rem;
+    border: 1px solid color-mix(in oklab, var(--color-border) 78%, white 22%);
+    background:
+      linear-gradient(180deg, oklch(1 0 0 / 0.92) 0%, oklch(0.985 0.005 255 / 0.94) 100%),
+      radial-gradient(circle at top right, oklch(0.78 0.13 82 / 0.08), transparent 38%);
+    box-shadow:
+      0 1px 0 0 oklch(1 0 0 / 0.72) inset,
+      0 22px 46px -30px oklch(0.16 0.04 255 / 0.28),
+      0 10px 18px -16px oklch(0.16 0.04 255 / 0.15);
+    transition:
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 260ms ease,
+      background 260ms ease;
+  }
+
+  .atdb-premium-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto auto 1rem;
+    width: calc(100% - 2rem);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, oklch(0.78 0.13 82 / 0.65), transparent);
+    pointer-events: none;
+  }
+
+  .atdb-premium-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, oklch(1 0 0 / 0.22), transparent 45%, oklch(0.78 0.13 82 / 0.08) 100%);
+    opacity: 0.75;
+    pointer-events: none;
+  }
+
+  .atdb-premium-card:hover,
+  .atdb-premium-card:focus-within {
+    transform: translateY(-6px);
+    border-color: color-mix(in oklab, var(--color-safety) 35%, white 65%);
+    box-shadow:
+      0 1px 0 0 oklch(1 0 0 / 0.8) inset,
+      0 30px 64px -34px oklch(0.16 0.04 255 / 0.34),
+      0 16px 28px -20px oklch(0.78 0.13 82 / 0.3);
+  }
+
+  .atdb-premium-input {
+    border-radius: 0.625rem;
+    border: 1px solid var(--color-border);
+    background: linear-gradient(180deg, oklch(1 0 0 / 0.92), oklch(0.985 0.005 255 / 0.92));
+    box-shadow: 0 1px 0 0 oklch(1 0 0 / 0.74) inset;
+    transition: border-color 220ms ease, box-shadow 220ms ease, background-color 220ms ease;
+  }
+
+  .atdb-premium-input:focus {
+    border-color: color-mix(in oklab, var(--color-safety) 52%, white 48%);
+    box-shadow:
+      0 0 0 4px oklch(0.78 0.13 82 / 0.12),
+      0 1px 0 0 oklch(1 0 0 / 0.8) inset;
+    outline: none;
+  }
+
+  .atdb-premium-pill {
+    border-radius: 999px;
+    border: 1px solid color-mix(in oklab, var(--color-border) 72%, white 28%);
+    background: linear-gradient(180deg, oklch(1 0 0 / 0.85), oklch(0.975 0.006 255 / 0.92));
+    box-shadow: 0 10px 26px -22px oklch(0.16 0.04 255 / 0.3);
+    transition: border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+  }
+
+  .atdb-premium-pill:hover,
+  .atdb-premium-pill:focus-within {
+    transform: translateY(-2px);
+    border-color: color-mix(in oklab, var(--color-safety) 34%, white 66%);
+    box-shadow: 0 16px 28px -22px oklch(0.16 0.04 255 / 0.28);
+  }
+
   .badge-infra {
     background: var(--badge-infra);
     border: 1px solid var(--badge-infra-border);
