@@ -84,54 +84,90 @@ function AboutPage() {
 
       <section className="bg-background py-20">
         <div className="container-page grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
-          {/* Leadership */}
+          {/* Leadership — mirrors the Values card aesthetic:
+              conic bronze halo, diagonal white sweep, gradient orange icon chip. */}
           <div className="flex h-full flex-col">
             <p className={`eyebrow ${lang === "bn" ? "font-bn" : ""}`}>{t("about.leadership")}</p>
             <h2 className={`mt-2 text-3xl font-bold text-iron md:text-4xl ${fontClass}`}>{t("about.leadership.title")}</h2>
-            <div className="mt-8 grid flex-1 gap-5 sm:grid-cols-2">
+            <div className="mt-8 grid flex-1 gap-6 sm:grid-cols-2">
               {[
-                { role: t("about.role.proprietor"), name: COMPANY.proprietor },
-                { role: t("about.role.ceo"), name: COMPANY.ceo },
+                { role: t("about.role.proprietor"), name: COMPANY.proprietor, icon: Users },
+                { role: t("about.role.ceo"),         name: COMPANY.ceo,        icon: BadgeCheck },
               ].map((p) => (
                 <div
                   key={p.role}
-                  className="atdb-fluid-glass atdb-clay atdb-ring-glow group relative flex flex-col overflow-hidden rounded-xl p-6"
+                  className="group relative overflow-hidden rounded-md border border-border bg-card p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-safety/40 hover:shadow-cta"
                 >
-                  <span aria-hidden className="atdb-gloss-sweep pointer-events-none absolute inset-0" />
-                  <p className={`text-[11px] uppercase tracking-[0.2em] text-safety ${fontClass}`}>{p.role}</p>
-                  <p className="mt-2 font-display text-xl font-semibold leading-snug text-iron">{p.name}</p>
+                  {/* Conic bronze halo — same recipe as Values cards */}
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute -inset-px rounded-md opacity-0 blur-md transition-opacity duration-500 group-hover:opacity-70"
+                    style={{
+                      background:
+                        "conic-gradient(from 180deg at 50% 50%, rgba(245,124,0,0.45), rgba(212,162,77,0.35), rgba(245,124,0,0.45))",
+                    }}
+                  />
+                  {/* Diagonal white sweep */}
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+                  />
+                  {/* Gradient-orange icon chip — matches Values */}
+                  <div className="relative grid h-11 w-11 place-items-center overflow-hidden rounded-sm border border-iron/15 bg-white/40 backdrop-blur-md backdrop-saturate-150 transition-colors group-hover:border-safety/50">
+                    <span
+                      className="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-[hsl(24,94%,53%)] to-[hsl(20,90%,42%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_2px_8px_rgba(245,124,0,0.45)] ring-1 ring-white/30 transition-transform duration-300 group-hover:rotate-[10deg]"
+                    >
+                      <p.icon className="h-4 w-4 text-white" strokeWidth={2.2} />
+                    </span>
+                  </div>
+                  <p className={`relative mt-4 text-[11px] uppercase tracking-[0.2em] text-safety ${fontClass}`}>{p.role}</p>
+                  <p className={`relative mt-1 font-display text-xl font-semibold leading-snug text-iron transition-colors group-hover:text-safety`}>{p.name}</p>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Legal & Compliance — certifications only.
+              Each row is now a Values-style card to match the aesthetic.
               No tax/bank identifiers are rendered. */}
           <aside className="flex h-full flex-col">
             <p className={`eyebrow ${lang === "bn" ? "font-bn" : ""}`}>{t("about.legal.eyebrow")}</p>
             <h2 className={`mt-2 text-3xl font-bold text-iron md:text-4xl ${fontClass}`}>{t("about.legal.title")}</h2>
 
-            <div className="atdb-fluid-glass atdb-clay mt-8 flex-1 overflow-hidden rounded-xl">
-              <span
-                aria-hidden
-                className="pointer-events-none block h-px bg-gradient-to-r from-transparent via-bronze-glow/70 to-transparent"
-              />
-              <dl className="divide-y divide-iron/5">
-                {LEGAL.map((row) => (
-                  <div key={row.label} className="group flex items-center gap-4 px-5 py-5 transition-colors hover:bg-white/60">
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md border border-iron/10 bg-white/70 text-safety transition-colors group-hover:border-safety/40 group-hover:bg-white/95">
-                      <row.icon className="h-4 w-4" strokeWidth={2.2} />
+            <div className="mt-8 grid flex-1 gap-6 sm:grid-cols-2">
+              {LEGAL.map((row) => (
+                <div
+                  key={row.label}
+                  className="group relative overflow-hidden rounded-md border border-border bg-card p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-safety/40 hover:shadow-cta"
+                >
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute -inset-px rounded-md opacity-0 blur-md transition-opacity duration-500 group-hover:opacity-70"
+                    style={{
+                      background:
+                        "conic-gradient(from 180deg at 50% 50%, rgba(245,124,0,0.45), rgba(212,162,77,0.35), rgba(245,124,0,0.45))",
+                    }}
+                  />
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+                  />
+                  <div className="relative grid h-11 w-11 place-items-center overflow-hidden rounded-sm border border-iron/15 bg-white/40 backdrop-blur-md backdrop-saturate-150 transition-colors group-hover:border-safety/50">
+                    <span
+                      className="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-[hsl(24,94%,53%)] to-[hsl(20,90%,42%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_2px_8px_rgba(245,124,0,0.45)] ring-1 ring-white/30 transition-transform duration-300 group-hover:rotate-[10deg]"
+                    >
+                      <row.icon className="h-4 w-4 text-white" strokeWidth={2.2} />
                     </span>
-                    <dt className={`text-xs uppercase tracking-[0.18em] text-muted-foreground ${fontClass}`}>{row.label}</dt>
-                    <dd className={`ml-auto text-right text-sm font-semibold leading-snug text-iron ${fontClass}`}>
-                      {row.value}
-                    </dd>
                   </div>
-                ))}
-              </dl>
+                  <p className={`relative mt-4 text-[11px] uppercase tracking-[0.2em] text-muted-foreground ${fontClass}`}>{row.label}</p>
+                  <p className={`relative mt-1 font-display text-lg font-semibold leading-snug text-iron transition-colors group-hover:text-safety ${fontClass}`}>
+                    {row.value}
+                  </p>
+                </div>
+              ))}
             </div>
 
-            <p className={`mt-3 text-xs leading-relaxed text-muted-foreground ${fontClass}`}>
+            <p className={`mt-4 text-xs leading-relaxed text-muted-foreground ${fontClass}`}>
               {t("about.legal.note")}
             </p>
           </aside>

@@ -210,6 +210,23 @@ const deepLinks = [
   "/this-page-does-not-exist",
   "/equipment/cranes/atdb-cr-001?ref=qr#specs",
 ];
+/**
+ * Trailing-slash, directory-style deep links. These specifically exercise the
+ * Apache behaviour where the URL looks like a directory request but no
+ * physical `<dir>/index.html` exists in dist/static/. The .htaccess rewrite
+ * rule must catch these and serve the SPA shell so the client router can
+ * render the listing page (e.g. EquipmentIndex / CategoryIndex).
+ *
+ * If a future build accidentally emits `dist/static/equipment/index.html`
+ * (e.g. someone enables prerendering), this assertion will still pass — the
+ * dir-index would also be a valid SPA shell. What we are guarding against is
+ * the broken state where neither a dir-index nor the rewrite resolves.
+ */
+const dirStyleDeepLinks = [
+  "/equipment/",
+  "/equipment/cranes/",
+  "/equipment/rollers/",
+];
 const staticAssets = [
   "/favicon.ico",
   "/robots.txt",
@@ -227,6 +244,20 @@ for (const url of deepLinks) {
   const isShell = r.served === "index.html";
   if (!isShell) simFailures.push(`deep-link ${url}  →  served "${r.served}" (expected index.html)`);
 }
+for (const url of dirStyleDeepLinks) {
+  const r = await simulateRequest(url);
+  // For trailing-slash dir-style URLs we additionally assert the SPA
+  // fallback was actually triggered (rewritten=true) — proving that no
+  // stray physical `<dir>/index.html` is masking the rewrite. If a future
+  // change adds a real dir-index for one of these paths, drop it from this
+  // list; do NOT relax the rewritten-flag check.
+  const isShell = r.served === "index.html";
+  if (!isShell) {
+    simFailures.push(`dir-style ${url}  →  served "${r.served}" (expected index.html via rewrite)`);
+  } else if (!r.rewritten) {
+    simFailures.push(`dir-style ${url}  →  resolved to a physical dir-index, not the .htaccess rewrite (a stray ${url}index.html exists in dist/static/)`);
+  }
+}
 for (const url of staticAssets) {
   const r = await simulateRequest(url);
   const expected = url.replace(/^\//, "");
@@ -239,7 +270,7 @@ if (simFailures.length) {
   for (const line of simFailures) console.error(`  - ${line}`);
   fail(`Apache simulation failed for ${simFailures.length} URL(s).`);
 }
-ok(`Apache simulation passed — ${deepLinks.length} deep-link URL(s) rewrite to index.html, ${staticAssets.length} static asset(s) served as-is`);
+ok(`Apache simulation passed — ${deepLinks.length} deep-link + ${dirStyleDeepLinks.length} dir-style URL(s) rewrite to index.html, ${staticAssets.length} static asset(s) served as-is`);
 
 // =============================================================
 // 6. SEO META AUDIT — flag missing OG / Twitter / canonical tags.
