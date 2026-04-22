@@ -277,7 +277,7 @@ body[data-shimmer="off"] .atdb-img-skeleton {
 }
 @media (prefers-reduced-motion: reduce) {
   /* Default behaviour under reduced-motion: no animation. The user can
-     re-enable shimmer by setting body[data-shimmer="on"] via ShimmerToggle. */
+     re-enable shimmer by setting body[data-shimmer="on"] manually. */
   body:not([data-shimmer="on"]) .atdb-img-skeleton {
     animation: none;
     background: oklch(0.94 0.005 255);

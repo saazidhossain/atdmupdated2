@@ -42,7 +42,7 @@ export function useReducedMotion(): boolean {
     const recompute = () => setReduced(resolve(readPref()));
 
     mql.addEventListener("change", recompute);
-    // Same-tab updates from MotionToggle dispatch a CustomEvent.
+    // Same-tab updates dispatch a CustomEvent.
     window.addEventListener(MOTION_EVT, recompute);
     // Cross-tab updates fire the native storage event.
     window.addEventListener("storage", (e) => {
@@ -58,7 +58,7 @@ export function useReducedMotion(): boolean {
   return reduced;
 }
 
-/** Read/write helpers for the MotionToggle UI. */
+/** Read/write helpers for the motion preference. */
 export function getMotionPref(): MotionPref {
   return readPref();
 }

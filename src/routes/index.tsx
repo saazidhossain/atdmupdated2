@@ -64,7 +64,7 @@ function Index() {
   const tx = t as unknown as (k: string) => string;
 
   // Reduced-motion source of truth — combines OS preference with the in-app
-  // MotionToggle override so all decorative motion can be previewed instantly.
+  // Motion preference override so all decorative motion can be previewed instantly.
   const reduce = useReducedMotion();
   // Parallax targets — refs whose `--atdb-parallax-y` is driven by scroll.
   const heroImageRef  = useParallax<HTMLImageElement>({ speed: 0.22, max: 140 });
