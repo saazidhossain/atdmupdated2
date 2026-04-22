@@ -182,9 +182,11 @@ export function SiteFooter() {
               <span
                 key="en"
                 lang="en"
-                className="atdb-credit-name font-display text-[11px] font-bold uppercase tracking-[0.14em] bg-gradient-to-r from-bronze-glow via-safety to-bronze-glow bg-clip-text text-center text-transparent sm:text-[12px] md:tracking-[0.18em]"
+                className="atdb-credit-name font-display text-center text-[11px] font-bold uppercase text-transparent sm:text-[12px]"
               >
-                {CREDIT_EN}
+                <span className="text-white/70">A </span>
+                <span className="atdb-credit-name-strong">SAZID HOSSAIN</span>
+                <span className="text-white/70"> ARCHITECTURE</span>
               </span>
             )}
             {/* Always render the alternate locale for accessibility / SEO. */}
