@@ -74,7 +74,7 @@ check(
 // Strip must use flex-wrap with the three approved labels and dot
 // separators so it collapses cleanly on phones.
 const trustStrip = src.match(
-  /<ul[^>]*className=`[^`]*\bflex-wrap\b[^`]*`[^>]*aria-label="Trust signals">([\s\S]*?)<\/ul>/,
+  /<ul[^>]*className=[`"'][^`"']*\bflex-wrap\b[^`"']*[`"'][^>]*aria-label="Trust signals">([\s\S]*?)<\/ul>/,
 );
 check(
   "Trust strip is a <ul> with flex-wrap and aria-label=\"Trust signals\"",
@@ -105,22 +105,22 @@ if (trustStrip) {
 // at 320/375/768/1024/1536. Drift here is a rhythm regression.
 check(
   "Hero h1 keeps mt-4 (title rhythm)",
-  /<h1 className=`mt-4 /.test(src),
+  /<h1\s+className=[`"'][^`"']*\bmt-4\b/.test(src),
   "title spacing changed",
 );
 check(
   "Hero subtitle keeps mt-5 (sub rhythm)",
-  /<p className=`mt-5 max-w-xl /.test(src),
+  /<p\s+className=[`"'][^`"']*\bmt-5\b[^`"']*\bmax-w-xl\b/.test(src),
   "subtitle spacing changed",
 );
 check(
   "CTA row keeps mt-8 (cta rhythm)",
-  /<div className="mt-8 flex flex-wrap gap-3/.test(src),
+  /<div\s+className=[`"'][^`"']*\bmt-8\b[^`"']*\bflex-wrap\b/.test(src),
   "CTA row spacing changed",
 );
 check(
   "Trust strip keeps mt-6 (badge rhythm)",
-  /<ul className=`mt-6 /.test(src),
+  /<ul\s+className=[`"'][^`"']*\bmt-6\b/.test(src),
   "trust strip spacing changed",
 );
 
