@@ -7,12 +7,15 @@ import { useI18n } from "@/lib/i18n";
 
 /**
  * FOOTER CREDIT — frozen brand strings.
- * These two lines must NEVER be reworded or translated per locale.
+ * These strings are LOCKED — never reword or translate per locale.
  * They are pinned by tests in scripts/build-static.mjs and the brand brief.
  * The © year auto-rolls forward via new Date().getFullYear() (min 2026).
+ *
+ * IMPORTANT: TIN/VAT must NOT appear in the footer.
+ * They live only on /about under the "Legal & Compliance" subsection.
  */
-const CREDIT_LABEL = "Designed by" as const;
-const CREDIT_NAME = "Sazid Hossain" as const;
+const CREDIT_EN = "A SAZID HOSSAIN ARCHITECTURE" as const;
+const CREDIT_BN = "একটি সাজিদ হোসেন স্থাপত্য" as const;
 const CREDIT_YEAR_BASE = 2026 as const;
 
 export function SiteFooter() {
@@ -42,7 +45,6 @@ export function SiteFooter() {
           <p className={`mt-5 max-w-xs text-sm leading-relaxed text-white/65 ${fontClass}`}>
             {t("footer.tagline")}
           </p>
-          <p className="mt-4 text-xs text-white/50">TIN {COMPANY.tin} · VAT {COMPANY.vat}</p>
         </div>
 
         <div>
