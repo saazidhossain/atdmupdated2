@@ -145,7 +145,7 @@ export function WhatsappButton({
         transition={{ type: "spring", stiffness: 280, damping: 22 }}
         className={`group relative inline-flex ${dimension} shrink-0 items-center justify-center overflow-hidden rounded-sm ${
           isDark ? "bg-iron-deep border border-white/10" : "bg-whatsapp"
-        } text-white shadow-cta transition-colors ${className}`}
+        } text-white shadow-cta outline-none transition-colors focus-visible:ring-2 focus-visible:ring-whatsapp focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-95 active:brightness-95 ${className}`}
       >
         {/* conic halo on hover */}
         <span
