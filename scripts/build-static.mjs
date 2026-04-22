@@ -135,6 +135,113 @@ if (!/RewriteRule\s+\^\s+index\.html\s+\[L\]/i.test(htaccess)) {
 ok(".htaccess SPA fallback rule is present");
 
 // =============================================================
+// 5b. APACHE LOCAL SIMULATION — confirm deep links rewrite to index.html.
+// =============================================================
+// We don't spin up a real httpd. We faithfully emulate the *fallback rule*
+// from the generated .htaccess:
+//
+//   RewriteCond %{REQUEST_FILENAME} -f [OR]
+//   RewriteCond %{REQUEST_FILENAME} -d
+//   RewriteRule ^ - [L]
+//   RewriteRule ^ index.html [L]
+//
+// Algorithm: for each requested URL path, strip the leading "/" and resolve
+// it against dist/static/. If the result is an existing file, that file is
+// "served". If it's an existing directory, serve <dir>/index.html if present.
+// Otherwise the SPA fallback rewrites the request to dist/static/index.html.
+//
+// We then assert:
+//   (a) deep-link routes (/about, /equipment/cranes/x, /not-real, etc.)
+//       all rewrite to dist/static/index.html
+//   (b) real static assets (/favicon.ico, /robots.txt, /sitemap.xml,
+//       /assets/<hashed>.js, /assets/<hashed>.css) are served as-is and
+//       do NOT fall through to index.html.
+//
+// Validates the actual generated .htaccess actually contains the conditions
+// we're emulating, so a regression in either file fails the build.
+
+const SPA_BLOCK = htaccess.match(
+  /RewriteCond\s+%\{REQUEST_FILENAME\}\s+-f\s+\[OR\][\s\S]{0,200}?RewriteCond\s+%\{REQUEST_FILENAME\}\s+-d[\s\S]{0,200}?RewriteRule\s+\^\s+index\.html\s+\[L\]/i
+);
+if (!SPA_BLOCK) {
+  fail(".htaccess SPA fallback block (RewriteCond -f [OR] / -d  →  RewriteRule ^ index.html [L]) is malformed.");
+}
+ok(".htaccess SPA fallback block is well-formed (-f [OR] -d → index.html)");
+
+/** Emulate one Apache request against dist/static/ using the parsed rules. */
+async function simulateRequest(urlPath) {
+  // Normalise: strip query/fragment, strip leading slash.
+  const clean = urlPath.replace(/[?#].*$/, "").replace(/^\/+/, "");
+  const candidate = path.join(OUT, clean || ".");
+
+  // Guard against path traversal escaping dist/static/.
+  if (!candidate.startsWith(OUT)) return { served: null, rewritten: false };
+
+  let st = null;
+  try { st = await stat(candidate); } catch { /* not found */ }
+
+  if (st?.isFile()) {
+    return { served: path.relative(OUT, candidate).replaceAll("\\", "/"), rewritten: false };
+  }
+  if (st?.isDirectory()) {
+    const dirIndex = path.join(candidate, "index.html");
+    if (existsSync(dirIndex)) {
+      return { served: path.relative(OUT, dirIndex).replaceAll("\\", "/"), rewritten: false };
+    }
+  }
+  // SPA fallback — RewriteRule ^ index.html [L]
+  return { served: "index.html", rewritten: true };
+}
+
+// Pick up the actual hashed bundles from the build for the asset assertions.
+const hashedJs  = (await readdir(path.join(OUT, "assets"))).find((f) => f.endsWith(".js"));
+const hashedCss = (await readdir(path.join(OUT, "assets"))).find((f) => f.endsWith(".css"));
+if (!hashedJs || !hashedCss) fail("Could not locate hashed JS/CSS in dist/static/assets/ for simulation.");
+
+const deepLinks = [
+  "/",
+  "/about",
+  "/equipment",
+  "/equipment/cranes",
+  "/equipment/cranes/atdb-cr-001",
+  "/equipment/rollers",
+  "/projects",
+  "/contact",
+  "/this-page-does-not-exist",
+  "/equipment/cranes/atdb-cr-001?ref=qr#specs",
+];
+const staticAssets = [
+  "/favicon.ico",
+  "/robots.txt",
+  "/sitemap.xml",
+  "/.htaccess",
+  `/assets/${hashedJs}`,
+  `/assets/${hashedCss}`,
+];
+
+const simFailures = [];
+for (const url of deepLinks) {
+  const r = await simulateRequest(url);
+  // "/" naturally resolves to the literal index.html (directory index), not a
+  // rewrite — accept either path that lands on the SPA shell.
+  const isShell = r.served === "index.html";
+  if (!isShell) simFailures.push(`deep-link ${url}  →  served "${r.served}" (expected index.html)`);
+}
+for (const url of staticAssets) {
+  const r = await simulateRequest(url);
+  const expected = url.replace(/^\//, "");
+  if (r.rewritten || r.served !== expected) {
+    simFailures.push(`static asset ${url}  →  served "${r.served}" rewritten=${r.rewritten} (expected "${expected}", no rewrite)`);
+  }
+}
+if (simFailures.length) {
+  console.error("");
+  for (const line of simFailures) console.error(`  - ${line}`);
+  fail(`Apache simulation failed for ${simFailures.length} URL(s).`);
+}
+ok(`Apache simulation passed — ${deepLinks.length} deep-link URL(s) rewrite to index.html, ${staticAssets.length} static asset(s) served as-is`);
+
+// =============================================================
 // 6. SEO META AUDIT — flag missing OG / Twitter / canonical tags.
 // =============================================================
 const seoChecks = [
