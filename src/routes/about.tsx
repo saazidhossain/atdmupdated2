@@ -111,7 +111,7 @@ function AboutPage() {
             <p className={`eyebrow ${lang === "bn" ? "font-bn" : ""}`}>{t("about.legal.eyebrow")}</p>
             <h2 className={`mt-2 text-3xl font-bold text-iron md:text-4xl ${fontClass}`}>{t("about.legal.title")}</h2>
 
-            <div className="mt-8 flex-1 overflow-hidden rounded-xl border border-iron/10 bg-gradient-to-br from-white/80 to-white/40 shadow-card backdrop-blur-xl">
+            <div className="atdb-fluid-glass atdb-clay mt-8 flex-1 overflow-hidden rounded-xl">
               <span
                 aria-hidden
                 className="pointer-events-none block h-px bg-gradient-to-r from-transparent via-bronze-glow/70 to-transparent"
