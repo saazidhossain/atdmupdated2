@@ -18,6 +18,16 @@ const CREDIT_EN = "A SAZID HOSSAIN ARCHITECTURE" as const;
 const CREDIT_BN = "একটি সাজিদ হোসেন স্থাপত্য" as const;
 const CREDIT_YEAR_BASE = 2026 as const;
 
+/**
+ * Composed copyright lines — exposed so the build verifier
+ * (scripts/build-static.mjs) can checksum the literal output.
+ * Format: "© <year> <company name>. All rights reserved."
+ * The right-side credit alternates per locale via the language toggle.
+ */
+export const FOOTER_LEFT = (year: number) =>
+  `© ${year} M/S ATDB Trade International. All rights reserved.` as const;
+export const FOOTER_RIGHT = { en: CREDIT_EN, bn: CREDIT_BN } as const;
+
 export function SiteFooter() {
   const { t, lang } = useI18n();
   const fontClass = lang === "bn" ? "font-bn" : "font-display";
@@ -125,9 +135,8 @@ export function SiteFooter() {
           className="pointer-events-none absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-bronze-glow/40 to-transparent"
         />
         <div className="container-page flex flex-col items-start justify-between gap-3 py-5 text-xs text-white/50 md:flex-row md:items-center">
-          <p className={fontClass}>
-            © {year} {COMPANY.name}. {t("footer.rights")}
-          </p>
+          {/* LEFT — frozen © line. Identical text across all locales. */}
+          <p className="font-display">{FOOTER_LEFT(year)}</p>
 
           {/* Designer credit — liquid glass chip */}
           <a
@@ -153,12 +162,27 @@ export function SiteFooter() {
               aria-hidden="true"
               className="atdb-credit-dot h-1.5 w-1.5 shrink-0 rounded-full bg-bronze-glow transition-transform duration-500 group-hover:scale-125"
             />
-            <span className="atdb-credit-name font-display text-[11px] font-bold uppercase tracking-[0.2em] bg-gradient-to-r from-bronze-glow via-safety to-bronze-glow bg-clip-text text-transparent">
-              {CREDIT_EN}
-            </span>
-            <span aria-hidden="true" className="text-[10px] text-white/35">/</span>
-            <span lang="bn" className="font-bn text-[11px] font-semibold tracking-wide text-white/70 transition-colors group-hover:text-white/90">
-              {CREDIT_BN}
+            {/* RIGHT — credit follows the active locale via the language toggle. */}
+            {lang === "bn" ? (
+              <span
+                key="bn"
+                lang="bn"
+                className="atdb-credit-name font-bn text-[12px] font-semibold tracking-wide bg-gradient-to-r from-bronze-glow via-safety to-bronze-glow bg-clip-text text-transparent"
+              >
+                {CREDIT_BN}
+              </span>
+            ) : (
+              <span
+                key="en"
+                lang="en"
+                className="atdb-credit-name font-display text-[11px] font-bold uppercase tracking-[0.2em] bg-gradient-to-r from-bronze-glow via-safety to-bronze-glow bg-clip-text text-transparent"
+              >
+                {CREDIT_EN}
+              </span>
+            )}
+            {/* Always render the alternate locale for accessibility / SEO. */}
+            <span className="sr-only">
+              {lang === "bn" ? CREDIT_EN : CREDIT_BN}
             </span>
           </a>
         </div>
