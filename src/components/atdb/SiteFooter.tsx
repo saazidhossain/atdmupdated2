@@ -153,11 +153,12 @@ export function SiteFooter() {
               aria-hidden="true"
               className="atdb-credit-dot h-1.5 w-1.5 shrink-0 rounded-full bg-bronze-glow transition-transform duration-500 group-hover:scale-125"
             />
-            <span className="font-display text-[10px] font-medium uppercase tracking-[0.22em] text-white/55 transition-colors group-hover:text-white/75">
-              {CREDIT_LABEL}
-            </span>
             <span className="atdb-credit-name font-display text-[11px] font-bold uppercase tracking-[0.2em] bg-gradient-to-r from-bronze-glow via-safety to-bronze-glow bg-clip-text text-transparent">
-              {CREDIT_NAME}
+              {CREDIT_EN}
+            </span>
+            <span aria-hidden="true" className="text-[10px] text-white/35">/</span>
+            <span lang="bn" className="font-bn text-[11px] font-semibold tracking-wide text-white/70 transition-colors group-hover:text-white/90">
+              {CREDIT_BN}
             </span>
           </a>
         </div>
