@@ -14,6 +14,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as EquipmentIndexRouteImport } from './routes/equipment.index'
+import { Route as DevWhatsappFixtureRouteImport } from './routes/_dev.whatsapp-fixture'
 import { Route as DevFooterFixtureRouteImport } from './routes/_dev.footer-fixture'
 import { Route as EquipmentCategoryIndexRouteImport } from './routes/equipment.$category.index'
 import { Route as EquipmentCategoryIdRouteImport } from './routes/equipment.$category.$id'
@@ -43,6 +44,11 @@ const EquipmentIndexRoute = EquipmentIndexRouteImport.update({
   path: '/equipment/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DevWhatsappFixtureRoute = DevWhatsappFixtureRouteImport.update({
+  id: '/_dev/whatsapp-fixture',
+  path: '/whatsapp-fixture',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DevFooterFixtureRoute = DevFooterFixtureRouteImport.update({
   id: '/_dev/footer-fixture',
   path: '/footer-fixture',
@@ -65,6 +71,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/projects': typeof ProjectsRoute
   '/footer-fixture': typeof DevFooterFixtureRoute
+  '/whatsapp-fixture': typeof DevWhatsappFixtureRoute
   '/equipment/': typeof EquipmentIndexRoute
   '/equipment/$category/$id': typeof EquipmentCategoryIdRoute
   '/equipment/$category/': typeof EquipmentCategoryIndexRoute
@@ -75,6 +82,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/projects': typeof ProjectsRoute
   '/footer-fixture': typeof DevFooterFixtureRoute
+  '/whatsapp-fixture': typeof DevWhatsappFixtureRoute
   '/equipment': typeof EquipmentIndexRoute
   '/equipment/$category/$id': typeof EquipmentCategoryIdRoute
   '/equipment/$category': typeof EquipmentCategoryIndexRoute
@@ -86,6 +94,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/projects': typeof ProjectsRoute
   '/_dev/footer-fixture': typeof DevFooterFixtureRoute
+  '/_dev/whatsapp-fixture': typeof DevWhatsappFixtureRoute
   '/equipment/': typeof EquipmentIndexRoute
   '/equipment/$category/$id': typeof EquipmentCategoryIdRoute
   '/equipment/$category/': typeof EquipmentCategoryIndexRoute
@@ -98,6 +107,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/projects'
     | '/footer-fixture'
+    | '/whatsapp-fixture'
     | '/equipment/'
     | '/equipment/$category/$id'
     | '/equipment/$category/'
@@ -108,6 +118,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/projects'
     | '/footer-fixture'
+    | '/whatsapp-fixture'
     | '/equipment'
     | '/equipment/$category/$id'
     | '/equipment/$category'
@@ -118,6 +129,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/projects'
     | '/_dev/footer-fixture'
+    | '/_dev/whatsapp-fixture'
     | '/equipment/'
     | '/equipment/$category/$id'
     | '/equipment/$category/'
@@ -129,6 +141,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   ProjectsRoute: typeof ProjectsRoute
   DevFooterFixtureRoute: typeof DevFooterFixtureRoute
+  DevWhatsappFixtureRoute: typeof DevWhatsappFixtureRoute
   EquipmentIndexRoute: typeof EquipmentIndexRoute
   EquipmentCategoryIdRoute: typeof EquipmentCategoryIdRoute
   EquipmentCategoryIndexRoute: typeof EquipmentCategoryIndexRoute
@@ -171,6 +184,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EquipmentIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_dev/whatsapp-fixture': {
+      id: '/_dev/whatsapp-fixture'
+      path: '/whatsapp-fixture'
+      fullPath: '/whatsapp-fixture'
+      preLoaderRoute: typeof DevWhatsappFixtureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_dev/footer-fixture': {
       id: '/_dev/footer-fixture'
       path: '/footer-fixture'
@@ -201,6 +221,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   ProjectsRoute: ProjectsRoute,
   DevFooterFixtureRoute: DevFooterFixtureRoute,
+  DevWhatsappFixtureRoute: DevWhatsappFixtureRoute,
   EquipmentIndexRoute: EquipmentIndexRoute,
   EquipmentCategoryIdRoute: EquipmentCategoryIdRoute,
   EquipmentCategoryIndexRoute: EquipmentCategoryIndexRoute,
