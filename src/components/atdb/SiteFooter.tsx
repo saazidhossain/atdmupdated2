@@ -58,37 +58,6 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h4 className="eyebrow !text-bronze-glow">{t("footer.explore")}</h4>
-          <ul className="mt-4 space-y-2 text-sm">
-            {links.map((i) => (
-              <li key={i.to}>
-                <Link to={i.to} className={`text-white/75 transition-colors hover:text-safety ${fontClass}`}>
-                  {i.l}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <h4 className="eyebrow !text-bronze-glow">{t("footer.offices")}</h4>
-          <ul className="mt-4 space-y-4 text-sm text-white/75">
-            {COMPANY.offices.map((o) => {
-              const loc = officeFor(o.city);
-              return (
-                <li key={o.city} className="flex gap-3">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-bronze-glow" />
-                  <div>
-                    <p className={`text-sm font-semibold text-white ${fontClass}`}>{loc.label}</p>
-                    <p className={`text-xs leading-relaxed ${fontClass}`}>{loc.addr}</p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-
-        <div>
           <h4 className="eyebrow !text-bronze-glow">{t("footer.contact")}</h4>
           <ul className={`mt-4 space-y-2.5 text-sm text-white/75 ${fontClass}`}>
             <li>
@@ -125,6 +94,37 @@ export function SiteFooter() {
               <Facebook className="h-4 w-4" strokeWidth={1.75} />
             </a>
           </div>
+        </div>
+
+        <div>
+          <h4 className="eyebrow !text-bronze-glow">{t("footer.offices")}</h4>
+          <ul className="mt-4 space-y-4 text-sm text-white/75">
+            {COMPANY.offices.map((o) => {
+              const loc = officeFor(o.city);
+              return (
+                <li key={o.city} className="flex gap-3">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-bronze-glow" />
+                  <div>
+                    <p className={`text-sm font-semibold text-white ${fontClass}`}>{loc.label}</p>
+                    <p className={`text-xs leading-relaxed ${fontClass}`}>{loc.addr}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+
+        <div>
+          <h4 className="eyebrow !text-bronze-glow">{t("footer.explore")}</h4>
+          <ul className="mt-4 space-y-2 text-sm">
+            {links.map((i) => (
+              <li key={i.to}>
+                <Link to={i.to} className={`text-white/75 transition-colors hover:text-safety ${fontClass}`}>
+                  {i.l}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 
