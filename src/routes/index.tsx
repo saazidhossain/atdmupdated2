@@ -26,7 +26,7 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: HOME_TITLE },
       { name: "description", content: HOME_DESC },
-      { property: "og:title", content: "ATDB Trade International — Heavy Equipment Rental" },
+      { property: "og:title", content: "ATDB Trade International | Heavy Equipment Rental Bangladesh" },
       { property: "og:description", content: "26 years of certified fleet operations across Bangladesh. Liebherr, Kato, Sakai, CAT, Komatsu, JCB, CASE." },
       { property: "og:image", content: heroImg },
       ...twitterMeta({ title: HOME_TITLE, description: HOME_DESC, image: heroImg }),

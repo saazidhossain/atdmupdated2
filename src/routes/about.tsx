@@ -14,9 +14,9 @@ export const Route = createFileRoute("/about")({
     meta: [
       { title: ABOUT_TITLE },
       { name: "description", content: ABOUT_DESC },
-      { property: "og:title", content: "About ATDB Trade International" },
+      { property: "og:title", content: "About Us | ATDB Trade International — Since 2000" },
       { property: "og:description", content: "26 years building Bangladesh — certified fleet, 25 staff, 2 offices, government-compliant." },
-      ...twitterMeta({ title: "About ATDB Trade International", description: "26 years building Bangladesh — certified fleet, 25 staff, 2 offices, government-compliant." }),
+      ...twitterMeta({ title: "About Us | ATDB Trade International — Since 2000", description: "26 years building Bangladesh — certified fleet, 25 staff, 2 offices, government-compliant." }),
     ],
     links: [{ rel: "canonical", href: canonical("/about") }],
   }),

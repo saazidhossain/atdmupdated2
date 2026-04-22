@@ -48,10 +48,10 @@ export const Route = createFileRoute("/equipment/")({
     meta: [
       { title: EQUIPMENT_TITLE },
       { name: "description", content: EQUIPMENT_DESC },
-      { property: "og:title", content: EQUIPMENT_TITLE },
+      { property: "og:title", content: "Equipment Fleet | ATDB Trade International" },
       { property: "og:description", content: "30+ certified heavy machines across cranes, rollers, excavators and support equipment." },
       ...twitterMeta({
-        title: EQUIPMENT_TITLE,
+        title: "Equipment Fleet | ATDB Trade International",
         description: "30+ certified heavy machines across cranes, rollers, excavators and support equipment.",
       }),
     ],
