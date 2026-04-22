@@ -124,29 +124,24 @@ export function WhatsappButton({
     );
   }
 
-  // ─── CTA (light surface) ──────────────────────────────────────────
+  // ─── CTA (icon-only square) ───────────────────────────────────────
   if (variant === "cta" || variant === "drawer" || variant === "hero" || variant === "ctaDark") {
     const isDark = variant === "ctaDark";
     const isHero = variant === "hero";
-    const sizing = isHero
-      ? "px-7 py-4"
-      : variant === "drawer"
-      ? "px-5 py-3.5"
-      : "px-7 py-4";
+    const dimension = isHero ? "h-14 w-14" : variant === "drawer" ? "h-12 w-12" : "h-12 w-12";
+    const glyphSize = isHero ? "h-6 w-6 fill-white" : "h-5 w-5 fill-white";
     return (
       <motion.a
         href={href}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={ariaLabel ?? "Chat on WhatsApp"}
-        whileHover={{ y: -2, scale: 1.01 }}
-        whileTap={{ scale: 0.98 }}
+        whileHover={{ y: -2, scale: 1.05 }}
+        whileTap={{ scale: 0.94 }}
         transition={{ type: "spring", stiffness: 280, damping: 22 }}
-        className={`group relative inline-flex ${
-          fullWidth ? "w-full" : ""
-        } items-center justify-center gap-2.5 overflow-hidden rounded-sm ${
+        className={`group relative inline-flex ${dimension} shrink-0 items-center justify-center overflow-hidden rounded-sm ${
           isDark ? "bg-iron-deep border border-white/10" : "bg-whatsapp"
-        } ${sizing} text-sm font-semibold uppercase tracking-wider text-white shadow-cta transition-colors ${fontClass} ${className}`}
+        } text-white shadow-cta transition-colors ${className}`}
       >
         {/* conic halo on hover */}
         <span
@@ -162,15 +157,8 @@ export function WhatsappButton({
           aria-hidden
           className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
         />
-        <span className="relative grid h-7 w-7 place-items-center rounded-full bg-white/15 ring-1 ring-white/30 transition-transform duration-300 group-hover:rotate-[8deg]">
-          <WaGlyph className="h-4 w-4 fill-white" />
-          <span
-            aria-hidden
-            className="absolute inset-0 rounded-full ring-2 ring-white/30 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-            style={{ animation: "atdb-ripple 1.6s ease-out infinite" }}
-          />
-        </span>
-        <span className="relative z-10">{children}</span>
+        <WaGlyph className={`relative z-10 ${glyphSize} transition-transform duration-300 group-hover:rotate-[8deg]`} />
+        <span className="sr-only">{children ?? ariaLabel ?? "WhatsApp"}</span>
       </motion.a>
     );
   }
