@@ -132,7 +132,7 @@ export function WhatsappButton({
   if (variant === "cta" || variant === "drawer" || variant === "hero" || variant === "ctaDark") {
     const isDark = variant === "ctaDark";
     const isHero = variant === "hero";
-    const dimension = isHero ? "h-14 w-14" : variant === "drawer" ? "h-12 w-12" : "h-12 w-12";
+    const dimension = isHero ? "h-14 w-14" : "h-12 w-12";
     const glyphSize = isHero ? "h-6 w-6 fill-white" : "h-5 w-5 fill-white";
     return (
       <motion.a
@@ -147,7 +147,19 @@ export function WhatsappButton({
           isDark ? "bg-iron-deep border border-white/10" : "bg-whatsapp"
         } text-white shadow-cta outline-none transition-colors focus-visible:ring-2 focus-visible:ring-whatsapp focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-95 active:brightness-95 ${className}`}
       >
-        {/* conic halo on hover */}
+        {/* persistent breathing halo (hero only — premium feel on the homepage CTA) */}
+        {isHero && (
+          <span
+            aria-hidden
+            className="pointer-events-none absolute -inset-1 rounded-sm opacity-60 blur-md"
+            style={{
+              background:
+                "conic-gradient(from 200deg at 50% 50%, rgba(37,211,102,0.55), rgba(245,124,0,0.35), rgba(37,211,102,0.55))",
+              animation: "atdb-spin-slow 12s linear infinite",
+            }}
+          />
+        )}
+        {/* hover-revealed conic halo (all variants) */}
         <span
           aria-hidden
           className="pointer-events-none absolute -inset-px rounded-sm opacity-0 blur-md transition-opacity duration-500 group-hover:opacity-80"
@@ -156,12 +168,30 @@ export function WhatsappButton({
               "conic-gradient(from 200deg at 50% 50%, rgba(37,211,102,0.55), rgba(245,124,0,0.4), rgba(37,211,102,0.55))",
           }}
         />
-        {/* shimmer sweep */}
+        {/* inner top highlight for depth */}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-0 rounded-sm bg-gradient-to-b from-white/15 via-transparent to-transparent"
+        />
+        {/* shimmer sweep on hover */}
         <span
           aria-hidden
           className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
         />
-        <WaGlyph className={`relative z-10 ${glyphSize} transition-transform duration-300 group-hover:rotate-[8deg]`} />
+        {/* glyph + ripple */}
+        <span className="relative z-10 grid place-items-center">
+          <WaGlyph
+            className={`${glyphSize} drop-shadow-[0_1px_2px_rgba(0,0,0,0.25)] transition-transform duration-300 group-hover:rotate-[8deg]`}
+          />
+          {/* persistent ripple ring on hero variant for attention */}
+          {isHero && (
+            <span
+              aria-hidden
+              className="absolute inset-[-30%] rounded-full ring-2 ring-white/35"
+              style={{ animation: "atdb-ripple 2.4s ease-out infinite" }}
+            />
+          )}
+        </span>
         <span className="sr-only">{children ?? ariaLabel ?? "WhatsApp"}</span>
       </motion.a>
     );
