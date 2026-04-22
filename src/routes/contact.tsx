@@ -152,10 +152,10 @@ function ContactPage() {
         </div>
       </section>
 
-      <section className="bg-background py-16 md:py-20">
+      <section className="atdb-premium-band py-16 md:py-20">
         <div className="container-page grid gap-10 lg:grid-cols-[1.4fr_1fr]">
           {/* FORM */}
-          <div className="rounded-md border border-border bg-card p-6 shadow-card md:p-8">
+          <div className="atdb-premium-card p-6 md:p-8">
             <p className="eyebrow">{t("contact.eyebrow")}</p>
             <h2 className={`mt-2 text-2xl font-bold text-iron md:text-3xl ${fontClass}`}>
               {t("contact.title")}
@@ -223,7 +223,7 @@ function ContactPage() {
                     value={form.message}
                     onChange={update("message")}
                     placeholder={t("contact.message.ph")}
-                    className={`w-full resize-none rounded-sm border bg-background px-4 py-3 text-sm text-iron transition-colors focus:outline-none ${
+                   className={`atdb-field-base min-h-[9rem] resize-none ${
                       errors.message ? "border-destructive focus:border-destructive" : "border-border focus:border-safety"
                     }`}
                   />
@@ -262,7 +262,7 @@ function ContactPage() {
               <h2 className={`mt-2 text-xl font-bold text-iron md:text-2xl ${fontClass}`}>{t("contact.sidebar.directTitle")}</h2>
 
               {/* Minimal divided list — flat, properly aligned */}
-              <ul className="mt-5 divide-y divide-border border-y border-border">
+              <ul className="mt-5 overflow-hidden rounded-xl border border-border bg-card/70 shadow-card divide-y divide-border">
                 {COMPANY.phones.map((p) => (
                   <li key={p.number}>
                     <a
@@ -332,13 +332,13 @@ function ContactPage() {
             <div>
               <p className={`eyebrow ${lang === "bn" ? "font-bn" : ""}`}>{t("footer.offices")}</p>
               <h2 className={`mt-2 text-xl font-bold text-iron md:text-2xl ${fontClass}`}>{t("contact.sidebar.officesTitle")}</h2>
-              <ul className="mt-5 space-y-3">
+               <ul className="mt-5 space-y-3">
                 {COMPANY.offices.map((o) => {
                   const labelTr = o.label === "Corporate Office" ? t("office.corporate") : t("office.branch");
                   const cityTr = o.city === "Dhaka" ? t("office.dhaka") : t("office.tangail");
                   const addrTr = o.city === "Dhaka" ? t("office.dhaka.address") : t("office.tangail.address");
                   return (
-                    <li key={o.city} className="flex items-start gap-3 rounded-md border border-border bg-card p-4">
+                     <li key={o.city} className="atdb-premium-card flex items-start gap-3 p-4">
                       <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-bronze-glow" />
                       <div>
                         <p className={`text-[11px] uppercase tracking-[0.16em] text-safety ${fontClass}`}>{labelTr}</p>
@@ -382,14 +382,14 @@ function OfficeMaps() {
   const office = COMPANY.offices.find((o) => o.city.toLowerCase() === active) ?? COMPANY.offices[0];
 
   return (
-    <section className="bg-muted/40 py-16 md:py-20">
+      <section className="bg-muted/40 py-16 md:py-20">
       <div className="container-page">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <p className="eyebrow">{t("maps.eyebrow")}</p>
             <h2 className={`mt-2 text-2xl font-bold text-iron md:text-3xl ${fontClass}`}>{t("maps.title")}</h2>
           </div>
-          <div className="inline-flex rounded-md border border-border bg-card p-1 shadow-card">
+           <div className="inline-flex rounded-xl border border-border bg-card/80 p-1 shadow-card backdrop-blur-sm">
             {(["dhaka", "tangail"] as const).map((c) => (
               <button
                 key={c}
@@ -409,7 +409,7 @@ function OfficeMaps() {
         </div>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_320px]">
-          <div className="overflow-hidden rounded-md border border-border bg-card shadow-card">
+           <div className="atdb-premium-card overflow-hidden p-0">
             <iframe
               key={active}
               title={`ATDB ${office.label} map`}
@@ -424,7 +424,7 @@ function OfficeMaps() {
             />
           </div>
 
-          <aside className="rounded-md border border-border bg-card p-6 shadow-card border-safety-top">
+           <aside className="atdb-premium-card border-safety-top p-6">
             <p className="text-[11px] uppercase tracking-[0.18em] text-safety">{office.label}</p>
             <p className={`mt-1 font-display text-xl font-bold text-iron ${fontClass}`}>{office.city}</p>
             <p className="mt-3 flex items-start gap-2 text-sm leading-relaxed text-muted-foreground">
@@ -486,7 +486,7 @@ function Field({
         value={value}
         onChange={onChange}
         required={required}
-        className={`w-full rounded-sm border bg-background px-4 py-2.5 text-sm text-iron transition-colors focus:outline-none ${
+        className={`atdb-field-base ${fontClass} ${
           error ? "border-destructive focus:border-destructive" : "border-border focus:border-safety"
         }`}
       />
@@ -524,7 +524,7 @@ function SelectField({
         name={name}
         value={value}
         onChange={onChange}
-        className={`w-full rounded-sm border bg-background px-4 py-2.5 text-sm text-iron transition-colors focus:outline-none ${fontClass} ${
+        className={`atdb-field-base ${fontClass} ${
           error ? "border-destructive focus:border-destructive" : "border-border focus:border-safety"
         }`}
       >

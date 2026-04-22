@@ -37,7 +37,7 @@ export function EquipmentCard({ eq }: { eq: Equipment }) {
       variants={equipmentCardVariants}
       whileHover={{ y: -6 }}
       transition={{ type: "spring", stiffness: 280, damping: 22 }}
-      className="atdb-clay atdb-ring-glow group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card border-safety-top shadow-card hover:shadow-card-hover"
+      className="atdb-premium-card atdb-clay atdb-ring-glow group relative flex h-full flex-col overflow-hidden border-safety-top"
     >
       <Link
         to="/equipment/$category/$id"
@@ -69,23 +69,23 @@ export function EquipmentCard({ eq }: { eq: Equipment }) {
           </span>
         )}
       </Link>
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col p-5 md:p-6">
         <p className="font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-safety">{eq.id}</p>
         <Link
           to="/equipment/$category/$id"
           params={{ category: eq.category, id: eq.id }}
-          className="mt-1.5 font-display text-base font-semibold text-iron transition-colors hover:text-safety md:text-lg"
+          className="atdb-card-title mt-1.5 transition-colors hover:text-safety"
         >
           {eq.name}
         </Link>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <p className="atdb-card-copy mt-2">
           {eq.capacity} · {eq.origin}
           {eq.year ? ` · ${eq.year}` : ""}
         </p>
-        <div className="mt-auto pt-5 flex flex-col gap-2">
+        <div className="mt-auto flex flex-col gap-2 pt-6">
           <button
             onClick={handleAdd}
-            className={`inline-flex items-center justify-center gap-1.5 rounded-sm bg-gradient-safety px-3 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-all hover:-translate-y-px ${fontClass}`}
+            className={`inline-flex items-center justify-center gap-1.5 rounded-md bg-gradient-safety px-3 py-2.5 text-xs font-semibold uppercase tracking-wider text-white shadow-cta transition-all hover:-translate-y-px ${fontClass}`}
           >
             {justAdded ? <Check className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
             {justAdded ? t("common.added") : t("common.addToQuote")}
@@ -95,14 +95,14 @@ export function EquipmentCard({ eq }: { eq: Equipment }) {
               href={buildWhatsappRentLink(eq, lang)}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-sm border border-iron/15 px-3 py-2 text-xs font-semibold uppercase tracking-wider text-iron transition-colors hover:border-safety hover:text-safety ${fontClass}`}
+              className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-md border border-border px-3 py-2.5 text-xs font-semibold uppercase tracking-wider text-iron transition-all hover:-translate-y-px hover:border-safety hover:text-safety ${fontClass}`}
             >
               {t("common.rentNow")}
             </a>
             <Link
               to="/equipment/$category/$id"
               params={{ category: eq.category, id: eq.id }}
-              className={`inline-flex items-center justify-center gap-1 rounded-sm border border-iron/15 px-3 py-2 text-xs font-semibold uppercase tracking-wider text-iron transition-colors hover:border-iron hover:bg-iron hover:text-white ${fontClass}`}
+              className={`inline-flex items-center justify-center gap-1 rounded-md border border-border px-3 py-2.5 text-xs font-semibold uppercase tracking-wider text-iron transition-all hover:-translate-y-px hover:border-iron hover:bg-iron hover:text-white ${fontClass}`}
               aria-label={`${eq.name} ${t("common.details")}`}
             >
               <ArrowRight className="h-3.5 w-3.5" />

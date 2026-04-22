@@ -213,7 +213,7 @@ function Index() {
       {/* CATEGORIES */}
       <section className="bg-background py-20 md:py-28">
         <div className="container-page">
-          <div className="flex items-end justify-between gap-6">
+          <div className="atdb-section-header">
             <div>
               <p className={`eyebrow ${lang === "bn" ? "font-bn" : ""}`}>{t("home.cat.eyebrow")}</p>
               <h2 className={`mt-2 text-3xl font-bold text-iron md:text-4xl ${fontClass}`}>{t("home.cat.title")}</h2>
@@ -228,7 +228,7 @@ function Index() {
               const keys = CAT_KEYS[c.slug];
               return (
                 <Link key={c.slug} to="/equipment/$category" params={{ category: c.slug }}
-                  className="group relative isolate flex aspect-[3/4] flex-col justify-end overflow-hidden rounded-md border-safety-top shadow-card transition-all hover:-translate-y-1 hover:shadow-card-hover">
+                  className="group atdb-ring-glow relative isolate flex aspect-[3/4] flex-col justify-end overflow-hidden rounded-xl border-safety-top shadow-card transition-all hover:-translate-y-1 hover:shadow-card-hover">
                   <img src={c.image} alt={tx(keys.label)} loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                   <div className="absolute inset-0 -z-10 bg-gradient-to-t from-iron-deep via-iron-deep/70 to-transparent" />
                   <div className="p-6 text-white">
@@ -276,14 +276,14 @@ function Index() {
               {PILLARS.map((p) => (
                 <div
                   key={p.title}
-                  className="atdb-fluid-glass atdb-clay atdb-ring-glow group relative overflow-hidden rounded-xl p-6"
+                  className="atdb-premium-card atdb-fluid-glass atdb-clay atdb-ring-glow group relative overflow-hidden p-6"
                 >
                   <span aria-hidden className="atdb-gloss-sweep pointer-events-none absolute inset-0" />
                   <div className="relative grid h-11 w-11 place-items-center rounded-md bg-gradient-safety text-white shadow-[0_8px_18px_-8px_oklch(0.7_0.19_45/0.55)] transition-transform duration-500 group-hover:rotate-[6deg] group-hover:scale-[1.06]">
                     <p.icon className="h-5 w-5" strokeWidth={2.2} />
                   </div>
-                  <h3 className={`relative mt-4 text-lg font-semibold text-iron transition-colors group-hover:text-safety ${fontClass}`}>{p.title}</h3>
-                  <p className={`relative mt-2 text-sm leading-relaxed text-muted-foreground ${fontClass}`}>{p.desc}</p>
+                  <h3 className={`atdb-card-title relative mt-4 transition-colors group-hover:text-safety ${fontClass}`}>{p.title}</h3>
+                  <p className={`atdb-card-copy relative mt-3 ${fontClass}`}>{p.desc}</p>
                 </div>
               ))}
             </div>
@@ -325,11 +325,11 @@ function Index() {
           ))}
         </div>
         <div className="container-page">
-          <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="atdb-section-header gap-4">
             <div className="max-w-2xl">
               <p className={`eyebrow !text-bronze-glow ${lang === "bn" ? "font-bn" : ""}`}>{t("home.projects.eyebrow")}</p>
               <h2 className={`mt-2 text-3xl font-bold text-white md:text-4xl ${fontClass}`}>{t("home.projects.title")}</h2>
-              <p className={`mt-3 text-sm text-white/70 md:text-base ${fontClass}`}>{t("home.projects.sub")}</p>
+              <p className={`mt-3 max-w-2xl text-sm leading-relaxed text-white/72 md:text-base ${fontClass}`}>{t("home.projects.sub")}</p>
             </div>
             <Link to="/projects" className={`inline-flex items-center gap-1 text-sm font-semibold text-safety hover:text-bronze-glow ${fontClass}`}>
               {t("home.projects.viewAll")} <ArrowRight className="h-4 w-4" />
@@ -343,7 +343,7 @@ function Index() {
               <motion.article key={p.id}
                 variants={{ hidden: { opacity: 0, y: 28 }, visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } } }}
                 whileHover={{ y: -6, transition: { type: "spring", stiffness: 320, damping: 22 } }}
-                className="group relative aspect-[4/5] overflow-hidden rounded-md shadow-card hover:shadow-card-hover">
+                className="group atdb-ring-glow relative aspect-[4/5] overflow-hidden rounded-xl shadow-card hover:shadow-card-hover">
                 <img src={p.image} alt={tx(p.titleKey)} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
                 <div className="absolute inset-0 bg-gradient-to-t from-iron-deep/95 via-iron-deep/40 to-transparent" />
                 <span className={`absolute left-4 top-4 rounded-full border border-white/25 bg-iron-deep/60 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-bronze-glow backdrop-blur-md ${fontClass}`}>

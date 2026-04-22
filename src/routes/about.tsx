@@ -128,7 +128,7 @@ function AboutPage() {
               ].map((p) => (
                 <div
                   key={p.role}
-                  className="group relative overflow-hidden rounded-md border border-border bg-card p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-safety/40 hover:shadow-cta"
+                  className="atdb-premium-card atdb-clay atdb-ring-glow group relative overflow-hidden p-6"
                 >
                   {/* Conic bronze halo — same recipe as Values cards */}
                   <span
@@ -153,7 +153,7 @@ function AboutPage() {
                     </span>
                   </div>
                   <p className={`relative mt-4 text-[11px] uppercase tracking-[0.2em] text-safety ${fontClass}`}>{p.role}</p>
-                  <p className={`relative mt-1 font-display text-xl font-semibold leading-snug text-iron transition-colors group-hover:text-safety`}>{p.name}</p>
+                  <p className="atdb-card-title relative mt-2 transition-colors group-hover:text-safety">{p.name}</p>
                 </div>
               ))}
             </div>
@@ -170,7 +170,7 @@ function AboutPage() {
               {LEGAL.map((row) => (
                 <div
                   key={row.label}
-                  className="group relative overflow-hidden rounded-md border border-border bg-card p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-safety/40 hover:shadow-cta"
+                  className="atdb-premium-card atdb-clay atdb-ring-glow group relative overflow-hidden p-6"
                 >
                   <span
                     aria-hidden
@@ -192,7 +192,7 @@ function AboutPage() {
                     </span>
                   </div>
                   <p className={`relative mt-4 text-[11px] uppercase tracking-[0.2em] text-muted-foreground ${fontClass}`}>{row.label}</p>
-                  <p className={`relative mt-1 font-display text-lg font-semibold leading-snug text-iron transition-colors group-hover:text-safety ${fontClass}`}>
+                  <p className={`atdb-card-title relative mt-2 transition-colors group-hover:text-safety ${fontClass}`}>
                     {row.value}
                   </p>
                 </div>
@@ -216,7 +216,7 @@ function AboutPage() {
             {VALUES.map((v) => (
               <div
                 key={v.t}
-                className="group relative overflow-hidden rounded-md border border-border bg-card p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-safety/40 hover:shadow-cta"
+                className="atdb-premium-card atdb-clay atdb-ring-glow group relative overflow-hidden p-6"
               >
                 <span
                   aria-hidden
@@ -237,8 +237,8 @@ function AboutPage() {
                     <v.icon className="h-4 w-4 text-white" strokeWidth={2.2} />
                   </span>
                 </div>
-                <h3 className={`relative mt-4 text-lg font-semibold text-iron transition-colors group-hover:text-safety ${fontClass}`}>{v.t}</h3>
-                <p className={`relative mt-2 text-sm text-muted-foreground ${fontClass}`}>{v.d}</p>
+                <h3 className={`atdb-card-title relative mt-4 transition-colors group-hover:text-safety ${fontClass}`}>{v.t}</h3>
+                <p className={`atdb-card-copy relative mt-3 ${fontClass}`}>{v.d}</p>
               </div>
             ))}
           </div>

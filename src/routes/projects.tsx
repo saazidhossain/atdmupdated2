@@ -112,12 +112,12 @@ function ProjectsPage() {
           <p className={`mt-4 max-w-3xl text-white/80 md:text-lg ${fontClass}`}>
             {t("projects.lede")}
           </p>
-          <div className="mt-8 flex flex-wrap gap-2">
+          <div className="mt-8 flex flex-wrap gap-2.5">
             {PROJECT_CATEGORIES.map((c, idx) => (
               <a
                 key={c.key}
                 href={`#cat-${c.key}`}
-                className={`rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-md transition-colors hover:border-bronze-glow hover:text-bronze-glow ${fontClass}`}
+                className={`atdb-chip atdb-chip-inverse ${fontClass}`}
               >
                 {idx + 1}. {t(c.titleKey as Parameters<typeof t>[0])}
               </a>
@@ -136,7 +136,7 @@ function ProjectsPage() {
             className={`scroll-mt-24 py-16 md:py-20 ${idx % 2 === 0 ? "bg-background" : "bg-muted/40"}`}
           >
             <div className="container-page">
-              <div className="flex items-end justify-between gap-6">
+              <div className="atdb-section-header">
                 <div>
                   <p className={`text-[11px] font-bold uppercase tracking-[0.2em] text-safety ${fontClass}`}>
                     {String(idx + 1).padStart(2, "0")} · {items.length} {items.length === 1 ? "project" : "projects"}
@@ -144,7 +144,7 @@ function ProjectsPage() {
                   <h2 className={`mt-2 max-w-2xl text-2xl font-bold text-iron md:text-3xl ${fontClass}`}>
                     {t(cat.titleKey as Parameters<typeof t>[0])}
                   </h2>
-                  <p className={`mt-1.5 max-w-xl text-sm text-muted-foreground ${fontClass}`}>
+                  <p className={`atdb-section-copy mt-2 ${fontClass}`}>
                     {t(cat.subtitleKey as Parameters<typeof t>[0])}
                   </p>
                 </div>
@@ -163,7 +163,7 @@ function ProjectsPage() {
                     variants={cardVariants}
                     whileHover={{ y: -6 }}
                     transition={{ type: "spring", stiffness: 320, damping: 22 }}
-                    className="group flex flex-col overflow-hidden rounded-md border border-border bg-card shadow-card hover:shadow-card-hover"
+                    className="atdb-premium-card atdb-clay atdb-ring-glow group flex h-full flex-col overflow-hidden"
                   >
                     <div className="relative aspect-[4/3] overflow-hidden">
                       <img
@@ -181,15 +181,15 @@ function ProjectsPage() {
                         {t(CAT_BADGE_KEY[p.category] as Parameters<typeof t>[0])}
                       </span>
                     </div>
-                    <div className="flex flex-1 flex-col p-5">
+                    <div className="flex flex-1 flex-col p-5 md:p-6">
                       <p className={`flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-safety ${fontClass}`}>
                         <MapPin className="h-3 w-3" />
                         {t(p.locationKey as Parameters<typeof t>[0])}
                       </p>
-                      <h3 className={`mt-1.5 text-lg font-bold leading-tight text-iron ${fontClass}`}>
+                      <h3 className={`atdb-card-title mt-2 ${fontClass}`}>
                         {t(p.titleKey as Parameters<typeof t>[0])}
                       </h3>
-                      <p className={`mt-2 text-sm leading-relaxed text-muted-foreground ${fontClass}`}>
+                      <p className={`atdb-card-copy mt-3 ${fontClass}`}>
                         {t(p.scopeKey as Parameters<typeof t>[0])}
                       </p>
                     </div>
