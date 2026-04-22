@@ -139,9 +139,9 @@ export function SiteFooter() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-bronze-glow/40 to-transparent"
         />
-        <div className="container-page grid justify-items-center gap-4 py-5 text-xs text-white/50 md:grid-cols-[1fr_auto_1fr] md:items-center">
+        <div className="container-page grid justify-items-center gap-y-4 gap-x-6 py-5 text-xs text-white/50 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:items-center md:gap-y-3">
           {/* LEFT — frozen © line. Identical text across all locales. */}
-          <p className="justify-self-center text-center font-display md:justify-self-start md:text-left">{FOOTER_LEFT(year)}</p>
+          <p className="max-w-[24rem] text-balance justify-self-center text-center font-display leading-relaxed md:justify-self-start md:text-left">{FOOTER_LEFT(year)}</p>
 
           {/* Designer credit — centered for all breakpoints to avoid FAB overlap */}
           <a

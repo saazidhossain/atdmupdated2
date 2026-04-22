@@ -529,16 +529,23 @@ body[data-shimmer="off"] .atdb-skeleton-shimmer::after {
   align-items: center;
   justify-content: center;
   gap: 0.625rem;
-  max-width: min(100%, 34rem);
-  min-height: 3rem;
+  max-width: min(100%, 36rem);
+  min-height: 3.25rem;
+  padding-block: 0.65rem;
   text-align: center;
 }
 
 @media (max-width: 767px) {
   .atdb-credit-chip {
-    width: min(calc(100% - 5.75rem), 23rem);
+    width: min(calc(100% - 6.5rem), 22.5rem);
     margin-inline: auto;
-    padding-inline: 1rem;
+    padding-inline: 0.95rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .atdb-credit-chip {
+    max-width: 27rem;
   }
 }
 
@@ -553,11 +560,12 @@ body[data-shimmer="off"] .atdb-skeleton-shimmer::after {
   flex-wrap: wrap;
   justify-content: center;
   align-items: baseline;
-  gap: 0.2em;
+  gap: 0.16em;
   background-size: 220% 100%;
   background-position: 0% 50%;
   animation: atdb-credit-shimmer 7s ease-in-out infinite;
-  letter-spacing: 0.14em;
+  line-height: 1.15;
+  letter-spacing: 0.11em;
 }
 
 .atdb-credit-name-strong {
@@ -573,7 +581,7 @@ body[data-shimmer="off"] .atdb-skeleton-shimmer::after {
 
 @media (min-width: 768px) {
   .atdb-credit-name {
-    letter-spacing: 0.18em;
+    letter-spacing: 0.14em;
   }
 }
 @keyframes atdb-credit-shimmer {
